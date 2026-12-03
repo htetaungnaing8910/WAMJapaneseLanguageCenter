@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="my" class="dark scroll-smooth">
+<html lang="my" class="dark scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -38,12 +38,35 @@
   </script>
 
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background-color: #0A0A0C;
       color: #FFFFFF;
       font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', 'Noto Sans JP', sans-serif;
       line-height: 1.75;
-      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Crisp Myanmar & Japanese Line Height Adjustments */
+    .lang-my {
+      line-height: 1.85;
+      letter-spacing: 0.01em;
+    }
+    .lang-jp {
+      line-height: 1.75;
+    }
+
+    /* Hide scrollbar for compact mobile quick-nav strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     /* Crisp Myanmar & Japanese Line Height Adjustments */
@@ -114,6 +137,19 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
+    /* Fullscreen / Cinema Overlay Mode for Giant Exam Screen */
+    .giant-screen-cinema {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 60 !important;
+      border-radius: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      overflow-y: auto !important;
+      padding: 1.25rem !important;
+    }
+
     .led-digit {
       font-variant-numeric: tabular-nums;
       text-shadow: 0 0 24px rgba(230, 0, 18, 0.45), 0 0 8px rgba(255, 77, 109, 0.25);
@@ -128,54 +164,52 @@
 <body class="bg-obsidian text-white neo-grid min-h-screen flex flex-col selection:bg-torii selection:text-white">
 
   <!-- Ambient Torii Red & Sakura Glow Orbs -->
-  <div class="fixed top-[-120px] left-[-120px] w-[380px] h-[380px] rounded-full bg-torii/15 blur-[130px] pointer-events-none z-0"></div>
-  <div class="fixed bottom-[-120px] right-[-100px] w-[420px] h-[420px] rounded-full bg-sakura/10 blur-[140px] pointer-events-none z-0"></div>
+  <div class="fixed top-[-120px] left-[-120px] w-[260px] sm:w-[380px] h-[260px] sm:h-[380px] rounded-full bg-torii/15 blur-[110px] sm:blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[-120px] right-[-100px] w-[280px] sm:w-[420px] h-[280px] sm:h-[420px] rounded-full bg-sakura/10 blur-[120px] sm:blur-[140px] pointer-events-none z-0"></div>
 
   <!-- Toast Notification Banner (Replaces alert()) -->
-  <div id="toast-box" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none">
-    <div class="glass-obsidian border-l-4 border-torii px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
+  <div id="toast-box" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 translate-y-28 opacity-0 pointer-events-none max-w-sm sm:w-auto mx-auto">
+    <div class="glass-obsidian border-l-4 border-torii px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
       <div class="w-8 h-8 rounded-full bg-torii/20 text-torii flex items-center justify-center shrink-0">
         <i class="fa-solid fa-check"></i>
       </div>
-      <div>
-        <p id="toast-title" class="text-sm font-bold text-white">Copied!</p>
-        <p id="toast-msg" class="text-xs text-gray-300">Details copied to clipboard.</p>
+      <div class="min-w-0">
+        <p id="toast-title" class="text-sm font-bold text-white truncate">Copied!</p>
+        <p id="toast-msg" class="text-xs text-gray-300 truncate">Details copied to clipboard.</p>
       </div>
     </div>
   </div>
 
   <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 glass-obsidian border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20 gap-3">
+  <header class="sticky top-0 z-40 glass-obsidian border-b border-white/10 w-full">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
 
-        <!-- Left: Custom SVG WAM Japanese Language Center Logo -->
-        <button onclick="navigateTo('main')" class="flex items-center gap-3 text-left group focus:outline-none shrink-0">
-          <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-torii to-[#99000C] p-0.5 shadow-torii-glow group-hover:scale-105 transition-transform">
+        <!-- Left: Compact SVG WAM Japanese Language Center Logo -->
+        <button onclick="navigateTo('main')" class="flex items-center gap-2 sm:gap-3 text-left group focus:outline-none shrink-0 min-h-[44px]">
+          <div class="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-torii to-[#99000C] p-0.5 shadow-torii-glow group-hover:scale-105 transition-transform shrink-0">
             <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center relative overflow-hidden">
               <!-- Custom SVG Logo: Rising Sun + Torii Arch + WAM Monogram -->
-              <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Rising Sun -->
+              <svg class="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="32" cy="24" r="13" fill="#E60012" fill-opacity="0.88"/>
-                <!-- Torii Top Kasagi Bar -->
                 <path d="M10 17C22 20 42 20 54 17L56 21C43 24 21 24 8 21L10 17Z" fill="#FFFFFF"/>
-                <!-- Torii Sub-bar Nuki -->
                 <rect x="14" y="26" width="36" height="3.2" rx="1.5" fill="#FFFFFF"/>
-                <!-- Torii Pillars -->
                 <rect x="19" y="21" width="3.8" height="24" rx="1.5" fill="#FFFFFF"/>
                 <rect x="41.2" y="21" width="3.8" height="24" rx="1.5" fill="#FFFFFF"/>
-                <!-- WAM Bold Emblem -->
                 <text x="32" y="57" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="13" letter-spacing="1.5">WAM</text>
               </svg>
             </div>
           </div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">WAM</span>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-torii/20 text-sakura border border-torii/30">JP Center</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1">
+              <span class="font-extrabold text-base sm:text-xl tracking-tight text-white">WAM</span>
+              <span class="hidden xs:inline-block sm:inline-block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-torii/20 text-sakura border border-torii/30">JP Center</span>
             </div>
-            <p class="text-[11px] text-gray-400 hidden sm:block leading-tight" data-i18n="brandSub">Japanese Language Center</p>
-        <!-- Center: 6 Navigation Links (Desktop) -->
+            <p class="text-[11px] text-gray-400 hidden md:block leading-tight truncate" data-i18n="brandSub">Japanese Language Center</p>
+          </div>
+        </button>
+
+        <!-- Center: 6 Navigation Links (Desktop >= 1024px) -->
         <nav class="hidden lg:flex items-center gap-1 bg-charcoal/90 p-1.5 rounded-2xl border border-white/10" aria-label="Main Navigation">
           <button onclick="navigateTo('main')" data-nav="main" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-white bg-torii shadow-torii-glow" data-i18n="navMain">
             Main
@@ -183,66 +217,78 @@
           <button onclick="navigateTo('courses')" data-nav="courses" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-gray-300 hover:text-white hover:bg-white/5" data-i18n="navCourses">
             Courses
           </button>
+          <button onclick="navigateTo('exam')" data-nav="exam" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-gray-300 hover:text-white hover:bg-white/5" data-i18n="navExam">
+            Exam
+          </button>
           <button onclick="navigateTo('payment')" data-nav="payment" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-gray-300 hover:text-white hover:bg-white/5" data-i18n="navPayment">
             Payment
           </button>
           <button onclick="navigateTo('about')" data-nav="about" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-gray-300 hover:text-white hover:bg-white/5" data-i18n="navAbout">
             About Us
           </button>
-          <button onclick="navigateTo('exam')" data-nav="exam" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-gray-300 hover:text-white hover:bg-white/5" data-i18n="navExam">
-            Exam
-          </button>
           <button onclick="navigateTo('faqs')" data-nav="faqs" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-gray-300 hover:text-white hover:bg-white/5" data-i18n="navFaqs">
             FAQs & Contact
           </button>
         </nav>
 
-        <!-- Right: Trilingual Language Switcher Pill (MM | JP | EN) + Mobile Menu Button -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <div class="flex items-center bg-charcoal p-1 rounded-full border border-white/15 shadow-inner" role="group" aria-label="Language Switcher">
-            <button onclick="setLanguage('my')" id="lang-my" class="lang-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-all bg-torii text-white shadow-sm flex items-center gap-1">
+        <!-- Right: Compact Trilingual Language Switcher Pill (MM | JP | EN) + Mobile Menu Button -->
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div class="flex items-center bg-charcoal p-0.5 sm:p-1 rounded-full border border-white/15 shadow-inner" role="group" aria-label="Language Switcher">
+            <button onclick="setLanguage('my')" id="lang-my" class="lang-pill px-2 sm:px-3 py-1.5 min-h-[34px] sm:min-h-[36px] rounded-full text-[11px] sm:text-xs font-bold transition-all bg-torii text-white shadow-sm flex items-center gap-1">
               <span>🇲🇲</span><span>MM</span>
             </button>
-            <button onclick="setLanguage('jp')" id="lang-jp" class="lang-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-all text-gray-400 hover:text-white flex items-center gap-1">
+            <button onclick="setLanguage('jp')" id="lang-jp" class="lang-pill px-2 sm:px-3 py-1.5 min-h-[34px] sm:min-h-[36px] rounded-full text-[11px] sm:text-xs font-bold transition-all text-gray-400 hover:text-white flex items-center gap-1">
               <span>🇯🇵</span><span>JP</span>
             </button>
-            <button onclick="setLanguage('en')" id="lang-en" class="lang-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-all text-gray-400 hover:text-white flex items-center gap-1">
+            <button onclick="setLanguage('en')" id="lang-en" class="lang-pill px-2 sm:px-3 py-1.5 min-h-[34px] sm:min-h-[36px] rounded-full text-[11px] sm:text-xs font-bold transition-all text-gray-400 hover:text-white flex items-center gap-1">
               <span>🇬🇧</span><span>EN</span>
             </button>
           </div>
 
-          <!-- Mobile Drawer Toggle -->
-          <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl bg-charcoal border border-white/10 text-white hover:border-torii transition-colors" aria-label="Toggle Menu">
-            <i class="fa-solid fa-bars text-lg"></i>
+          <!-- Mobile Drawer Toggle (44px+ touch target) -->
+          <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="lg:hidden w-11 h-11 rounded-xl bg-charcoal border border-white/15 text-white hover:border-torii transition-colors flex items-center justify-center shrink-0" aria-label="Toggle Menu" aria-expanded="false">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
           </button>
         </div>
 
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5">
-      <button onclick="navigateTo('main'); toggleMobileMenu();" data-nav-mobile="main" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-torii text-white flex items-center justify-between">
+    <!-- Mobile Horizontal Scrollable Quick-Tap Strip (< 1024px) -->
+    <div class="lg:hidden border-t border-white/10 bg-obsidian/90 px-3 py-2 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1.5 min-w-max">
+        <button onclick="navigateTo('main')" data-nav-pill="main" class="mobile-pill px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-torii text-white transition-all" data-i18n="navMain">Main</button>
+        <button onclick="navigateTo('courses')" data-nav-pill="courses" class="mobile-pill px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-charcoal text-gray-300 border border-white/10 transition-all" data-i18n="navCourses">Courses</button>
+        <button onclick="navigateTo('exam')" data-nav-pill="exam" class="mobile-pill px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-charcoal text-gray-300 border border-white/10 transition-all" data-i18n="navExam">Exam</button>
+        <button onclick="navigateTo('payment')" data-nav-pill="payment" class="mobile-pill px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-charcoal text-gray-300 border border-white/10 transition-all" data-i18n="navPayment">Payment</button>
+        <button onclick="navigateTo('about')" data-nav-pill="about" class="mobile-pill px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-charcoal text-gray-300 border border-white/10 transition-all" data-i18n="navAbout">About Us</button>
+        <button onclick="navigateTo('faqs')" data-nav-pill="faqs" class="mobile-pill px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-charcoal text-gray-300 border border-white/10 transition-all" data-i18n="navFaqs">FAQs & Contact</button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Full-Width Dropdown Drawer (44px+ touch targets) -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-t border-white/10 px-4 pt-3 pb-5 space-y-2 shadow-2xl">
+      <button onclick="navigateTo('main'); toggleMobileMenu();" data-nav-mobile="main" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl text-sm font-semibold bg-torii text-white flex items-center justify-between">
         <span data-i18n="navMain">Main</span>
         <i class="fa-solid fa-chevron-right text-xs"></i>
       </button>
-      <button onclick="navigateTo('courses'); toggleMobileMenu();" data-nav-mobile="courses" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
+      <button onclick="navigateTo('courses'); toggleMobileMenu();" data-nav-mobile="courses" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
         <span data-i18n="navCourses">Courses</span>
         <i class="fa-solid fa-chevron-right text-xs"></i>
       </button>
-      <button onclick="navigateTo('payment'); toggleMobileMenu();" data-nav-mobile="payment" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
-        <span data-i18n="navPayment">Payment</span>
-        <i class="fa-solid fa-chevron-right text-xs"></i>
-      </button>
-      <button onclick="navigateTo('about'); toggleMobileMenu();" data-nav-mobile="about" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
-        <span data-i18n="navAbout">About Us</span>
-        <i class="fa-solid fa-chevron-right text-xs"></i>
-      </button>
-      <button onclick="navigateTo('exam'); toggleMobileMenu();" data-nav-mobile="exam" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
+      <button onclick="navigateTo('exam'); toggleMobileMenu();" data-nav-mobile="exam" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
         <span data-i18n="navExam">Exam</span>
         <i class="fa-solid fa-chevron-right text-xs"></i>
       </button>
-      <button onclick="navigateTo('faqs'); toggleMobileMenu();" data-nav-mobile="faqs" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
+      <button onclick="navigateTo('payment'); toggleMobileMenu();" data-nav-mobile="payment" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
+        <span data-i18n="navPayment">Payment</span>
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+      <button onclick="navigateTo('about'); toggleMobileMenu();" data-nav-mobile="about" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
+        <span data-i18n="navAbout">About Us</span>
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+      <button onclick="navigateTo('faqs'); toggleMobileMenu();" data-nav-mobile="faqs" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
         <span data-i18n="navFaqs">FAQs & Contact</span>
         <i class="fa-solid fa-chevron-right text-xs"></i>
       </button>
@@ -250,49 +296,49 @@
   </header>
 
   <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-grow relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <main class="flex-grow relative z-10 max-w-7xl w-full max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 pb-20 sm:pb-14">
 
     <!-- ========================================================= -->
     <!-- PAGE 1: MAIN                                              -->
     <!-- ========================================================= -->
-    <section id="page-main" class="page-section space-y-16">
+    <section id="page-main" class="page-section space-y-12 sm:space-y-16">
 
       <!-- Split-Screen Hero -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
         <!-- Left Hero Content -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-charcoal border border-torii/40 shadow-torii-glow">
-            <span class="w-2.5 h-2.5 rounded-full bg-torii animate-ping"></span>
-            <span class="text-xs sm:text-sm font-bold text-sakura tracking-wide" data-i18n="heroBadge">
-              WAM JAPANESE LANGUAGE CENTER • YANGON & ONLINE
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-charcoal border border-torii/40 shadow-torii-glow max-w-full">
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-torii animate-ping shrink-0"></span>
+            <span class="text-[11px] sm:text-sm font-bold text-sakura tracking-wide leading-snug" data-i18n="heroBadge">
+              WAM JAPANESE LANGUAGE CENTER • DAGON, YANGON & ONLINE
             </span>
           </div>
 
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-snug" data-i18n="heroTitle">
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-relaxed sm:leading-snug" data-i18n="heroTitle">
             🇯🇵 WAM မှ သည် JAPAN ဆီသို့ ✈️
           </h1>
 
           <!-- Highlighted Core Value Propositions -->
-          <div class="space-y-3 bg-charcoal/90 border border-white/10 rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+          <div class="space-y-3 bg-charcoal/90 border border-white/10 rounded-2xl p-4 sm:p-6 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-torii to-sakura"></div>
-            <p class="text-lg sm:text-xl font-bold text-white flex items-start gap-3" data-i18n="heroSub1">
+            <p class="text-base sm:text-xl font-bold text-white leading-relaxed" data-i18n="heroSub1">
               စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯
             </p>
-            <p class="text-base sm:text-lg font-semibold text-sakura flex items-start gap-3" data-i18n="heroSub2">
+            <p class="text-sm sm:text-lg font-semibold text-sakura leading-relaxed" data-i18n="heroSub2">
               သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) 🏆
             </p>
-            <p class="text-sm sm:text-base text-gray-300 pt-1" data-i18n="heroDesc">
+            <p class="text-xs sm:text-base text-gray-300 pt-1 leading-relaxed" data-i18n="heroDesc">
               WAM တွင် ဂျပန်ဘာသာစကား အခြေခံ N5 မှစ၍ N3 နှင့် လုပ်ငန်းခွင်သုံး Tokutei Ginou (SSW) အထိ စနစ်တကျ သင်ကြားပေးရုံသာမက ဂျပန်နိုင်ငံသို့ တရားဝင် အလုပ်အကိုင်ဖြင့် သွားရောက်နိုင်သည်အထိ တာဝန်ယူ ချိတ်ဆက်ဆောင်ရွက်ပေးနေပါသည်။
             </p>
           </div>
 
-          <!-- Primary & Secondary CTA Buttons -->
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <button onclick="navigateTo('courses')" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-torii to-[#C80010] hover:from-[#FF1427] hover:to-torii text-white font-bold text-sm sm:text-base shadow-torii-glow transition-all flex items-center gap-2.5">
+          <!-- Primary & Secondary CTA Buttons (Full-width on mobile, auto on sm+) -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
+            <button onclick="navigateTo('courses')" class="w-full sm:w-auto min-h-[48px] px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-torii to-[#C80010] hover:from-[#FF1427] hover:to-torii text-white font-bold text-sm sm:text-base shadow-torii-glow transition-all flex items-center justify-center gap-2.5">
               <i class="fa-solid fa-graduation-cap"></i>
               <span data-i18n="ctaExplore">သင်တန်းများ ကြည့်ရှုရန်</span>
             </button>
-            <button onclick="navigateTo('faqs')" class="px-7 py-4 rounded-2xl bg-charcoal hover:bg-surface text-white font-bold text-sm sm:text-base border border-white/15 hover:border-sakura/60 transition-all flex items-center gap-2.5">
+            <button onclick="navigateTo('faqs')" class="w-full sm:w-auto min-h-[48px] px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-charcoal hover:bg-surface text-white font-bold text-sm sm:text-base border border-white/15 hover:border-sakura/60 transition-all flex items-center justify-center gap-2.5">
               <i class="fa-brands fa-facebook-messenger text-sakura"></i>
               <span data-i18n="ctaContact">တိုက်ရိုက်ဆက်သွယ်မေးမြန်းရန်</span>
             </button>
@@ -300,117 +346,117 @@
         </div>
 
         <!-- Right Hero Visual Showcase: 3-Card Photo & Teaching Highlights -->
-        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+        <div class="lg:col-span-5 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-3.5 sm:gap-4">
           <!-- Photo Card 1: Live Classroom Teaching (Large Top Card) -->
-          <div class="col-span-2 relative rounded-3xl overflow-hidden border border-white/15 group h-56 sm:h-64 bg-charcoal">
+          <div class="sm:col-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 group h-52 sm:h-64 bg-charcoal">
             <img 
               src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80" 
               onerror="this.src='https://placehold.co/800x450/141418/FFFFFF?text=WAM+Live+Classroom+Teaching'"
               alt="WAM Live Japanese Classroom Teaching" 
               class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"></div>
-            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-torii text-white text-xs font-bold flex items-center gap-1.5 shadow-lg">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
+            <div class="absolute top-3 left-3 sm:top-4 sm:left-4 px-3 py-1 rounded-full bg-torii text-white text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shadow-lg">
               <i class="fa-solid fa-chalkboard-user"></i>
               <span data-i18n="photo1Badge">Live Classroom & Online</span>
             </div>
-            <div class="absolute bottom-4 left-4 right-4">
-              <h3 class="text-white font-bold text-base sm:text-lg" data-i18n="photo1Title">စာတွေ့လက်တွေ့ ထိရောက်သော သင်ကြားမှု</h3>
-              <p class="text-xs text-gray-300 mt-0.5" data-i18n="photo1Sub">Native-level Kaiwa နှင့် Kanji စနစ်တကျ လေ့ကျင့်ပေးခြင်း</p>
+            <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-4 sm:left-4 sm:right-4">
+              <h3 class="text-white font-bold text-sm sm:text-lg leading-snug" data-i18n="photo1Title">စာတွေ့လက်တွေ့ ထိရောက်သော သင်ကြားမှု</h3>
+              <p class="text-[11px] sm:text-xs text-gray-300 mt-0.5 line-clamp-2" data-i18n="photo1Sub">Native-level Kaiwa နှင့် Kanji စနစ်တကျ လေ့ကျင့်ပေးခြင်း</p>
             </div>
           </div>
 
           <!-- Photo Card 2: JLPT / JFT Exam Prep -->
-          <div class="relative rounded-3xl overflow-hidden border border-white/15 group h-44 sm:h-48 bg-charcoal">
+          <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 group h-40 sm:h-48 bg-charcoal">
             <img 
               src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80" 
               onerror="this.src='https://placehold.co/400x350/141418/FFFFFF?text=JLPT+Exam+Prep'"
               alt="JLPT Exam Preparation" 
               class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-500"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
             <div class="absolute bottom-3 left-3 right-3">
-              <span class="text-[11px] font-bold text-sakura uppercase tracking-wider">JLPT / JFT</span>
-              <h4 class="text-white font-bold text-sm leading-snug" data-i18n="photo2Title">စာမေးပွဲ အောင်ချက်မြင့်မားမှု</h4>
+              <span class="text-[10px] sm:text-[11px] font-bold text-sakura uppercase tracking-wider">JLPT / JFT</span>
+              <h4 class="text-white font-bold text-xs sm:text-sm leading-snug" data-i18n="photo2Title">စာမေးပွဲ အောင်ချက်မြင့်မားမှု</h4>
             </div>
           </div>
 
           <!-- Photo Card 3: Tokyo Japan Arrival & Job Placement -->
-          <div class="relative rounded-3xl overflow-hidden border border-white/15 group h-44 sm:h-48 bg-charcoal">
+          <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 group h-40 sm:h-48 bg-charcoal">
             <img 
               src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=600&q=80" 
               onerror="this.src='https://placehold.co/400x350/141418/FFFFFF?text=Tokyo+Japan+Career'"
               alt="Tokyo Japan Career Placement" 
               class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
             <div class="absolute bottom-3 left-3 right-3">
-              <span class="text-[11px] font-bold text-torii uppercase tracking-wider">JAPAN VISA & JOB</span>
-              <h4 class="text-white font-bold text-sm leading-snug" data-i18n="photo3Title">ဂျပန်အလုပ်အကိုင် ချိတ်ဆက်မှု</h4>
+              <span class="text-[10px] sm:text-[11px] font-bold text-torii uppercase tracking-wider">JAPAN VISA & JOB</span>
+              <h4 class="text-white font-bold text-xs sm:text-sm leading-snug" data-i18n="photo3Title">ဂျပန်အလုပ်အကိုင် ချိတ်ဆက်မှု</h4>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Key Stats Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="glass-card rounded-2xl p-5 text-center">
-          <p class="text-3xl sm:text-4xl font-extrabold text-torii">#1</p>
-          <p class="text-xs sm:text-sm font-semibold text-white mt-1" data-i18n="stat1">သင်ကြားရေး ထိရောက်မှု</p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+          <p class="text-2xl sm:text-4xl font-extrabold text-torii">#1</p>
+          <p class="text-xs sm:text-sm font-semibold text-white mt-1 leading-snug" data-i18n="stat1">သင်ကြားရေး ထိရောက်မှု</p>
         </div>
-        <div class="glass-card rounded-2xl p-5 text-center">
-          <p class="text-3xl sm:text-4xl font-extrabold text-white">98%</p>
-          <p class="text-xs sm:text-sm font-semibold text-gray-300 mt-1" data-i18n="stat2">JLPT / JFT အောင်မြင်မှုနှုန်း</p>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+          <p class="text-2xl sm:text-4xl font-extrabold text-white">98%</p>
+          <p class="text-xs sm:text-sm font-semibold text-gray-300 mt-1 leading-snug" data-i18n="stat2">JLPT / JFT အောင်မြင်မှုနှုန်း</p>
         </div>
-        <div class="glass-card rounded-2xl p-5 text-center">
-          <p class="text-3xl sm:text-4xl font-extrabold text-sakura">100%</p>
-          <p class="text-xs sm:text-sm font-semibold text-gray-300 mt-1" data-i18n="stat3">အင်တာဗျူးနှင့် Visa ပံ့ပိုးမှု</p>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+          <p class="text-2xl sm:text-4xl font-extrabold text-sakura">100%</p>
+          <p class="text-xs sm:text-sm font-semibold text-gray-300 mt-1 leading-snug" data-i18n="stat3">အင်တာဗျူးနှင့် Visa ပံ့ပိုးမှု</p>
         </div>
-        <div class="glass-card rounded-2xl p-5 text-center">
-          <p class="text-3xl sm:text-4xl font-extrabold text-white">14+</p>
-          <p class="text-xs sm:text-sm font-semibold text-gray-300 mt-1" data-i18n="stat4">Tokutei Ginou လုပ်ငန်းကဏ္ဍ</p>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+          <p class="text-2xl sm:text-4xl font-extrabold text-white">14+</p>
+          <p class="text-xs sm:text-sm font-semibold text-gray-300 mt-1 leading-snug" data-i18n="stat4">Tokutei Ginou လုပ်ငန်းကဏ္ဍ</p>
         </div>
       </div>
 
       <!-- 4-Step End-to-End Service Roadmap -->
-      <div class="space-y-6">
+      <div class="space-y-5 sm:space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-sakura" data-i18n="roadmapTag">END-TO-END ROADMAP</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1" data-i18n="roadmapTitle">
+            <h2 class="text-xl sm:text-3xl font-extrabold text-white mt-1 leading-snug" data-i18n="roadmapTitle">
               စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အဆင့် (၄) ဆင့်
             </h2>
           </div>
-          <button onclick="navigateTo('about')" class="text-sm font-bold text-torii hover:text-sakura flex items-center gap-1.5">
+          <button onclick="navigateTo('about')" class="text-sm font-bold text-torii hover:text-sakura flex items-center gap-1.5 min-h-[44px]">
             <span data-i18n="roadmapMore">WAM အကြောင်း အသေးစိတ်ကြည့်ရန်</span>
             <i class="fa-solid fa-arrow-right"></i>
           </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           <!-- Step 1 -->
-          <div class="glass-card rounded-2xl p-6 relative">
-            <div class="w-11 h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii font-extrabold flex items-center justify-center mb-4">01</div>
-            <h3 class="text-lg font-bold text-white mb-2" data-i18n="step1Title">ဂျပန်ဘာသာစကား သင်ကြားခြင်း</h3>
-            <p class="text-sm text-gray-400" data-i18n="step1Desc">N5, N4, N3 နှင့် လုပ်ငန်းခွင်သုံး စကားပြော (Kaiwa) ကို အခြေခံမှစ၍ ကျွမ်းကျင်သည်အထိ သင်ကြားပေးခြင်း။</p>
+          <div class="glass-card rounded-2xl p-5 sm:p-6 relative">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii font-extrabold flex items-center justify-center mb-3 sm:mb-4">01</div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="step1Title">ဂျပန်ဘာသာစကား သင်ကြားခြင်း</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="step1Desc">N5, N4, N3 နှင့် လုပ်ငန်းခွင်သုံး စကားပြော (Kaiwa) ကို အခြေခံမှစ၍ ကျွမ်းကျင်သည်အထိ သင်ကြားပေးခြင်း။</p>
           </div>
           <!-- Step 2 -->
-          <div class="glass-card rounded-2xl p-6 relative">
-            <div class="w-11 h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii font-extrabold flex items-center justify-center mb-4">02</div>
-            <h3 class="text-lg font-bold text-white mb-2" data-i18n="step2Title">JLPT / JFT & Skill စာမေးပွဲ</h3>
-            <p class="text-sm text-gray-400" data-i18n="step2Desc">စာမေးပွဲ ဖြေဆိုခွင့်လျှောက်ထားပေးခြင်းနှင့် အထူး Intensive Mock Test များဖြင့် အောင်မြင်စေရန် လေ့ကျင့်ပေးခြင်း။</p>
+          <div class="glass-card rounded-2xl p-5 sm:p-6 relative">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii font-extrabold flex items-center justify-center mb-3 sm:mb-4">02</div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="step2Title">JLPT / JFT & Skill စာမေးပွဲ</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="step2Desc">စာမေးပွဲ ဖြေဆိုခွင့်လျှောက်ထားပေးခြင်းနှင့် အထူး Intensive Mock Test များဖြင့် အောင်မြင်စေရန် လေ့ကျင့်ပေးခြင်း။</p>
           </div>
           <!-- Step 3 -->
-          <div class="glass-card rounded-2xl p-6 relative">
-            <div class="w-11 h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii font-extrabold flex items-center justify-center mb-4">03</div>
-            <h3 class="text-lg font-bold text-white mb-2" data-i18n="step3Title">ဂျပန်ကုမ္ပဏီ အင်တာဗျူး ချိတ်ဆက်မှု</h3>
-            <p class="text-sm text-gray-400" data-i18n="step3Desc">ဂျပန်လုပ်ငန်းရှင်များနှင့် တိုက်ရိုက်အင်တာဗျူး ဖြေဆိုနိုင်ရန် CV ပြင်ဆင်ခြင်းနှင့် Interview Practice ပြုလုပ်ပေးခြင်း။</p>
+          <div class="glass-card rounded-2xl p-5 sm:p-6 relative">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii font-extrabold flex items-center justify-center mb-3 sm:mb-4">03</div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="step3Title">ဂျပန်ကုမ္ပဏီ အင်တာဗျူး ချိတ်ဆက်မှု</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="step3Desc">ဂျပန်လုပ်ငန်းရှင်များနှင့် တိုက်ရိုက်အင်တာဗျူး ဖြေဆိုနိုင်ရန် CV ပြင်ဆင်ခြင်းနှင့် Interview Practice ပြုလုပ်ပေးခြင်း။</p>
           </div>
           <!-- Step 4 -->
-          <div class="glass-card rounded-2xl p-6 relative">
-            <div class="w-11 h-11 rounded-xl bg-sakura/20 border border-sakura/40 text-sakura font-extrabold flex items-center justify-center mb-4">04</div>
-            <h3 class="text-lg font-bold text-white mb-2" data-i18n="step4Title">COE / Visa နှင့် ဂျပန်ခရီးစဉ်</h3>
-            <p class="text-sm text-gray-400" data-i18n="step4Desc">အင်တာဗျူးအောင်မြင်ပြီးနောက် COE နှင့် Visa လုပ်ငန်းစဉ်များ အစအဆုံး ဆောင်ရွက်ပေးကာ ဂျပန်နိုင်ငံသို့ ပို့ဆောင်ပေးခြင်း။</p>
+          <div class="glass-card rounded-2xl p-5 sm:p-6 relative">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-sakura/20 border border-sakura/40 text-sakura font-extrabold flex items-center justify-center mb-3 sm:mb-4">04</div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="step4Title">COE / Visa နှင့် ဂျပန်ခရီးစဉ်</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="step4Desc">အင်တာဗျူးအောင်မြင်ပြီးနောက် COE နှင့် Visa လုပ်ငန်းစဉ်များ အစအဆုံး ဆောင်ရွက်ပေးကာ ဂျပန်နိုင်ငံသို့ ပို့ဆောင်ပေးခြင်း။</p>
           </div>
         </div>
       </div>
@@ -419,147 +465,147 @@
     <!-- ========================================================= -->
     <!-- PAGE 2: COURSES                                           -->
     <!-- ========================================================= -->
-    <section id="page-courses" class="page-section hidden space-y-10">
+    <section id="page-courses" class="page-section hidden space-y-8 sm:space-y-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-torii" data-i18n="coursesTag">CURRICULUM & BATCHES</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1" data-i18n="coursesTitle">WAM ဂျပန်ဘာသာ သင်တန်းများ</h2>
-          <p class="text-sm sm:text-base text-gray-400 mt-2 max-w-2xl" data-i18n="coursesSubtitle">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-snug" data-i18n="coursesTitle">WAM ဂျပန်ဘာသာ သင်တန်းများ</h2>
+          <p class="text-xs sm:text-base text-gray-400 mt-2 max-w-2xl leading-relaxed" data-i18n="coursesSubtitle">
             အပြင်တန်း (In-Person) နှင့် Zoom Online တန်းခွဲများကို မိမိအဆင်ပြေရာ အချိန်ဇယားဖြင့် ရွေးချယ်တက်ရောက်နိုင်ပါသည်။
           </p>
         </div>
 
         <!-- Course Category Filter -->
         <div class="flex flex-wrap gap-2">
-          <button onclick="filterCourses('all')" data-filter="all" class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-torii text-white transition-all" data-i18n="filterAll">All Courses</button>
-          <button onclick="filterCourses('basic')" data-filter="basic" class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gray-300 hover:text-white border border-white/10 transition-all" data-i18n="filterBasic">N5 & N4 Basic</button>
-          <button onclick="filterCourses('inter')" data-filter="inter" class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gray-300 hover:text-white border border-white/10 transition-all" data-i18n="filterInter">N3 Intermediate</button>
-          <button onclick="filterCourses('ssw')" data-filter="ssw" class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gray-300 hover:text-white border border-white/10 transition-all" data-i18n="filterSsw">SSW & Kaiwa</button>
+          <button onclick="filterCourses('all')" data-filter="all" class="course-filter-btn min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-torii text-white transition-all" data-i18n="filterAll">All Courses</button>
+          <button onclick="filterCourses('basic')" data-filter="basic" class="course-filter-btn min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gray-300 hover:text-white border border-white/10 transition-all" data-i18n="filterBasic">N5 & N4 Basic</button>
+          <button onclick="filterCourses('inter')" data-filter="inter" class="course-filter-btn min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gray-300 hover:text-white border border-white/10 transition-all" data-i18n="filterInter">N3 Intermediate</button>
+          <button onclick="filterCourses('ssw')" data-filter="ssw" class="course-filter-btn min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gray-300 hover:text-white border border-white/10 transition-all" data-i18n="filterSsw">SSW & Kaiwa</button>
         </div>
       </div>
 
       <!-- Courses Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="courses-grid">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6" id="courses-grid">
 
         <!-- Course 1: JLPT N5 -->
-        <div data-category="basic" class="course-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div data-category="basic" class="course-card glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-torii/20 text-torii border border-torii/30">JLPT N5 • BEGINNER</span>
               <span class="text-xs font-semibold text-gray-400 flex items-center gap-1.5">
                 <i class="fa-regular fa-clock text-sakura"></i>
                 <span data-i18n="c1Duration">ကြာမြင့်ချိန် - ၃ လ (3 Months)</span>
               </span>
             </div>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2" data-i18n="c1Title">JLPT N5 အခြေခံ ဂျပန်စာသင်တန်း</h3>
-            <p class="text-sm text-gray-300 mb-5" data-i18n="c1Desc">
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-2 leading-snug" data-i18n="c1Title">JLPT N5 အခြေခံ ဂျပန်စာသင်တန်း</h3>
+            <p class="text-xs sm:text-sm text-gray-300 mb-5 leading-relaxed" data-i18n="c1Desc">
               ဂျပန်စာ လုံးဝမသိသေးသူများအတွက် Hiragana, Katakana မှစ၍ Minna no Nihongo Lesson 1–25 အထိ အခြေခံခိုင်မာအောင် သင်ကြားပေးပါသည်။
             </p>
-            <ul class="space-y-2.5 text-sm text-gray-300 border-t border-white/10 pt-4 mb-6">
-              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-torii"></i><span data-i18n="c1Item1">Hiragana, Katakana & Kanji လုံးရေ ၁၂၀+</span></li>
-              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-torii"></i><span data-i18n="c1Item2">နေ့စဉ်သုံး အခြေခံ စကားပြော (Kaiwa) နှင့် Listening</span></li>
-              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-torii"></i><span data-i18n="c1Item3">Weekday (Mon–Thu) သို့မဟုတ် Weekend (Sat–Sun)</span></li>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 border-t border-white/10 pt-4 mb-6">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-torii mt-1"></i><span data-i18n="c1Item1">Hiragana, Katakana & Kanji လုံးရေ ၁၂၀+</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-torii mt-1"></i><span data-i18n="c1Item2">နေ့စဉ်သုံး အခြေခံ စကားပြော (Kaiwa) နှင့် Listening</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-torii mt-1"></i><span data-i18n="c1Item3">Weekday (Mon–Thu) သို့မဟုတ် Weekend (Sat–Sun)</span></li>
             </ul>
           </div>
-          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+          <div class="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/10">
             <div>
               <span class="text-xs text-gray-400 block" data-i18n="modeLabel">သင်ကြားမှုပုံစံ</span>
               <span class="text-sm font-bold text-white">In-Person / Zoom Live</span>
             </div>
-            <button onclick="inquireCourse('JLPT N5 Basic')" class="px-5 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-sm font-bold transition-all shadow-torii-glow" data-i18n="btnEnroll">
+            <button onclick="inquireCourse('JLPT N5 Basic')" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-sm font-bold transition-all shadow-torii-glow" data-i18n="btnEnroll">
               သင်တန်းအပ်ရန်
             </button>
           </div>
         </div>
 
         <!-- Course 2: JLPT N4 -->
-        <div data-category="basic" class="course-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div data-category="basic" class="course-card glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sakura/20 text-sakura border border-sakura/30">JLPT N4 • ELEMENTARY</span>
               <span class="text-xs font-semibold text-gray-400 flex items-center gap-1.5">
                 <i class="fa-regular fa-clock text-sakura"></i>
                 <span data-i18n="c2Duration">ကြာမြင့်ချိန် - ၃.၅ လ (3.5 Months)</span>
               </span>
             </div>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2" data-i18n="c2Title">JLPT N4 & JFT-Basic ပြင်ဆင်ရေးသင်တန်း</h3>
-            <p class="text-sm text-gray-300 mb-5" data-i18n="c2Desc">
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-2 leading-snug" data-i18n="c2Title">JLPT N4 & JFT-Basic ပြင်ဆင်ရေးသင်တန်း</h3>
+            <p class="text-xs sm:text-sm text-gray-300 mb-5 leading-relaxed" data-i18n="c2Desc">
               ဂျပန်နိုင်ငံသို့ Tokutei Ginou (SSW) ဖြင့် အလုပ်သွားရောက်လိုသူများ မဖြစ်မနေ အောင်မြင်ရမည့် N4 / JFT A2 အဆင့်ကို အထူးလေ့ကျင့်ပေးပါသည်။
             </p>
-            <ul class="space-y-2.5 text-sm text-gray-300 border-t border-white/10 pt-4 mb-6">
-              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-sakura"></i><span data-i18n="c2Item1">Minna no Nihongo Lesson 26–50 & Kanji ၃၀၀+</span></li>
-              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-sakura"></i><span data-i18n="c2Item2">JFT-Basic CBT စာမေးပွဲ ပုံစံတူ လေ့ကျင့်ခန်းများ</span></li>
-              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-sakura"></i><span data-i18n="c2Item3">အလုပ်အင်တာဗျူးအတွက် ကိုယ်ရေးမိတ်ဆက် (Jikoshoukai)</span></li>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 border-t border-white/10 pt-4 mb-6">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sakura mt-1"></i><span data-i18n="c2Item1">Minna no Nihongo Lesson 26–50 & Kanji ၃၀၀+</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sakura mt-1"></i><span data-i18n="c2Item2">JFT-Basic CBT စာမေးပွဲ ပုံစံတူ လေ့ကျင့်ခန်းများ</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sakura mt-1"></i><span data-i18n="c2Item3">အလုပ်အင်တာဗျူးအတွက် ကိုယ်ရေးမိတ်ဆက် (Jikoshoukai)</span></li>
             </ul>
           </div>
-          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+          <div class="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/10">
             <div>
               <span class="text-xs text-gray-400 block" data-i18n="modeLabel">သင်ကြားမှုပုံစံ</span>
               <span class="text-sm font-bold text-white">In-Person / Zoom Live</span>
             </div>
-            <button onclick="inquireCourse('JLPT N4 / JFT-Basic')" class="px-5 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-sm font-bold transition-all shadow-torii-glow" data-i18n="btnEnroll">
+            <button onclick="inquireCourse('JLPT N4 / JFT-Basic')" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-sm font-bold transition-all shadow-torii-glow" data-i18n="btnEnroll">
               သင်တန်းအပ်ရန်
             </button>
           </div>
         </div>
 
         <!-- Course 3: JLPT N3 -->
-        <div data-category="inter" class="course-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div data-category="inter" class="course-card glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white border border-white/25">JLPT N3 • INTERMEDIATE</span>
               <span class="text-xs font-semibold text-gray-400 flex items-center gap-1.5">
                 <i class="fa-regular fa-clock text-sakura"></i>
                 <span data-i18n="c3Duration">ကြာမြင့်ချိန် - ၄ လ (4 Months)</span>
               </span>
             </div>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2" data-i18n="c3Title">JLPT N3 အလယ်အလတ်တန်း (ပညာတော်သင် / Engineer)</h3>
-            <p class="text-sm text-gray-300 mb-5" data-i18n="c3Desc">
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-2 leading-snug" data-i18n="c3Title">JLPT N3 အလယ်အလတ်တန်း (ပညာတော်သင် / Engineer)</h3>
+            <p class="text-xs sm:text-sm text-gray-300 mb-5 leading-relaxed" data-i18n="c3Desc">
               ဂျပန်တက္ကသိုလ်/ကောလိပ် တက်ရောက်လိုသူများနှင့် IT / Engineer ဗီဇာဖြင့် လစာကောင်းကောင်း အလုပ်လုပ်ကိုင်လိုသူများအတွက် အထူးသင့်လျော်ပါသည်။
             </p>
-            <ul class="space-y-2.5 text-sm text-gray-300 border-t border-white/10 pt-4 mb-6">
-              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-torii"></i><span data-i18n="c3Item1">Soumatome / Shin Kanzen Master Grammar & Reading</span></li>
-              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-torii"></i><span data-i18n="c3Item2">Kanji လုံးရေ ၆၅၀+ နှင့် Business Keigo အခြေခံ</span></li>
-              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-torii"></i><span data-i18n="c3Item3">အပတ်စဉ် Past Paper Mock Tests စစ်ဆေးပေးခြင်း</span></li>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 border-t border-white/10 pt-4 mb-6">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-torii mt-1"></i><span data-i18n="c3Item1">Soumatome / Shin Kanzen Master Grammar & Reading</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-torii mt-1"></i><span data-i18n="c3Item2">Kanji လုံးရေ ၆၅၀+ နှင့် Business Keigo အခြေခံ</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-torii mt-1"></i><span data-i18n="c3Item3">အပတ်စဉ် Past Paper Mock Tests စစ်ဆေးပေးခြင်း</span></li>
             </ul>
           </div>
-          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+          <div class="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/10">
             <div>
               <span class="text-xs text-gray-400 block" data-i18n="modeLabel">သင်ကြားမှုပုံစံ</span>
               <span class="text-sm font-bold text-white">In-Person / Zoom Live</span>
             </div>
-            <button onclick="inquireCourse('JLPT N3 Intermediate')" class="px-5 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-sm font-bold transition-all shadow-torii-glow" data-i18n="btnEnroll">
+            <button onclick="inquireCourse('JLPT N3 Intermediate')" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-sm font-bold transition-all shadow-torii-glow" data-i18n="btnEnroll">
               သင်တန်းအပ်ရန်
             </button>
           </div>
         </div>
 
         <!-- Course 4: Tokutei Ginou (SSW) & Interview Kaiwa -->
-        <div data-category="ssw" class="course-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div data-category="ssw" class="course-card glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-torii/20 text-sakura border border-sakura/30">SSW & KAIWA • JOB READY</span>
               <span class="text-xs font-semibold text-gray-400 flex items-center gap-1.5">
                 <i class="fa-regular fa-clock text-sakura"></i>
                 <span data-i18n="c4Duration">ကြာမြင့်ချိန် - ၁.၅ လ (6 Weeks)</span>
               </span>
             </div>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2" data-i18n="c4Title">Tokutei Ginou (SSW) Skill & အင်တာဗျူး အထူးသင်တန်း</h3>
-            <p class="text-sm text-gray-300 mb-5" data-i18n="c4Desc">
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-2 leading-snug" data-i18n="c4Title">Tokutei Ginou (SSW) Skill & အင်တာဗျူး အထူးသင်တန်း</h3>
+            <p class="text-xs sm:text-sm text-gray-300 mb-5 leading-relaxed" data-i18n="c4Desc">
               စားသောက်ဆိုင် (Food Service)၊ သူနာပြု (Kaigo)၊ စိုက်ပျိုးရေး၊ ဆောက်လုပ်ရေး စသည့် SSW Skill စာမေးပွဲများနှင့် ဂျပန်သူဌေး တိုက်ရိုက်အင်တာဗျူး အထူးသင်တန်း။
             </p>
-            <ul class="space-y-2.5 text-sm text-gray-300 border-t border-white/10 pt-4 mb-6">
-              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-sakura"></i><span data-i18n="c4Item1">Kaigo / Food Service / Agriculture SSW ဘာသာရပ်များ</span></li>
-              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-sakura"></i><span data-i18n="c4Item2">ဂျပန်ယဉ်ကျေးမှု (Manner) နှင့် အင်တာဗျူး အမေးအဖြေ</span></li>
-              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-sakura"></i><span data-i18n="c4Item3">အလုပ်ခေါ်စာ (Job Offer) များနှင့် တိုက်ရိုက်ချိတ်ဆက်ပေးမှု</span></li>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 border-t border-white/10 pt-4 mb-6">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sakura mt-1"></i><span data-i18n="c4Item1">Kaigo / Food Service / Agriculture SSW ဘာသာရပ်များ</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sakura mt-1"></i><span data-i18n="c4Item2">ဂျပန်ယဉ်ကျေးမှု (Manner) နှင့် အင်တာဗျူး အမေးအဖြေ</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sakura mt-1"></i><span data-i18n="c4Item3">အလုပ်ခေါ်စာ (Job Offer) များနှင့် တိုက်ရိုက်ချိတ်ဆက်ပေးမှု</span></li>
             </ul>
           </div>
-          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+          <div class="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/10">
             <div>
               <span class="text-xs text-gray-400 block" data-i18n="modeLabel">သင်ကြားမှုပုံစံ</span>
               <span class="text-sm font-bold text-white">Intensive Batch</span>
             </div>
-            <button onclick="inquireCourse('Tokutei Ginou SSW & Interview')" class="px-5 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-sm font-bold transition-all shadow-torii-glow" data-i18n="btnEnroll">
+            <button onclick="inquireCourse('Tokutei Ginou SSW & Interview')" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-sm font-bold transition-all shadow-torii-glow" data-i18n="btnEnroll">
               သင်တန်းအပ်ရန်
             </button>
           </div>
@@ -571,115 +617,115 @@
     <!-- ========================================================= -->
     <!-- PAGE 3: PAYMENT                                           -->
     <!-- ========================================================= -->
-    <section id="page-payment" class="page-section hidden space-y-10">
+    <section id="page-payment" class="page-section hidden space-y-8 sm:space-y-10">
       <div class="border-b border-white/10 pb-6">
         <span class="text-xs font-bold uppercase tracking-widest text-torii" data-i18n="payTag">TUITION & PAYMENT OPTIONS</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1" data-i18n="payTitle">သင်တန်းကြေး ပေးသွင်းမှုစနစ်</h2>
-        <p class="text-sm sm:text-base text-gray-400 mt-2 max-w-2xl" data-i18n="paySubtitle">
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-snug" data-i18n="payTitle">သင်တန်းကြေး ပေးသွင်းမှုစနစ်</h2>
+        <p class="text-xs sm:text-base text-gray-400 mt-2 max-w-2xl leading-relaxed" data-i18n="paySubtitle">
           ကျောင်းသား/သူများ အဆင်ပြေလွယ်ကူစေရန် တစ်ကြိမ်တည်း ပေးသွင်းမှု (Full Payment) အပြင် အရစ်ကျ (Installment Plan) ဖြင့်ပါ ပေးသွင်းနိုင်ပါသည်။
         </p>
       </div>
 
       <!-- Tuition Plans Comparison -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         <!-- Plan 1: Full Payment -->
-        <div class="glass-card rounded-3xl p-7 border-torii/50 relative overflow-hidden">
-          <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-torii text-white text-xs font-bold" data-i18n="payBadge1">POPULAR • 10% OFF</div>
-          <h3 class="text-xl font-extrabold text-white mb-2" data-i18n="plan1Title">တစ်ကြိမ်တည်း အပြေပေးသွင်းခြင်း (Full Payment)</h3>
-          <p class="text-sm text-gray-400 mb-5" data-i18n="plan1Desc">သင်တန်းစတင်အပ်နှံချိန်တွင် တစ်ကြိမ်တည်း ပေးသွင်းပါက သင်တန်းကြေး Discount နှင့် ဖတ်စာအုပ် (PDF / Hardcopy) လက်ဆောင်ရရှိပါမည်။</p>
-          <ul class="space-y-3 text-sm text-gray-200">
-            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-torii"></i><span data-i18n="plan1Li1">သင်တန်းကြေး ၁၀% သက်သာခွင့် (10% Early Bird Discount)</span></li>
-            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-torii"></i><span data-i18n="plan1Li2">သင်ခန်းစာ Record ဗီဒီယိုများ ပြန်လည်ကြည့်ရှုခွင့်</span></li>
-            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-torii"></i><span data-i18n="plan1Li3">အပိုထပ်ဆောင်း ဝန်ဆောင်ခ (Hidden Fees) လုံးဝမရှိပါ</span></li>
+        <div class="glass-card rounded-3xl p-5 sm:p-7 border-torii/50 relative overflow-hidden">
+          <div class="inline-block sm:absolute sm:top-4 sm:right-4 mb-3 sm:mb-0 px-3 py-1 rounded-full bg-torii text-white text-xs font-bold" data-i18n="payBadge1">POPULAR • 10% OFF</div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 leading-snug sm:pr-28" data-i18n="plan1Title">တစ်ကြိမ်တည်း အပြေပေးသွင်းခြင်း (Full Payment)</h3>
+          <p class="text-xs sm:text-sm text-gray-400 mb-5 leading-relaxed" data-i18n="plan1Desc">သင်တန်းစတင်အပ်နှံချိန်တွင် တစ်ကြိမ်တည်း ပေးသွင်းပါက သင်တန်းကြေး Discount နှင့် ဖတ်စာအုပ် (PDF / Hardcopy) လက်ဆောင်ရရှိပါမည်။</p>
+          <ul class="space-y-3 text-xs sm:text-sm text-gray-200">
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-torii mt-1"></i><span data-i18n="plan1Li1">သင်တန်းကြေး ၁၀% သက်သာခွင့် (10% Early Bird Discount)</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-torii mt-1"></i><span data-i18n="plan1Li2">သင်ခန်းစာ Record ဗီဒီယိုများ ပြန်လည်ကြည့်ရှုခွင့်</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-torii mt-1"></i><span data-i18n="plan1Li3">အပိုထပ်ဆောင်း ဝန်ဆောင်ခ (Hidden Fees) လုံးဝမရှိပါ</span></li>
           </ul>
         </div>
 
         <!-- Plan 2: 2-Installment Plan -->
-        <div class="glass-card rounded-3xl p-7 relative">
-          <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/10 text-sakura text-xs font-bold" data-i18n="payBadge2">FLEXIBLE</div>
-          <h3 class="text-xl font-extrabold text-white mb-2" data-i18n="plan2Title">၂ ကြိမ်ခွဲ၍ အရစ်ကျပေးသွင်းခြင်း (2-Installment Plan)</h3>
-          <p class="text-sm text-gray-400 mb-5" data-i18n="plan2Desc">ကျောင်းသားများ ငွေကြေးဝန်ထုပ်ဝန်ပိုး သက်သာစေရန် အတိုးမဲ့ (0% Interest) ၂ ကြိမ်ခွဲသွင်းနိုင်ပါသည်။</p>
-          <ul class="space-y-3 text-sm text-gray-200">
-            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-sakura"></i><span data-i18n="plan2Li1">ပထမအရစ် (50%) - သင်တန်းစတင်အပ်နှံချိန်</span></li>
-            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-sakura"></i><span data-i18n="plan2Li2">ဒုတိယအရစ် (50%) - သင်တန်းကာလ ၁ လပြည့်ချိန်</span></li>
-            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-sakura"></i><span data-i18n="plan2Li3">အတိုးနှုန်း ၀% (Zero Interest Rate)</span></li>
+        <div class="glass-card rounded-3xl p-5 sm:p-7 relative">
+          <div class="inline-block sm:absolute sm:top-4 sm:right-4 mb-3 sm:mb-0 px-3 py-1 rounded-full bg-white/10 text-sakura text-xs font-bold" data-i18n="payBadge2">FLEXIBLE</div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 leading-snug sm:pr-24" data-i18n="plan2Title">၂ ကြိမ်ခွဲ၍ အရစ်ကျပေးသွင်းခြင်း (2-Installment Plan)</h3>
+          <p class="text-xs sm:text-sm text-gray-400 mb-5 leading-relaxed" data-i18n="plan2Desc">ကျောင်းသားများ ငွေကြေးဝန်ထုပ်ဝန်ပိုး သက်သာစေရန် အတိုးမဲ့ (0% Interest) ၂ ကြိမ်ခွဲသွင်းနိုင်ပါသည်။</p>
+          <ul class="space-y-3 text-xs sm:text-sm text-gray-200">
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sakura mt-1"></i><span data-i18n="plan2Li1">ပထမအရစ် (50%) - သင်တန်းစတင်အပ်နှံချိန်</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sakura mt-1"></i><span data-i18n="plan2Li2">ဒုတိယအရစ် (50%) - သင်တန်းကာလ ၁ လပြည့်ချိန်</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sakura mt-1"></i><span data-i18n="plan2Li3">အတိုးနှုန်း ၀% (Zero Interest Rate)</span></li>
           </ul>
         </div>
       </div>
 
       <!-- Accepted Digital Wallets & Banks -->
       <div class="space-y-4">
-        <h3 class="text-xl font-extrabold text-white" data-i18n="payMethodsHeading">လက်ခံသော ငွေပေးချေမှု နည်းလမ်းများ (Accepted Payment Methods)</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug" data-i18n="payMethodsHeading">လက်ခံသော ငွေပေးချေမှု နည်းလမ်းများ (Accepted Payment Methods)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 
           <!-- KBZPay -->
-          <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-[#0054A6] text-white font-black flex items-center justify-center text-sm shrink-0">KPay</div>
-              <div>
-                <h4 class="font-bold text-white text-base">KBZPay</h4>
-                <p class="text-xs text-gray-400">WAM Education • 09-770-000-XXX</p>
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#0054A6] text-white font-black flex items-center justify-center text-sm shrink-0">KPay</div>
+              <div class="min-w-0">
+                <h4 class="font-bold text-white text-sm sm:text-base">KBZPay</h4>
+                <p class="text-xs text-gray-400 truncate">WAM Education • 09-770-000-XXX</p>
               </div>
             </div>
-            <button onclick="copyText('09770000000', 'KBZPay Number')" class="p-2.5 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors" title="Copy Number">
+            <button onclick="copyText('09770000000', 'KBZPay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
 
           <!-- WavePay -->
-          <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-[#FFD100] text-black font-black flex items-center justify-center text-sm shrink-0">Wave</div>
-              <div>
-                <h4 class="font-bold text-white text-base">WavePay</h4>
-                <p class="text-xs text-gray-400">WAM Education • 09-770-000-XXX</p>
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#FFD100] text-black font-black flex items-center justify-center text-sm shrink-0">Wave</div>
+              <div class="min-w-0">
+                <h4 class="font-bold text-white text-sm sm:text-base">WavePay</h4>
+                <p class="text-xs text-gray-400 truncate">WAM Education • 09-770-000-XXX</p>
               </div>
             </div>
-            <button onclick="copyText('09770000000', 'WavePay Number')" class="p-2.5 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors" title="Copy Number">
+            <button onclick="copyText('09770000000', 'WavePay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
 
           <!-- AYA Pay -->
-          <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-[#D91E2A] text-white font-black flex items-center justify-center text-sm shrink-0">AYA</div>
-              <div>
-                <h4 class="font-bold text-white text-base">AYA Pay / Banking</h4>
-                <p class="text-xs text-gray-400">WAM Center • 09-770-000-XXX</p>
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#D91E2A] text-white font-black flex items-center justify-center text-sm shrink-0">AYA</div>
+              <div class="min-w-0">
+                <h4 class="font-bold text-white text-sm sm:text-base">AYA Pay / Banking</h4>
+                <p class="text-xs text-gray-400 truncate">WAM Center • 09-770-000-XXX</p>
               </div>
             </div>
-            <button onclick="copyText('09770000000', 'AYA Pay Number')" class="p-2.5 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors" title="Copy Number">
+            <button onclick="copyText('09770000000', 'AYA Pay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
 
           <!-- CB Pay -->
-          <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-[#00A651] text-white font-black flex items-center justify-center text-sm shrink-0">CB</div>
-              <div>
-                <h4 class="font-bold text-white text-base">CB Pay / Banking</h4>
-                <p class="text-xs text-gray-400">WAM Center • 09-770-000-XXX</p>
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#00A651] text-white font-black flex items-center justify-center text-sm shrink-0">CB</div>
+              <div class="min-w-0">
+                <h4 class="font-bold text-white text-sm sm:text-base">CB Pay / Banking</h4>
+                <p class="text-xs text-gray-400 truncate">WAM Center • 09-770-000-XXX</p>
               </div>
             </div>
-            <button onclick="copyText('09770000000', 'CB Pay Number')" class="p-2.5 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors" title="Copy Number">
+            <button onclick="copyText('09770000000', 'CB Pay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
 
           <!-- Bank Transfer -->
-          <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4 sm:col-span-2">
-            <div class="flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-surface border border-white/15 text-sakura flex items-center justify-center text-lg shrink-0">
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 md:col-span-2">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-surface border border-white/15 text-sakura flex items-center justify-center text-lg shrink-0">
                 <i class="fa-solid fa-building-columns"></i>
               </div>
               <div>
-                <h4 class="font-bold text-white text-base" data-i18n="bankTitle">Direct Bank Transfer (KBZ / AYA / CB Special Account)</h4>
-                <p class="text-xs text-gray-400" data-i18n="bankDesc">ငွေလွှဲပြီးပါက ပြေစာ (Screenshot) ကို Messenger သို့မဟုတ် Viber သို့ ပေးပို့၍ အတည်ပြုနိုင်ပါသည်။</p>
+                <h4 class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="bankTitle">Direct Bank Transfer (KBZ / AYA / CB Special Account)</h4>
+                <p class="text-xs text-gray-400 mt-0.5 leading-relaxed" data-i18n="bankDesc">ငွေလွှဲပြီးပါက ပြေစာ (Screenshot) ကို Messenger သို့မဟုတ် Viber သို့ ပေးပို့၍ အတည်ပြုနိုင်ပါသည်။</p>
               </div>
             </div>
-            <button onclick="navigateTo('faqs')" class="px-4 py-2 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-xs font-bold shrink-0" data-i18n="sendSlipBtn">
+            <button onclick="navigateTo('faqs')" class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-xs font-bold shrink-0" data-i18n="sendSlipBtn">
               ပြေစာပို့ရန်
             </button>
           </div>
@@ -691,17 +737,17 @@
     <!-- ========================================================= -->
     <!-- PAGE 4: ABOUT US                                          -->
     <!-- ========================================================= -->
-    <section id="page-about" class="page-section hidden space-y-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-white/10 pb-10">
-        <div class="lg:col-span-7 space-y-5">
+    <section id="page-about" class="page-section hidden space-y-10 sm:space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center border-b border-white/10 pb-8 sm:pb-10">
+        <div class="lg:col-span-7 space-y-4 sm:space-y-5">
           <span class="text-xs font-bold uppercase tracking-widest text-sakura" data-i18n="aboutTag">ABOUT WAM CENTER</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight" data-i18n="aboutTitle">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-relaxed sm:leading-tight" data-i18n="aboutTitle">
             သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) ဖြင့် သင့်ဂျပန်အိပ်မက်ကို အကောင်အထည်ဖော်ပေးနေသော WAM
           </h2>
-          <p class="text-sm sm:text-base text-gray-300" data-i18n="aboutDesc1">
+          <p class="text-xs sm:text-base text-gray-300 leading-relaxed" data-i18n="aboutDesc1">
             WAM Japanese Language Center သည် မြန်မာလူငယ်များ ဂျပန်ဘာသာစကားကို အချိန်တိုအတွင်း မှန်ကန်ထိရောက်စွာ တတ်မြောက်စေရန်နှင့် စာသင်ခန်းမှစတင်ကာ ဂျပန်နိုင်ငံတွင် တရားဝင် အလုပ်အကိုင်ရရှိသည်အထိ အစအဆုံး တာဝန်ယူဝန်ဆောင်မှုပေးရန် ရည်ရွယ်တည်ထောင်ထားခြင်း ဖြစ်ပါသည်။
           </p>
-          <p class="text-sm sm:text-base text-gray-400" data-i18n="aboutDesc2">
+          <p class="text-xs sm:text-base text-gray-400 leading-relaxed" data-i18n="aboutDesc2">
             ကျောင်းသားတစ်ဦးချင်းစီ၏ စာလိုက်နိုင်မှုအပေါ် မူတည်၍ အနီးကပ် ဂရုစိုက်သင်ကြားပေးခြင်း၊ နေ့စဉ် အိမ်စာနှင့် Kanji စစ်ဆေးခြင်း၊ ဂျပန်ယဉ်ကျေးမှုနှင့် လုပ်ငန်းခွင်စည်းကမ်းများကိုပါ ထည့်သွင်းလေ့ကျင့်ပေးခြင်းတို့ကြောင့် အချိန်တိုအတွင်း ထူးချွန်စွာ အောင်မြင်ကြပါသည်။
           </p>
         </div>
@@ -712,43 +758,43 @@
               src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" 
               onerror="this.src='https://placehold.co/700x500/141418/FFFFFF?text=WAM+Sensei+and+Students'"
               alt="WAM Sensei Mentoring Students" 
-              class="w-full h-72 object-cover rounded-2xl"
+              class="w-full h-56 sm:h-72 object-cover rounded-2xl"
             />
-            <div class="p-4 flex items-center justify-between">
+            <div class="p-3.5 sm:p-4 flex items-center justify-between gap-2">
               <div>
                 <p class="text-white font-bold text-sm" data-i18n="aboutCaptionTitle">WAM Sensei & Career Team</p>
-                <p class="text-xs text-gray-400" data-i18n="aboutCaptionSub">စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯</p>
+                <p class="text-xs text-gray-400 mt-0.5" data-i18n="aboutCaptionSub">စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯</p>
               </div>
-              <span class="text-2xl">🏆</span>
+              <span class="text-2xl shrink-0">🏆</span>
             </div>
           </div>
         </div>
       </div>
 
       <!-- 3 Core Pillars of WAM -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="glass-card rounded-3xl p-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
           <div class="w-12 h-12 rounded-2xl bg-torii/20 text-torii flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-award"></i>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2" data-i18n="pillar1Title">အတွေ့အကြုံရင့် Sensei များ</h3>
-          <p class="text-sm text-gray-400" data-i18n="pillar1Desc">JLPT N1/N2 အောင်မြင်ပြီး ဂျပန်နိုင်ငံ အတွေ့အကြုံရှိ ဆရာ/ဆရာမများ ကိုယ်တိုင် အသံထွက်မှန်ကန်စွာ စနစ်တကျ သင်ကြားပေးပါသည်။</p>
+          <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="pillar1Title">အတွေ့အကြုံရင့် Sensei များ</h3>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="pillar1Desc">JLPT N1/N2 အောင်မြင်ပြီး ဂျပန်နိုင်ငံ အတွေ့အကြုံရှိ ဆရာ/ဆရာမများ ကိုယ်တိုင် အသံထွက်မှန်ကန်စွာ စနစ်တကျ သင်ကြားပေးပါသည်။</p>
         </div>
 
-        <div class="glass-card rounded-3xl p-6">
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
           <div class="w-12 h-12 rounded-2xl bg-sakura/20 text-sakura flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-users-viewfinder"></i>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2" data-i18n="pillar2Title">လူဦးရေ ကန့်သတ်သင်ကြားမှု</h3>
-          <p class="text-sm text-gray-400" data-i18n="pillar2Desc">ကျောင်းသားတိုင်း စကားပြော (Kaiwa) လေ့ကျင့်ခွင့်ရရှိစေရန်နှင့် စာမေးပွဲအောင်ချက် ကောင်းမွန်စေရန် အတန်းတစ်တန်းလျှင် လူဦးရေ ကန့်သတ်ထားပါသည်။</p>
+          <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="pillar2Title">လူဦးရေ ကန့်သတ်သင်ကြားမှု</h3>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="pillar2Desc">ကျောင်းသားတိုင်း စကားပြော (Kaiwa) လေ့ကျင့်ခွင့်ရရှိစေရန်နှင့် စာမေးပွဲအောင်ချက် ကောင်းမွန်စေရန် အတန်းတစ်တန်းလျှင် လူဦးရေ ကန့်သတ်ထားပါသည်။</p>
         </div>
 
-        <div class="glass-card rounded-3xl p-6">
+        <div class="glass-card rounded-3xl p-5 sm:p-6 md:col-span-2 lg:col-span-1">
           <div class="w-12 h-12 rounded-2xl bg-torii/20 text-torii flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-plane-departure"></i>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2" data-i18n="pillar3Title">တရားဝင် အလုပ်အကိုင်နှင့် ဗီဇာ</h3>
-          <p class="text-sm text-gray-400" data-i18n="pillar3Desc">သင်တန်းပြီးဆုံးပါက ဂျပန်ကုမ္ပဏီများနှင့် တိုက်ရိုက်အင်တာဗျူး ချိတ်ဆက်ပေးခြင်း၊ စာရွက်စာတမ်းနှင့် Visa ကိစ္စများကို တာဝန်ယူ ဆောင်ရွက်ပေးပါသည်။</p>
+          <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="pillar3Title">တရားဝင် အလုပ်အကိုင်နှင့် ဗီဇာ</h3>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="pillar3Desc">သင်တန်းပြီးဆုံးပါက ဂျပန်ကုမ္ပဏီများနှင့် တိုက်ရိုက်အင်တာဗျူး ချိတ်ဆက်ပေးခြင်း၊ စာရွက်စာတမ်းနှင့် Visa ကိစ္စများကို တာဝန်ယူ ဆောင်ရွက်ပေးပါသည်။</p>
         </div>
       </div>
     </section>
@@ -756,26 +802,26 @@
     <!-- ========================================================= -->
     <!-- PAGE 5: EXAM (GIANT SCREEN COUNTDOWN, LOCATION & TEST INFO) -->
     <!-- ========================================================= -->
-    <section id="page-exam" class="page-section hidden space-y-12">
+    <section id="page-exam" class="page-section hidden space-y-10 sm:space-y-12">
       <!-- Exam Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-sakura" data-i18n="examTag">JAPANESE LANGUAGE & SKILL EXAM CENTER</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1" data-i18n="examTitle">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-snug" data-i18n="examTitle">
             ဂျပန်ဘာသာစကား စာမေးပွဲ အချက်အလက်နှင့် Countdown
           </h2>
-          <p class="text-sm sm:text-base text-gray-400 mt-2 max-w-2xl" data-i18n="examSubtitle">
+          <p class="text-xs sm:text-base text-gray-400 mt-2 max-w-2xl leading-relaxed" data-i18n="examSubtitle">
             JLPT, JFT-Basic နှင့် Tokutei Ginou (SSW) စာမေးပွဲ ဖြေဆိုမည့် ကျောင်းသားများအတွက် Live Countdown Screen၊ စာမေးပွဲ ဖြေဆိုရာ နေရာနှင့် ဖြေဆိုပုံ အသေးစိတ်ကို စုစည်းဖော်ပြထားပါသည်။
           </p>
         </div>
       </div>
 
-      <!-- GIANT SCREEN COUNTDOWN TIMER -->
-      <div class="giant-screen-bezel rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+      <!-- GIANT SCREEN COUNTDOWN TIMER (Supports Mobile & Desktop Cinema/Fullscreen Mode) -->
+      <div id="giant-exam-screen" class="giant-screen-bezel rounded-3xl p-4 sm:p-8 lg:p-10 relative overflow-hidden">
         <!-- Subtle top LED bar -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
-          <div class="flex items-center gap-3">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-torii/20 border border-torii/50 text-sakura text-xs font-extrabold uppercase tracking-wider">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-5 border-b border-white/10">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-torii/20 border border-torii/50 text-sakura text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
               <span class="w-2 h-2 rounded-full bg-torii animate-ping"></span>
               <span data-i18n="screenLiveBadge">GIANT EXAM SCREEN • LIVE</span>
             </span>
@@ -784,57 +830,61 @@
 
           <!-- Exam Target Selector & Test Session Mode Controls -->
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="selectExamSchedule('jlpt')" id="exam-tab-jlpt" class="exam-sched-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-torii text-white shadow-torii-glow transition-all">
-              JLPT (N5–N3)
+            <button onclick="selectExamSchedule('jlpt')" id="exam-tab-jlpt" class="exam-sched-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold bg-torii text-white shadow-torii-glow transition-all">
+              JLPT (N5–N1)
             </button>
-            <button onclick="selectExamSchedule('jft')" id="exam-tab-jft" class="exam-sched-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-surface text-gray-300 hover:text-white border border-white/10 transition-all">
+            <button onclick="selectExamSchedule('jft')" id="exam-tab-jft" class="exam-sched-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold bg-surface text-gray-300 hover:text-white border border-white/10 transition-all">
               JFT-Basic
             </button>
-            <button onclick="selectExamSchedule('ssw')" id="exam-tab-ssw" class="exam-sched-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-surface text-gray-300 hover:text-white border border-white/10 transition-all">
-              SSW Skill Test
+            <button onclick="selectExamSchedule('ssw')" id="exam-tab-ssw" class="exam-sched-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold bg-surface text-gray-300 hover:text-white border border-white/10 transition-all">
+              SSW / NAT
             </button>
-            <button onclick="toggleSimulationMode()" id="sim-mode-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-sakura/25 text-sakura border border-sakura/40 transition-all flex items-center gap-1.5">
+            <button onclick="toggleSimulationMode()" id="sim-mode-btn" class="min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-sakura/25 text-sakura border border-sakura/40 transition-all flex items-center gap-1.5">
               <i class="fa-solid fa-stopwatch"></i>
-              <span data-i18n="simTimerBtn">Exam Hall 180m Timer</span>
+              <span data-i18n="simTimerBtn">180m Timer</span>
+            </button>
+            <button onclick="toggleCinemaScreen()" id="cinema-mode-btn" class="min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold bg-surface hover:bg-white/15 text-white border border-white/15 transition-all flex items-center gap-1.5" title="Toggle Fullscreen Cinema Mode">
+              <i id="cinema-mode-icon" class="fa-solid fa-expand"></i>
+              <span id="cinema-mode-text" data-i18n="fullscreenBtn">Full Screen</span>
             </button>
           </div>
         </div>
 
-        <!-- Giant Digital Readout Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 my-7 sm:my-9">
-          <!-- Days / Hours -->
-          <div class="bg-obsidian/90 border border-white/10 rounded-2xl p-4 sm:p-6 text-center">
-            <div id="cd-days" class="led-digit text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight">00</div>
-            <div id="cd-label-1" class="mt-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-sakura" data-i18n="unitDays">DAYS</div>
+        <!-- Giant Digital Readout Grid (2x2 on mobile < 640px, 4 cols on sm+) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 my-6 sm:my-9">
+          <!-- Days / Session -->
+          <div class="bg-obsidian/90 border border-white/10 rounded-2xl p-3.5 sm:p-6 text-center">
+            <div id="cd-days" class="led-digit text-3xl sm:text-5xl md:text-7xl font-black text-white tracking-tight">00</div>
+            <div id="cd-label-1" class="mt-1.5 sm:mt-2 text-[11px] sm:text-sm font-bold uppercase tracking-widest text-sakura" data-i18n="unitDays">DAYS</div>
           </div>
 
-          <!-- Hours / Minutes -->
-          <div class="bg-obsidian/90 border border-white/10 rounded-2xl p-4 sm:p-6 text-center">
-            <div id="cd-hours" class="led-digit text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight">00</div>
-            <div id="cd-label-2" class="mt-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-gray-300" data-i18n="unitHours">HOURS</div>
+          <!-- Hours -->
+          <div class="bg-obsidian/90 border border-white/10 rounded-2xl p-3.5 sm:p-6 text-center">
+            <div id="cd-hours" class="led-digit text-3xl sm:text-5xl md:text-7xl font-black text-white tracking-tight">00</div>
+            <div id="cd-label-2" class="mt-1.5 sm:mt-2 text-[11px] sm:text-sm font-bold uppercase tracking-widest text-gray-300" data-i18n="unitHours">HOURS</div>
           </div>
 
-          <!-- Minutes / Seconds -->
-          <div class="bg-obsidian/90 border border-white/10 rounded-2xl p-4 sm:p-6 text-center">
-            <div id="cd-minutes" class="led-digit-accent text-4xl sm:text-6xl lg:text-7xl font-black text-sakura tracking-tight">00</div>
-            <div id="cd-label-3" class="mt-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-sakura" data-i18n="unitMinutes">MINUTES</div>
+          <!-- Minutes -->
+          <div class="bg-obsidian/90 border border-white/10 rounded-2xl p-3.5 sm:p-6 text-center">
+            <div id="cd-minutes" class="led-digit-accent text-3xl sm:text-5xl md:text-7xl font-black text-sakura tracking-tight">00</div>
+            <div id="cd-label-3" class="mt-1.5 sm:mt-2 text-[11px] sm:text-sm font-bold uppercase tracking-widest text-sakura" data-i18n="unitMinutes">MINUTES</div>
           </div>
 
-          <!-- Seconds / Status -->
-          <div class="bg-obsidian/90 border border-torii/40 rounded-2xl p-4 sm:p-6 text-center relative overflow-hidden">
-            <div id="cd-seconds" class="led-digit text-4xl sm:text-6xl lg:text-7xl font-black text-torii tracking-tight">00</div>
-            <div id="cd-label-4" class="mt-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-white" data-i18n="unitSeconds">SECONDS</div>
+          <!-- Seconds -->
+          <div class="bg-obsidian/90 border border-torii/40 rounded-2xl p-3.5 sm:p-6 text-center relative overflow-hidden">
+            <div id="cd-seconds" class="led-digit text-3xl sm:text-5xl md:text-7xl font-black text-torii tracking-tight">00</div>
+            <div id="cd-label-4" class="mt-1.5 sm:mt-2 text-[11px] sm:text-sm font-bold uppercase tracking-widest text-white" data-i18n="unitSeconds">SECONDS</div>
           </div>
         </div>
 
         <!-- Screen Footer Note & Simulation Reset -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/10 text-xs sm:text-sm text-gray-300">
-          <p id="exam-screen-caption" class="flex items-center gap-2">
-            <i class="fa-solid fa-circle-info text-torii"></i>
+          <p id="exam-screen-caption" class="flex items-start sm:items-center gap-2 leading-relaxed">
+            <i class="fa-solid fa-circle-info text-torii mt-1 sm:mt-0 shrink-0"></i>
             <span data-i18n="screenNote">ကျောင်းသားများ စာမေးပွဲရက်နီးကပ်လာသည်နှင့်အမျှ Revision Plan ကို ဤ Giant Screen ဖြင့် စီမံခန့်ခွဲနိုင်ပါသည်။</span>
           </p>
-          <div id="sim-controls" class="hidden items-center gap-2">
-            <button onclick="resetSimTimer()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold" data-i18n="resetSimBtn">
+          <div id="sim-controls" class="hidden items-center gap-2 shrink-0">
+            <button onclick="resetSimTimer()" class="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold" data-i18n="resetSimBtn">
               Reset 180:00
             </button>
           </div>
@@ -842,56 +892,56 @@
       </div>
 
       <!-- EXAM LOCATION & VENUE DETAILS -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-7 space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-torii/20 border border-torii/40 text-torii flex items-center justify-center text-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+        <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+          <div class="flex items-start sm:items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-torii/20 border border-torii/40 text-torii flex items-center justify-center text-lg shrink-0">
               <i class="fa-solid fa-location-dot"></i>
             </div>
             <div>
               <span class="text-xs font-bold uppercase tracking-widest text-sakura" data-i18n="examLocTag">EXAMINATION VENUE & REPORTING</span>
-              <h3 class="text-xl font-extrabold text-white" data-i18n="examLocTitle">စာမေးပွဲ ဖြေဆိုရာ နေရာနှင့် လိုက်နာရမည့် အချက်များ</h3>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug" data-i18n="examLocTitle">စာမေးပွဲ ဖြေဆိုရာ နေရာနှင့် လိုက်နာရမည့် အချက်များ</h3>
             </div>
           </div>
 
-          <p class="text-sm text-gray-300" data-i18n="examLocDesc">
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="examLocDesc">
             WAM Mock Exam နှင့် Pre-Test Session များကို Dagon Township, Yangon ရှိ WAM Center တွင် ကျင်းပပြီး တရားဝင် JLPT / JFT-Basic / SSW စာမေးပွဲ နေရာအတည်ပြုချက်များကို ကျောင်းသားတစ်ဦးချင်းစီ၏ Voucher / Admission Card အတိုင်း လမ်းညွှန်ပေးပါသည်။
           </p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-2">
             <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4">
               <p class="text-xs font-bold text-sakura uppercase" data-i18n="venueAreaLabel">Venue District</p>
               <p class="text-sm font-bold text-white mt-1" data-i18n="dagonAddressShort">Dagon Township, Yangon, Myanmar</p>
-              <p class="text-xs text-gray-400 mt-1" data-i18n="dagonLandmark">Near Shwedagon Pagoda West / Pyay Road Corridor, Dagon</p>
+              <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="dagonLandmark">Near Shwedagon Pagoda West / Pyay Road Corridor, Dagon</p>
             </div>
             <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4">
               <p class="text-xs font-bold text-torii uppercase" data-i18n="reportingLabel">Reporting Time</p>
-              <p class="text-sm font-bold text-white mt-1" data-i18n="reportingTime">စာမေးပွဲ မစတင်မီ မိနစ် (၄၅) ကြိုတင်ရောက်ရှိရန်</p>
-              <p class="text-xs text-gray-400 mt-1" data-i18n="reportingSub">Gate closes 15 mins prior to exam start</p>
+              <p class="text-sm font-bold text-white mt-1 leading-snug" data-i18n="reportingTime">စာမေးပွဲ မစတင်မီ မိနစ် (၄၅) ကြိုတင်ရောက်ရှိရန်</p>
+              <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="reportingSub">Gate closes 15 mins prior to exam start</p>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7 space-y-4">
-          <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
-            <i class="fa-solid fa-clipboard-check text-sakura"></i>
+        <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2 leading-snug">
+            <i class="fa-solid fa-clipboard-check text-sakura shrink-0"></i>
             <span data-i18n="reqItemsTitle">စာမေးပွဲ နေ့တွင် ယူဆောင်လာရမည့် အရာများ</span>
           </h3>
-          <ul class="space-y-3 text-sm text-gray-300">
+          <ul class="space-y-3 text-xs sm:text-sm text-gray-300 leading-relaxed">
             <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-id-card text-torii mt-1"></i>
+              <i class="fa-solid fa-id-card text-torii mt-1 shrink-0"></i>
               <span data-i18n="reqItem1">မူရင်း နိုင်ငံသားစိစစ်ရေးကတ် (NRC) သို့မဟုတ် Passport</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-ticket text-sakura mt-1"></i>
+              <i class="fa-solid fa-ticket text-sakura mt-1 shrink-0"></i>
               <span data-i18n="reqItem2">စာမေးပွဲ ဖြေဆိုခွင့်ကတ် (Test Voucher / Admission Slip)</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-pencil text-torii mt-1"></i>
+              <i class="fa-solid fa-pencil text-torii mt-1 shrink-0"></i>
               <span data-i18n="reqItem3">HB Pencil / Eraser (Paper Test) သို့မဟုတ် Candidate Login (CBT)</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-ban text-sakura mt-1"></i>
+              <i class="fa-solid fa-ban text-sakura mt-1 shrink-0"></i>
               <span data-i18n="reqItem4">Smartwatch / Mobile Phone များကို စာမေးပွဲခန်းအတွင်း ပိတ်ထားရန်</span>
             </li>
           </ul>
@@ -899,58 +949,58 @@
       </div>
 
       <!-- COMPREHENSIVE JAPANESE LANGUAGE TEST EXAM INFORMATION -->
-      <div class="space-y-6">
+      <div class="space-y-5 sm:space-y-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-torii" data-i18n="testGuideTag">JAPANESE TEST GUIDE</span>
-          <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1" data-i18n="testGuideTitle">
+          <h3 class="text-xl sm:text-3xl font-extrabold text-white mt-1 leading-snug" data-i18n="testGuideTitle">
             ဂျပန်ဘာသာစကား စာမေးပွဲ အမျိုးအစားများနှင့် အမှတ်ပေးစနစ်
           </h3>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           <!-- Test 1: JLPT -->
-          <div class="glass-card rounded-3xl p-6 space-y-3">
-            <div class="flex items-center justify-between">
+          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-torii/20 text-torii border border-torii/30">JLPT (N1–N5)</span>
               <span class="text-xs text-gray-400">July & December</span>
             </div>
-            <h4 class="text-lg font-extrabold text-white" data-i18n="jlptCardTitle">Japanese-Language Proficiency Test</h4>
-            <p class="text-sm text-gray-300" data-i18n="jlptCardDesc">
+            <h4 class="text-base sm:text-lg font-extrabold text-white leading-snug" data-i18n="jlptCardTitle">Japanese-Language Proficiency Test</h4>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="jlptCardDesc">
               N5 (အခြေခံ) မှ N1 (ကျွမ်းကျင်) အထိ ၅ ဆင့်ရှိပြီး ပညာသင်နှင့် ကုမ္ပဏီအလုပ်အကိုင်များတွင် အသိအမှတ်ပြုမှု အမြင့်မားဆုံး စာမေးပွဲ ဖြစ်ပါသည်။
             </p>
-            <div class="pt-3 border-t border-white/10 text-xs text-gray-400 space-y-1.5">
+            <div class="pt-3 border-t border-white/10 text-xs text-gray-400 space-y-1.5 leading-relaxed">
               <p><strong class="text-white" data-i18n="secLabel">Sections:</strong> <span data-i18n="jlptSec">Language Knowledge (Vocab/Kanji/Grammar), Reading, Listening</span></p>
               <p><strong class="text-white" data-i18n="passLabel">Passing:</strong> <span data-i18n="jlptPass">Total score + sectional minimum pass marks required</span></p>
             </div>
           </div>
 
           <!-- Test 2: JFT-Basic -->
-          <div class="glass-card rounded-3xl p-6 space-y-3">
-            <div class="flex items-center justify-between">
+          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sakura/20 text-sakura border border-sakura/30">JFT-BASIC (A2)</span>
               <span class="text-xs text-gray-400">CBT Computer Test</span>
             </div>
-            <h4 class="text-lg font-extrabold text-white" data-i18n="jftCardTitle">Japan Foundation Test for Basic Japanese</h4>
-            <p class="text-sm text-gray-300" data-i18n="jftCardDesc">
+            <h4 class="text-base sm:text-lg font-extrabold text-white leading-snug" data-i18n="jftCardTitle">Japan Foundation Test for Basic Japanese</h4>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="jftCardDesc">
               Tokutei Ginou (SSW) ဗီဇာဖြင့် ဂျပန်နိုင်ငံတွင် အလုပ်လုပ်ကိုင်ရန် နေ့စဉ်လူနေမှုဘဝနှင့် လုပ်ငန်းခွင်သုံး ဂျပန်စာ အခြေခံကို စစ်ဆေးသည့် CBT စာမေးပွဲ ဖြစ်ပါသည်။
             </p>
-            <div class="pt-3 border-t border-white/10 text-xs text-gray-400 space-y-1.5">
+            <div class="pt-3 border-t border-white/10 text-xs text-gray-400 space-y-1.5 leading-relaxed">
               <p><strong class="text-white" data-i18n="secLabel">Sections:</strong> <span data-i18n="jftSec">Script & Vocab, Conversation & Expression, Listening Comprehension, Reading</span></p>
               <p><strong class="text-white" data-i18n="passLabel">Passing:</strong> <span data-i18n="jftPass">A2 level benchmark with instant CBT result summary</span></p>
             </div>
           </div>
 
           <!-- Test 3: SSW & Supplementary Tests -->
-          <div class="glass-card rounded-3xl p-6 space-y-3">
-            <div class="flex items-center justify-between">
+          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3 md:col-span-2 lg:col-span-1">
+            <div class="flex items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white border border-white/25">SSW / NAT / TOP-J</span>
               <span class="text-xs text-gray-400">Skill & Language</span>
             </div>
-            <h4 class="text-lg font-extrabold text-white" data-i18n="sswCardTitle">Specified Skilled Worker & Partner Tests</h4>
-            <p class="text-sm text-gray-300" data-i18n="sswCardDesc">
+            <h4 class="text-base sm:text-lg font-extrabold text-white leading-snug" data-i18n="sswCardTitle">Specified Skilled Worker & Partner Tests</h4>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="sswCardDesc">
               Food Service (စားသောက်ဆိုင်)၊ Kaigo (သူနာပြု)၊ Agriculture (စိုက်ပျိုးရေး) Skill Test များနှင့် NAT-TEST / Top-J စာမေးပွဲများအတွက် လေ့ကျင့်ပေးပါသည်။
             </p>
-            <div class="pt-3 border-t border-white/10 text-xs text-gray-400 space-y-1.5">
+            <div class="pt-3 border-t border-white/10 text-xs text-gray-400 space-y-1.5 leading-relaxed">
               <p><strong class="text-white" data-i18n="secLabel">Focus:</strong> <span data-i18n="sswSec">Industry terminology, hygiene/safety rules, situational roleplay</span></p>
               <p><strong class="text-white" data-i18n="passLabel">Career Link:</strong> <span data-i18n="sswPass">Direct pathway to Japanese employer interview matching</span></p>
             </div>
@@ -962,25 +1012,25 @@
     <!-- ========================================================= -->
     <!-- PAGE 6: FAQs & CONTACT US (WITH DAGON LOCATION)           -->
     <!-- ========================================================= -->
-    <section id="page-faqs" class="page-section hidden space-y-12">
+    <section id="page-faqs" class="page-section hidden space-y-10 sm:space-y-12">
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
         <!-- Left Column (7 cols): Interactive FAQ Accordion -->
-        <div class="lg:col-span-7 space-y-5">
+        <div class="lg:col-span-7 space-y-4 sm:space-y-5">
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-sakura" data-i18n="faqTag">FREQUENTLY ASKED QUESTIONS</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1" data-i18n="faqTitle">အမေးများသော မေးခွန်းများ (FAQs)</h2>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 leading-snug" data-i18n="faqTitle">အမေးများသော မေးခွန်းများ (FAQs)</h2>
           </div>
 
           <div class="space-y-3" id="faq-accordion">
             <!-- FAQ 1: Duration of Course -->
             <div class="glass-card rounded-2xl overflow-hidden">
-              <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 focus:outline-none">
-                <span class="font-bold text-white text-sm sm:text-base" data-i18n="faq1Q">၁။ သင်တန်းကာလ ဘယ်လောက်ကြာမြင့်ပါသလဲ? (Duration of course?)</span>
-                <i id="faq-icon-1" class="fa-solid fa-chevron-down text-torii transition-transform duration-300 rotate-180"></i>
+              <button onclick="toggleFaq(1)" class="w-full min-h-[54px] px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="faq1Q">၁။ သင်တန်းကာလ ဘယ်လောက်ကြာမြင့်ပါသလဲ? (Duration of course?)</span>
+                <i id="faq-icon-1" class="fa-solid fa-chevron-down text-torii transition-transform duration-300 rotate-180 shrink-0"></i>
               </button>
-              <div id="faq-ans-1" class="px-5 pb-5 text-sm text-gray-300 border-t border-white/5 pt-3">
+              <div id="faq-ans-1" class="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
                 <p data-i18n="faq1A">
                   သင်တန်းအဆင့်အလိုက် ကြာမြင့်ချိန် ကွာခြားပါသည် — JLPT N5 အခြေခံတန်း (၃ လ)၊ JLPT N4 / JFT တန်း (၃.၅ လ)၊ JLPT N3 တန်း (၄ လ) နှင့် Tokutei Ginou (SSW) & Interview အထူးတန်း (၁.၅ လ) ကြာမြင့်ပါသည်။ Intensive အမြန်တန်းများလည်း ရှိပါသည်။
                 </p>
@@ -989,11 +1039,11 @@
 
             <!-- FAQ 2: Will get jobs after taking class? -->
             <div class="glass-card rounded-2xl overflow-hidden">
-              <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 focus:outline-none">
-                <span class="font-bold text-white text-sm sm:text-base" data-i18n="faq2Q">၂။ သင်တန်းတက်ပြီးရင် ဂျပန်မှာ အလုပ်တစ်ခါတည်း ရနိုင်ပါသလား? (Will we get jobs after taking class?)</span>
-                <i id="faq-icon-2" class="fa-solid fa-chevron-down text-torii transition-transform duration-300 rotate-180"></i>
+              <button onclick="toggleFaq(2)" class="w-full min-h-[54px] px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="faq2Q">၂။ သင်တန်းတက်ပြီးရင် ဂျပန်မှာ အလုပ်တစ်ခါတည်း ရနိုင်ပါသလား? (Will we get jobs after taking class?)</span>
+                <i id="faq-icon-2" class="fa-solid fa-chevron-down text-torii transition-transform duration-300 rotate-180 shrink-0"></i>
               </button>
-              <div id="faq-ans-2" class="px-5 pb-5 text-sm text-gray-300 border-t border-white/5 pt-3">
+              <div id="faq-ans-2" class="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
                 <p data-i18n="faq2A">
                   ဟုတ်ကဲ့၊ ရရှိနိုင်ပါသည်။ 💯 WAM သည် "စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု" ပေးနေသော စင်တာဖြစ်ပါသည်။ N4 / JFT-Basic နှင့် SSW Skill စာမေးပွဲ အောင်မြင်ပြီးသည်နှင့် ဂျပန်လုပ်ငန်းရှင်များနှင့် တိုက်ရိုက်အင်တာဗျူး ချိတ်ဆက်ပေးခြင်း၊ CV ပြင်ဆင်ပေးခြင်းနှင့် COE / Visa လုပ်ငန်းစဉ်များ အစအဆုံး တာဝန်ယူ ဆောင်ရွက်ပေးပါသည်။
                 </p>
@@ -1002,11 +1052,11 @@
 
             <!-- FAQ 3: Payment Methods -->
             <div class="glass-card rounded-2xl overflow-hidden">
-              <button onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 focus:outline-none">
-                <span class="font-bold text-white text-sm sm:text-base" data-i18n="faq3Q">၃။ သင်တန်းကြေးကို ဘယ်လိုနည်းလမ်းတွေနဲ့ ပေးသွင်းလို့ရပါသလဲ? (Payment methods?)</span>
-                <i id="faq-icon-3" class="fa-solid fa-chevron-down text-torii transition-transform duration-300 rotate-180"></i>
+              <button onclick="toggleFaq(3)" class="w-full min-h-[54px] px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="faq3Q">၃။ သင်တန်းကြေးကို ဘယ်လိုနည်းလမ်းတွေနဲ့ ပေးသွင်းလို့ရပါသလဲ? (Payment methods?)</span>
+                <i id="faq-icon-3" class="fa-solid fa-chevron-down text-torii transition-transform duration-300 rotate-180 shrink-0"></i>
               </button>
-              <div id="faq-ans-3" class="px-5 pb-5 text-sm text-gray-300 border-t border-white/5 pt-3">
+              <div id="faq-ans-3" class="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
                 <p data-i18n="faq3A">
                   KBZPay, WavePay, AYA Pay, CB Pay နှင့် ဘဏ်အကောင့် (Direct Bank Transfer) များမှတစ်ဆင့် လွယ်ကူစွာ ပေးသွင်းနိုင်ပါသည်။ ထို့အပြင် သင်တန်းကြေးကို တစ်ကြိမ်တည်း ပေးသွင်းနိုင်သလို အတိုးမဲ့ ၂ ကြိမ်ခွဲ (2-Installment Plan) ဖြင့်လည်း ပေးသွင်းနိုင်ပါသည်။
                 </p>
@@ -1015,11 +1065,11 @@
 
             <!-- FAQ 4: Online vs In-Person -->
             <div class="glass-card rounded-2xl overflow-hidden">
-              <button onclick="toggleFaq(4)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 focus:outline-none">
-                <span class="font-bold text-white text-sm sm:text-base" data-i18n="faq4Q">၄။ နယ်ဝေးမှ ကျောင်းသားများအတွက် Online အတန်းများ ရှိပါသလား?</span>
-                <i id="faq-icon-4" class="fa-solid fa-chevron-down text-torii transition-transform duration-300"></i>
+              <button onclick="toggleFaq(4)" class="w-full min-h-[54px] px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="faq4Q">၄။ နယ်ဝေးမှ ကျောင်းသားများအတွက် Online အတန်းများ ရှိပါသလား?</span>
+                <i id="faq-icon-4" class="fa-solid fa-chevron-down text-torii transition-transform duration-300 shrink-0"></i>
               </button>
-              <div id="faq-ans-4" class="hidden px-5 pb-5 text-sm text-gray-300 border-t border-white/5 pt-3">
+              <div id="faq-ans-4" class="hidden px-4 sm:px-5 pb-5 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
                 <p data-i18n="faq4A">
                   ရှိပါသည်။ Dagon, Yangon ကျောင်းခွဲတွင် အပြင်တန်း (In-Person) တက်ရောက်နိုင်သကဲ့သို့ နယ်ဝေးနှင့် ပြည်ပရောက် မြန်မာကျောင်းသားများအတွက် Zoom Live Interactive အတန်းများကိုလည်း စနစ်တကျ ဖွင့်လှစ်သင်ကြားပေးနေပါသည်။
                 </p>
@@ -1032,93 +1082,93 @@
         <div id="contact-section" class="lg:col-span-5 space-y-5">
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-torii" data-i18n="contactTag">DIRECT CONNECT</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1" data-i18n="contactTitle">ဆက်သွယ်ရန် (Contact Us)</h2>
-            <p class="text-sm text-gray-400 mt-1" data-i18n="contactSubtitle">သင်တန်းအပ်နှံရန်နှင့် ဂျပန်အလုပ်အကိုင် အကြောင်းအရာများကို နှစ်သက်ရာ Channel မှ တိုက်ရိုက်မေးမြန်းနိုင်ပါသည်။</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 leading-snug" data-i18n="contactTitle">ဆက်သွယ်ရန် (Contact Us)</h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1 leading-relaxed" data-i18n="contactSubtitle">သင်တန်းအပ်နှံရန်နှင့် ဂျပန်အလုပ်အကိုင် အကြောင်းအရာများကို နှစ်သက်ရာ Channel မှ တိုက်ရိုက်မေးမြန်းနိုင်ပါသည်။</p>
           </div>
 
-          <!-- 5 Requested Contact Channels -->
+          <!-- 5 Requested Contact Channels (Generous 44px+ Mobile Tap Targets) -->
           <div class="space-y-3">
 
             <!-- 1. Facebook Messenger -->
-            <a href="https://web.facebook.com/p/WAM-Japanese-Language-Center-61550194901810/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center justify-between group">
-              <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-[#0084FF]/20 border border-[#0084FF]/40 text-[#0084FF] flex items-center justify-center text-xl">
+            <a href="https://web.facebook.com/p/WAM-Japanese-Language-Center-61550194901810/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-3 group">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-[#0084FF]/20 border border-[#0084FF]/40 text-[#0084FF] flex items-center justify-center text-xl shrink-0">
                   <i class="fa-brands fa-facebook-messenger"></i>
                 </div>
-                <div>
+                <div class="min-w-0">
                   <h4 class="font-bold text-white text-sm">Facebook Messenger</h4>
-                  <p class="text-xs text-gray-400">WAM Japanese Language Center</p>
+                  <p class="text-xs text-gray-400 truncate">WAM Japanese Language Center</p>
                 </div>
               </div>
-              <span class="px-3 py-1.5 rounded-lg bg-[#0084FF] text-white text-xs font-bold group-hover:scale-105 transition-transform">Chat Now</span>
+              <span class="min-h-[38px] px-3.5 py-2 rounded-xl bg-[#0084FF] text-white text-xs font-bold group-hover:scale-105 transition-transform flex items-center shrink-0">Chat Now</span>
             </a>
 
             <!-- 2. Viber -->
-            <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
-              <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-[#7360F2]/20 border border-[#7360F2]/40 text-[#9B8CFF] flex items-center justify-center text-xl">
+            <div class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-[#7360F2]/20 border border-[#7360F2]/40 text-[#9B8CFF] flex items-center justify-center text-xl shrink-0">
                   <i class="fa-brands fa-viber"></i>
                 </div>
-                <div>
+                <div class="min-w-0">
                   <h4 class="font-bold text-white text-sm">Viber Direct</h4>
-                  <p class="text-xs text-gray-400">+95 9 770 000 123</p>
+                  <p class="text-xs text-gray-400 truncate">+95 9 770 000 123</p>
                 </div>
               </div>
-              <div class="flex items-center gap-2">
-                <a href="viber://chat?number=%2B959770000123" class="px-3 py-1.5 rounded-lg bg-[#7360F2] text-white text-xs font-bold hover:opacity-90">Viber</a>
-                <button onclick="copyText('+959770000123', 'Viber Number')" class="p-2 rounded-lg bg-white/5 hover:bg-torii text-gray-300 hover:text-white" title="Copy Viber">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="viber://chat?number=%2B959770000123" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#7360F2] text-white text-xs font-bold hover:opacity-90 flex items-center">Viber</a>
+                <button onclick="copyText('+959770000123', 'Viber Number')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy Viber">
                   <i class="fa-regular fa-copy text-xs"></i>
                 </button>
               </div>
             </div>
 
             <!-- 3. TikTok -->
-            <a href="https://www.tiktok.com/@wamjapanesecenter" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center justify-between group">
-              <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 text-white flex items-center justify-center text-xl">
+            <a href="https://www.tiktok.com/@wamjapanesecenter" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-3 group">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 text-white flex items-center justify-center text-xl shrink-0">
                   <i class="fa-brands fa-tiktok"></i>
                 </div>
-                <div>
+                <div class="min-w-0">
                   <h4 class="font-bold text-white text-sm">TikTok Official</h4>
-                  <p class="text-xs text-gray-400">@wamjapanesecenter • ဂျပန်စာ ဗီဒီယိုများ</p>
+                  <p class="text-xs text-gray-400 truncate">@wamjapanesecenter • ဂျပန်စာ ဗီဒီယိုများ</p>
                 </div>
               </div>
-              <span class="px-3 py-1.5 rounded-lg bg-white/10 group-hover:bg-torii text-white text-xs font-bold transition-colors">Follow</span>
+              <span class="min-h-[38px] px-3.5 py-2 rounded-xl bg-white/10 group-hover:bg-torii text-white text-xs font-bold transition-colors flex items-center shrink-0">Follow</span>
             </a>
 
             <!-- 4. Email -->
-            <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
-              <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-sakura/20 border border-sakura/40 text-sakura flex items-center justify-center text-lg">
+            <div class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-sakura/20 border border-sakura/40 text-sakura flex items-center justify-center text-lg shrink-0">
                   <i class="fa-solid fa-envelope"></i>
                 </div>
-                <div>
+                <div class="min-w-0">
                   <h4 class="font-bold text-white text-sm">Email</h4>
-                  <p class="text-xs text-gray-400">info@wamjapanesecenter.com</p>
+                  <p class="text-xs text-gray-400 truncate">info@wamjapanesecenter.com</p>
                 </div>
               </div>
-              <div class="flex items-center gap-2">
-                <a href="mailto:info@wamjapanesecenter.com" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-sakura text-white text-xs font-bold">Mail</a>
-                <button onclick="copyText('info@wamjapanesecenter.com', 'Email Address')" class="p-2 rounded-lg bg-white/5 hover:bg-torii text-gray-300 hover:text-white" title="Copy Email">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="mailto:info@wamjapanesecenter.com" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-sakura text-white text-xs font-bold flex items-center">Mail</a>
+                <button onclick="copyText('info@wamjapanesecenter.com', 'Email Address')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy Email">
                   <i class="fa-regular fa-copy text-xs"></i>
                 </button>
               </div>
             </div>
 
             <!-- 5. Phone Number -->
-            <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
-              <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii flex items-center justify-center text-lg">
+            <div class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii flex items-center justify-center text-lg shrink-0">
                   <i class="fa-solid fa-phone-volume"></i>
                 </div>
-                <div>
+                <div class="min-w-0">
                   <h4 class="font-bold text-white text-sm" data-i18n="phoneLabel">ဖုန်းနံပါတ် (Phone Number)</h4>
-                  <p class="text-xs text-gray-400">09-770-000-123 / 09-450-000-123</p>
+                  <p class="text-xs text-gray-400 truncate">09-770-000-123 / 09-450-000-123</p>
                 </div>
               </div>
-              <div class="flex items-center gap-2">
-                <a href="tel:+959770000123" class="px-3 py-1.5 rounded-lg bg-torii text-white text-xs font-bold hover:opacity-90">Call</a>
-                <button onclick="copyText('09770000123', 'Phone Number')" class="p-2 rounded-lg bg-white/5 hover:bg-torii text-gray-300 hover:text-white" title="Copy Phone">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="tel:+959770000123" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-torii text-white text-xs font-bold hover:opacity-90 flex items-center">Call</a>
+                <button onclick="copyText('09770000123', 'Phone Number')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy Phone">
                   <i class="fa-regular fa-copy text-xs"></i>
                 </button>
               </div>
@@ -1127,27 +1177,27 @@
           </div>
 
           <!-- Physical Location Card (Dagon Township, Yangon) -->
-          <div class="glass-card rounded-2xl p-5 space-y-3 border-sakura/30">
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3 border-sakura/30">
             <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3">
+              <div class="flex items-start gap-3">
                 <div class="w-11 h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii flex items-center justify-center text-lg shrink-0">
                   <i class="fa-solid fa-map-location-dot"></i>
                 </div>
                 <div>
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-sakura" data-i18n="locBadge">PHYSICAL CAMPUS • DAGON</span>
-                  <h4 class="font-bold text-white text-sm sm:text-base" data-i18n="locCardTitle">WAM Center — Dagon Township, Yangon</h4>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-sakura block" data-i18n="locBadge">PHYSICAL CAMPUS • DAGON</span>
+                  <h4 class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="locCardTitle">WAM Center — Dagon Township, Yangon</h4>
                 </div>
               </div>
-              <button onclick="copyText('Dagon Township, Yangon, Myanmar', 'Dagon Location')" class="p-2 rounded-lg bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors shrink-0" title="Copy Address">
+              <button onclick="copyText('Dagon Township, Yangon, Myanmar', 'Dagon Location')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Address">
                 <i class="fa-regular fa-copy text-xs"></i>
               </button>
             </div>
-            <p class="text-xs sm:text-sm text-gray-300" data-i18n="locCardAddress">
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="locCardAddress">
               Dagon Township, Yangon, Myanmar (ဒဂုံမြို့နယ်၊ ရန်ကုန်မြို့။ သင်တန်းအပ်နှံခြင်းနှင့် ကိုယ်တိုင်လာရောက် ဆွေးနွေးလိုပါက ကြိုတင်ချိန်းဆို၍ လာရောက်နိုင်ပါသည်။)
             </p>
-            <div class="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
+            <div class="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-2.5 pt-2.5 border-t border-white/10 text-xs">
               <span class="text-gray-400" data-i18n="locHours">Mon–Sat: 9:00 AM – 5:30 PM</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Dagon+Township+Yangon+Myanmar" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-torii hover:bg-[#FF1427] text-white font-bold inline-flex items-center gap-1.5 transition-colors">
+              <a href="https://www.google.com/maps/search/?api=1&query=Dagon+Township+Yangon+Myanmar" target="_blank" rel="noopener noreferrer" class="min-h-[40px] px-4 py-2 rounded-xl bg-torii hover:bg-[#FF1427] text-white font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
                 <i class="fa-solid fa-diamond-turn-right"></i>
                 <span data-i18n="openMapBtn">Google Maps</span>
               </a>
@@ -1155,14 +1205,14 @@
           </div>
 
           <!-- Quick Inquiry Message Helper -->
-          <div class="glass-card rounded-2xl p-5 space-y-3 border-torii/30">
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3 border-torii/30">
             <h4 class="text-sm font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-paper-plane text-torii"></i>
+              <i class="fa-solid fa-paper-plane text-torii shrink-0"></i>
               <span data-i18n="quickMsgTitle">အမြန်မေးမြန်းရန် စာသားပြင်ဆင်ခြင်း (Quick Inquiry)</span>
             </h4>
             <textarea id="inquiry-box" rows="2" class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-torii" placeholder="မင်္ဂလာပါ WAM — သင်တန်းအချိန်ဇယားနှင့် ဂျပန်အလုပ်အကိုင် အကြောင်း စုံစမ်းချင်ပါသည်။"></textarea>
             <div class="flex items-center gap-2">
-              <button onclick="copyInquiry()" class="flex-1 py-2.5 px-4 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-xs font-bold transition-all" data-i18n="copyMsgBtn">
+              <button onclick="copyInquiry()" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-xs sm:text-sm font-bold transition-all" data-i18n="copyMsgBtn">
                 စာသား Copy ယူပြီး Messenger/Viber ပို့ရန်
               </button>
             </div>
@@ -1175,23 +1225,23 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="relative z-10 border-t border-white/10 bg-charcoal/90 mt-12">
+  <footer class="relative z-10 border-t border-white/10 bg-charcoal/90 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="text-center sm:text-left">
         <p class="font-extrabold text-white text-sm sm:text-base">🇯🇵 WAM Japanese Language Center ✈️</p>
-        <p class="text-xs text-gray-400 mt-0.5" data-i18n="footerTagline">စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯 • သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) 🏆</p>
+        <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="footerTagline">စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯 • သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) 🏆</p>
       </div>
       <div class="flex items-center gap-3">
-        <a href="https://web.facebook.com/p/WAM-Japanese-Language-Center-61550194901810/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Facebook">
+        <a href="https://web.facebook.com/p/WAM-Japanese-Language-Center-61550194901810/" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Facebook">
           <i class="fa-brands fa-facebook-f text-sm"></i>
         </a>
-        <a href="viber://chat?number=%2B959770000123" class="w-9 h-9 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Viber">
+        <a href="viber://chat?number=%2B959770000123" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Viber">
           <i class="fa-brands fa-viber text-sm"></i>
         </a>
-        <a href="https://www.tiktok.com/@wamjapanesecenter" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="TikTok">
+        <a href="https://www.tiktok.com/@wamjapanesecenter" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="TikTok">
           <i class="fa-brands fa-tiktok text-sm"></i>
         </a>
-        <a href="mailto:info@wamjapanesecenter.com" class="w-9 h-9 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Email">
+        <a href="mailto:info@wamjapanesecenter.com" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Email">
           <i class="fa-solid fa-envelope text-sm"></i>
         </a>
       </div>
@@ -1305,7 +1355,9 @@
         examTitle: "ဂျပန်ဘာသာစကား စာမေးပွဲ အချက်အလက်နှင့် Countdown",
         examSubtitle: "JLPT, JFT-Basic နှင့် Tokutei Ginou (SSW) စာမေးပွဲ ဖြေဆိုမည့် ကျောင်းသားများအတွက် Live Countdown Screen၊ စာမေးပွဲ ဖြေဆိုရာ နေရာနှင့် ဖြေဆိုပုံ အသေးစိတ်ကို စုစည်းဖော်ပြထားပါသည်။",
         screenLiveBadge: "GIANT EXAM SCREEN • LIVE",
-        simTimerBtn: "180m Exam Hall Timer",
+        simTimerBtn: "180m Timer",
+        fullscreenBtn: "Full Screen",
+        exitFullscreenBtn: "Exit Screen",
         unitDays: "DAYS",
         unitHours: "HOURS",
         unitMinutes: "MINUTES",
@@ -1469,7 +1521,9 @@
         examTitle: "日本語能力試験・技能試験 情報＆カウントダウン",
         examSubtitle: "JLPT、JFT-Basic、特定技能（SSW）受験者向けに、大型カウントダウンスクリーン、会場情報、出題構成をご案内します。",
         screenLiveBadge: "GIANT EXAM SCREEN • LIVE",
-        simTimerBtn: "180分 試験会場タイマー",
+        simTimerBtn: "180分タイマー",
+        fullscreenBtn: "全画面表示",
+        exitFullscreenBtn: "全画面終了",
         unitDays: "DAYS",
         unitHours: "HOURS",
         unitMinutes: "MINUTES",
@@ -1633,7 +1687,9 @@
         examTitle: "Japanese Language Exam Info & Giant Countdown",
         examSubtitle: "Track upcoming exam dates on the Giant Screen, view Dagon / Yangon exam briefing & venue details, and review Japanese proficiency test structures.",
         screenLiveBadge: "GIANT EXAM SCREEN • LIVE",
-        simTimerBtn: "180m Exam Hall Timer",
+        simTimerBtn: "180m Timer",
+        fullscreenBtn: "Full Screen",
+        exitFullscreenBtn: "Exit Screen",
         unitDays: "DAYS",
         unitHours: "HOURS",
         unitMinutes: "MINUTES",
@@ -1728,8 +1784,31 @@
 
     let selectedExamKey = 'jlpt';
     let simulationMode = false;
+    let cinemaMode = false;
     let simRemainingSeconds = 180 * 60; // 180 minutes exam hall timer
     let targetTimestamp = Date.now() + examSchedules.jlpt.offsetDays * 86400000;
+
+    function toggleCinemaScreen() {
+      cinemaMode = !cinemaMode;
+      const screenEl = document.getElementById('giant-exam-screen');
+      const iconEl = document.getElementById('cinema-mode-icon');
+      const textEl = document.getElementById('cinema-mode-text');
+      const dict = translations[currentLang];
+
+      if (cinemaMode) {
+        screenEl.classList.add('giant-screen-cinema');
+        document.body.style.overflow = 'hidden';
+        iconEl.classList.remove('fa-expand');
+        iconEl.classList.add('fa-compress');
+        textEl.textContent = dict.exitFullscreenBtn;
+      } else {
+        screenEl.classList.remove('giant-screen-cinema');
+        document.body.style.overflow = '';
+        iconEl.classList.remove('fa-compress');
+        iconEl.classList.add('fa-expand');
+        textEl.textContent = dict.fullscreenBtn;
+      }
+    }
 
     function selectExamSchedule(key) {
       selectedExamKey = key;
@@ -1876,10 +1955,17 @@
       }
 
       updateCountdownDisplay();
+      const cinemaText = document.getElementById('cinema-mode-text');
+      if (cinemaText) {
+        cinemaText.textContent = cinemaMode ? dict.exitFullscreenBtn : dict.fullscreenBtn;
+      }
     }
 
     // Navigate Between the 6 Pages smoothly
     function navigateTo(pageId) {
+      if (cinemaMode) {
+        toggleCinemaScreen();
+      }
       currentPage = pageId;
 
       // Hide all pages, show selected page
@@ -1902,7 +1988,19 @@
         }
       });
 
-      // Update Mobile Nav active states
+      // Update Mobile Scrollable Quick-Pill active states
+      document.querySelectorAll('[data-nav-pill]').forEach(btn => {
+        if (btn.getAttribute('data-nav-pill') === pageId) {
+          btn.classList.remove('bg-charcoal', 'text-gray-300', 'border', 'border-white/10');
+          btn.classList.add('bg-torii', 'text-white');
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        } else {
+          btn.classList.remove('bg-torii', 'text-white');
+          btn.classList.add('bg-charcoal', 'text-gray-300', 'border', 'border-white/10');
+        }
+      });
+
+      // Update Mobile Drawer active states
       document.querySelectorAll('[data-nav-mobile]').forEach(btn => {
         if (btn.getAttribute('data-nav-mobile') === pageId) {
           btn.classList.remove('text-gray-300', 'hover:bg-white/5');
@@ -1919,7 +2017,17 @@
     // Toggle Mobile Menu Drawer
     function toggleMobileMenu() {
       const menu = document.getElementById('mobile-menu');
-      menu.classList.toggle('hidden');
+      const btn = document.getElementById('mobile-menu-btn');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isHidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      if (isHidden) {
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      } else {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      }
     }
 
     // Filter Courses on Page 2
