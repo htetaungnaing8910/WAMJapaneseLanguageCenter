@@ -53,11 +53,11 @@
 
     /* Crisp Myanmar & Japanese Line Height Adjustments */
     .lang-my {
-      line-height: 1.85;
+      line-height: 1.9;
       letter-spacing: 0.01em;
     }
     .lang-jp {
-      line-height: 1.75;
+      line-height: 1.8;
     }
 
     /* Hide scrollbar for compact mobile quick-nav strip */
@@ -67,15 +67,6 @@
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
-    }
-
-    /* Crisp Myanmar & Japanese Line Height Adjustments */
-    .lang-my {
-      line-height: 1.9;
-      letter-spacing: 0.01em;
-    }
-    .lang-jp {
-      line-height: 1.8;
     }
 
     /* Custom Subtle Grid Background */
@@ -168,7 +159,7 @@
   <div class="fixed bottom-[-120px] right-[-100px] w-[280px] sm:w-[420px] h-[280px] sm:h-[420px] rounded-full bg-sakura/10 blur-[120px] sm:blur-[140px] pointer-events-none z-0"></div>
 
   <!-- Toast Notification Banner (Replaces alert()) -->
-  <div id="toast-box" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 translate-y-28 opacity-0 pointer-events-none max-w-sm sm:w-auto mx-auto">
+  <div id="toast-box" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 translate-y-24 opacity-0 pointer-events-none max-w-sm sm:w-auto mx-auto">
     <div class="glass-obsidian border-l-4 border-torii px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
       <div class="w-8 h-8 rounded-full bg-torii/20 text-torii flex items-center justify-center shrink-0">
         <i class="fa-solid fa-check"></i>
@@ -664,10 +655,11 @@
               <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#0054A6] text-white font-black flex items-center justify-center text-sm shrink-0">KPay</div>
               <div class="min-w-0">
                 <h4 class="font-bold text-white text-sm sm:text-base">KBZPay</h4>
-                <p class="text-xs text-gray-400 truncate">WAM Education • 09-770-000-XXX</p>
+                <p class="text-xs text-gray-300 font-semibold truncate">09753789367</p>
+                <p class="text-[11px] text-gray-400 truncate">Daw Aye Chan Phyo</p>
               </div>
             </div>
-            <button onclick="copyText('09770000000', 'KBZPay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
+            <button onclick="copyText('09753789367', 'KBZPay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
@@ -678,10 +670,11 @@
               <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#FFD100] text-black font-black flex items-center justify-center text-sm shrink-0">Wave</div>
               <div class="min-w-0">
                 <h4 class="font-bold text-white text-sm sm:text-base">WavePay</h4>
-                <p class="text-xs text-gray-400 truncate">WAM Education • 09-770-000-XXX</p>
+                <p class="text-xs text-gray-300 font-semibold truncate">09795409536</p>
+                <p class="text-[11px] text-gray-400 truncate">Min Thway Aung</p>
               </div>
             </div>
-            <button onclick="copyText('09770000000', 'WavePay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
+            <button onclick="copyText('09795409536', 'WavePay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
@@ -692,37 +685,24 @@
               <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#D91E2A] text-white font-black flex items-center justify-center text-sm shrink-0">AYA</div>
               <div class="min-w-0">
                 <h4 class="font-bold text-white text-sm sm:text-base">AYA Pay / Banking</h4>
-                <p class="text-xs text-gray-400 truncate">WAM Center • 09-770-000-XXX</p>
+                <p class="text-xs text-gray-300 font-semibold truncate">09753789367</p>
+                <p class="text-[11px] text-gray-400 truncate">Daw Aye Chan Phyo</p>
               </div>
             </div>
-            <button onclick="copyText('09770000000', 'AYA Pay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
-              <i class="fa-regular fa-copy"></i>
-            </button>
-          </div>
-
-          <!-- CB Pay -->
-          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#00A651] text-white font-black flex items-center justify-center text-sm shrink-0">CB</div>
-              <div class="min-w-0">
-                <h4 class="font-bold text-white text-sm sm:text-base">CB Pay / Banking</h4>
-                <p class="text-xs text-gray-400 truncate">WAM Center • 09-770-000-XXX</p>
-              </div>
-            </div>
-            <button onclick="copyText('09770000000', 'CB Pay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
+            <button onclick="copyText('09753789367', 'AYA Pay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
 
           <!-- Bank Transfer -->
-          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 md:col-span-2">
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 md:col-span-2 lg:col-span-3">
             <div class="flex items-start sm:items-center gap-3.5">
               <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-surface border border-white/15 text-sakura flex items-center justify-center text-lg shrink-0">
                 <i class="fa-solid fa-building-columns"></i>
               </div>
               <div>
-                <h4 class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="bankTitle">Direct Bank Transfer (KBZ / AYA / CB Special Account)</h4>
-                <p class="text-xs text-gray-400 mt-0.5 leading-relaxed" data-i18n="bankDesc">ငွေလွှဲပြီးပါက ပြေစာ (Screenshot) ကို Messenger သို့မဟုတ် Viber သို့ ပေးပို့၍ အတည်ပြုနိုင်ပါသည်။</p>
+                <h4 class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="bankTitle">Direct Bank Transfer (KBZ / AYA Special Account)</h4>
+                <p class="text-xs text-gray-400 mt-0.5 leading-relaxed" data-i18n="bankDesc">ငွေလွှဲပြီးပါက ပြေစာ (Screenshot) ကို Messenger, Viber သို့မဟုတ် WhatsApp သို့ ပေးပို့၍ အတည်ပြုနိုင်ပါသည်။</p>
               </div>
             </div>
             <button onclick="navigateTo('faqs')" class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-xs font-bold shrink-0" data-i18n="sendSlipBtn">
@@ -910,9 +890,9 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-2">
             <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4">
-              <p class="text-xs font-bold text-sakura uppercase" data-i18n="venueAreaLabel">Venue District</p>
+              <p class="text-xs font-bold text-sakura uppercase" data-i18n="venueAreaLabel">Venue Address</p>
               <p class="text-sm font-bold text-white mt-1" data-i18n="dagonAddressShort">Dagon Township, Yangon, Myanmar</p>
-              <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="dagonLandmark">Near Shwedagon Pagoda West / Pyay Road Corridor, Dagon</p>
+              <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="dagonLandmark">No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar</p>
             </div>
             <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4">
               <p class="text-xs font-bold text-torii uppercase" data-i18n="reportingLabel">Reporting Time</p>
@@ -1058,7 +1038,7 @@
               </button>
               <div id="faq-ans-3" class="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
                 <p data-i18n="faq3A">
-                  KBZPay, WavePay, AYA Pay, CB Pay နှင့် ဘဏ်အကောင့် (Direct Bank Transfer) များမှတစ်ဆင့် လွယ်ကူစွာ ပေးသွင်းနိုင်ပါသည်။ ထို့အပြင် သင်တန်းကြေးကို တစ်ကြိမ်တည်း ပေးသွင်းနိုင်သလို အတိုးမဲ့ ၂ ကြိမ်ခွဲ (2-Installment Plan) ဖြင့်လည်း ပေးသွင်းနိုင်ပါသည်။
+                  KBZPay, WavePay, AYA Pay နှင့် ဘဏ်အကောင့် (Direct Bank Transfer) များမှတစ်ဆင့် လွယ်ကူစွာ ပေးသွင်းနိုင်ပါသည်။ ထို့အပြင် သင်တန်းကြေးကို တစ်ကြိမ်တည်း ပေးသွင်းနိုင်သလို အတိုးမဲ့ ၂ ကြိမ်ခွဲ (2-Installment Plan) ဖြင့်လည်း ပေးသွင်းနိုင်ပါသည်။
                 </p>
               </div>
             </div>
@@ -1086,17 +1066,17 @@
             <p class="text-xs sm:text-sm text-gray-400 mt-1 leading-relaxed" data-i18n="contactSubtitle">သင်တန်းအပ်နှံရန်နှင့် ဂျပန်အလုပ်အကိုင် အကြောင်းအရာများကို နှစ်သက်ရာ Channel မှ တိုက်ရိုက်မေးမြန်းနိုင်ပါသည်။</p>
           </div>
 
-          <!-- 5 Requested Contact Channels (Generous 44px+ Mobile Tap Targets) -->
+          <!-- Contact Channels (Generous 44px+ Mobile Tap Targets) -->
           <div class="space-y-3">
 
-            <!-- 1. Facebook Messenger -->
-            <a href="https://web.facebook.com/p/WAM-Japanese-Language-Center-61550194901810/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-3 group">
+            <!-- 1. Facebook & Messenger -->
+            <a href="https://web.facebook.com/people/WAM-Japanese-Language-Center/61550194901810/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-3 group">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-11 h-11 rounded-xl bg-[#0084FF]/20 border border-[#0084FF]/40 text-[#0084FF] flex items-center justify-center text-xl shrink-0">
                   <i class="fa-brands fa-facebook-messenger"></i>
                 </div>
                 <div class="min-w-0">
-                  <h4 class="font-bold text-white text-sm">Facebook Messenger</h4>
+                  <h4 class="font-bold text-white text-sm">Facebook & Messenger</h4>
                   <p class="text-xs text-gray-400 truncate">WAM Japanese Language Center</p>
                 </div>
               </div>
@@ -1111,32 +1091,65 @@
                 </div>
                 <div class="min-w-0">
                   <h4 class="font-bold text-white text-sm">Viber Direct</h4>
-                  <p class="text-xs text-gray-400 truncate">+95 9 770 000 123</p>
+                  <p class="text-xs text-gray-400 truncate">+959753789367</p>
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <a href="viber://chat?number=%2B959770000123" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#7360F2] text-white text-xs font-bold hover:opacity-90 flex items-center">Viber</a>
-                <button onclick="copyText('+959770000123', 'Viber Number')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy Viber">
+                <a href="viber://chat?number=%2B959753789367" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#7360F2] text-white text-xs font-bold hover:opacity-90 flex items-center">Viber</a>
+                <button onclick="copyText('+959753789367', 'Viber Number')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy Viber">
                   <i class="fa-regular fa-copy text-xs"></i>
                 </button>
               </div>
             </div>
 
-            <!-- 3. TikTok -->
-            <a href="https://www.tiktok.com/@wamjapanesecenter" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-3 group">
+            <!-- 3. WhatsApp -->
+            <div class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-[#25D366]/20 border border-[#25D366]/40 text-[#25D366] flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-white text-sm">WhatsApp</h4>
+                  <p class="text-xs text-gray-400 truncate">+959753789367</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="https://wa.me/959753789367" target="_blank" rel="noopener noreferrer" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#25D366] text-black text-xs font-bold hover:opacity-90 flex items-center">WhatsApp</a>
+                <button onclick="copyText('+959753789367', 'WhatsApp Number')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy WhatsApp">
+                  <i class="fa-regular fa-copy text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. TikTok -->
+            <a href="https://www.tiktok.com/@wamjapanlanguagecenter" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-3 group">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 text-white flex items-center justify-center text-xl shrink-0">
                   <i class="fa-brands fa-tiktok"></i>
                 </div>
                 <div class="min-w-0">
                   <h4 class="font-bold text-white text-sm">TikTok Official</h4>
-                  <p class="text-xs text-gray-400 truncate">@wamjapanesecenter • ဂျပန်စာ ဗီဒီယိုများ</p>
+                  <p class="text-xs text-gray-400 truncate">@wamjapanlanguagecenter • ဂျပန်စာ ဗီဒီယိုများ</p>
                 </div>
               </div>
               <span class="min-h-[38px] px-3.5 py-2 rounded-xl bg-white/10 group-hover:bg-torii text-white text-xs font-bold transition-colors flex items-center shrink-0">Follow</span>
             </a>
 
-            <!-- 4. Email -->
+            <!-- 5. Website -->
+            <a href="https://www.wamjlc.com" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-3 group">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-torii/20 border border-torii/40 text-sakura flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-white text-sm">Official Website</h4>
+                  <p class="text-xs text-gray-400 truncate">www.wamjlc.com</p>
+                </div>
+              </div>
+              <span class="min-h-[38px] px-3.5 py-2 rounded-xl bg-white/10 group-hover:bg-torii text-white text-xs font-bold transition-colors flex items-center shrink-0">Visit</span>
+            </a>
+
+            <!-- 6. Email -->
             <div class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-2">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-11 h-11 rounded-xl bg-sakura/20 border border-sakura/40 text-sakura flex items-center justify-center text-lg shrink-0">
@@ -1144,18 +1157,18 @@
                 </div>
                 <div class="min-w-0">
                   <h4 class="font-bold text-white text-sm">Email</h4>
-                  <p class="text-xs text-gray-400 truncate">info@wamjapanesecenter.com</p>
+                  <p class="text-xs text-gray-400 truncate">wamjapaneselanguagecenter@gmail.com</p>
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <a href="mailto:info@wamjapanesecenter.com" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-sakura text-white text-xs font-bold flex items-center">Mail</a>
-                <button onclick="copyText('info@wamjapanesecenter.com', 'Email Address')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy Email">
+                <a href="mailto:wamjapaneselanguagecenter@gmail.com" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-sakura text-white text-xs font-bold flex items-center">Mail</a>
+                <button onclick="copyText('wamjapaneselanguagecenter@gmail.com', 'Email Address')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy Email">
                   <i class="fa-regular fa-copy text-xs"></i>
                 </button>
               </div>
             </div>
 
-            <!-- 5. Phone Number -->
+            <!-- 7. Phone Number -->
             <div class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-2">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-11 h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii flex items-center justify-center text-lg shrink-0">
@@ -1163,12 +1176,12 @@
                 </div>
                 <div class="min-w-0">
                   <h4 class="font-bold text-white text-sm" data-i18n="phoneLabel">ဖုန်းနံပါတ် (Phone Number)</h4>
-                  <p class="text-xs text-gray-400 truncate">09-770-000-123 / 09-450-000-123</p>
+                  <p class="text-xs text-gray-400 truncate">+959759 259495</p>
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <a href="tel:+959770000123" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-torii text-white text-xs font-bold hover:opacity-90 flex items-center">Call</a>
-                <button onclick="copyText('09770000123', 'Phone Number')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy Phone">
+                <a href="tel:+959759259495" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-torii text-white text-xs font-bold hover:opacity-90 flex items-center">Call</a>
+                <button onclick="copyText('+959759 259495', 'Phone Number')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy Phone">
                   <i class="fa-regular fa-copy text-xs"></i>
                 </button>
               </div>
@@ -1188,16 +1201,15 @@
                   <h4 class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="locCardTitle">WAM Center — Dagon Township, Yangon</h4>
                 </div>
               </div>
-              <button onclick="copyText('Dagon Township, Yangon, Myanmar', 'Dagon Location')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Address">
+              <button onclick="copyText('No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar', 'Address')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Address">
                 <i class="fa-regular fa-copy text-xs"></i>
               </button>
             </div>
             <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="locCardAddress">
-              Dagon Township, Yangon, Myanmar (ဒဂုံမြို့နယ်၊ ရန်ကုန်မြို့။ သင်တန်းအပ်နှံခြင်းနှင့် ကိုယ်တိုင်လာရောက် ဆွေးနွေးလိုပါက ကြိုတင်ချိန်းဆို၍ လာရောက်နိုင်ပါသည်။)
+              No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar
             </p>
-            <div class="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-2.5 pt-2.5 border-t border-white/10 text-xs">
-              <span class="text-gray-400" data-i18n="locHours">Mon–Sat: 9:00 AM – 5:30 PM</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Dagon+Township+Yangon+Myanmar" target="_blank" rel="noopener noreferrer" class="min-h-[40px] px-4 py-2 rounded-xl bg-torii hover:bg-[#FF1427] text-white font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+            <div class="flex items-center justify-end pt-2.5 border-t border-white/10 text-xs">
+              <a href="https://maps.app.goo.gl/d4dTTfqFkz6nzD9a9" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[40px] px-4 py-2 rounded-xl bg-torii hover:bg-[#FF1427] text-white font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
                 <i class="fa-solid fa-diamond-turn-right"></i>
                 <span data-i18n="openMapBtn">Google Maps</span>
               </a>
@@ -1213,7 +1225,7 @@
             <textarea id="inquiry-box" rows="2" class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-torii" placeholder="မင်္ဂလာပါ WAM — သင်တန်းအချိန်ဇယားနှင့် ဂျပန်အလုပ်အကိုင် အကြောင်း စုံစမ်းချင်ပါသည်။"></textarea>
             <div class="flex items-center gap-2">
               <button onclick="copyInquiry()" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-xs sm:text-sm font-bold transition-all" data-i18n="copyMsgBtn">
-                စာသား Copy ယူပြီး Messenger/Viber ပို့ရန်
+                စာသား Copy ယူပြီး Messenger/Viber/WhatsApp ပို့ရန်
               </button>
             </div>
           </div>
@@ -1230,18 +1242,22 @@
       <div class="text-center sm:text-left">
         <p class="font-extrabold text-white text-sm sm:text-base">🇯🇵 WAM Japanese Language Center ✈️</p>
         <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="footerTagline">စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯 • သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) 🏆</p>
+        <a href="https://www.wamjlc.com" target="_blank" rel="noopener noreferrer" class="inline-block text-xs text-sakura hover:underline mt-1">www.wamjlc.com</a>
       </div>
-      <div class="flex items-center gap-3">
-        <a href="https://web.facebook.com/p/WAM-Japanese-Language-Center-61550194901810/" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Facebook">
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="https://web.facebook.com/people/WAM-Japanese-Language-Center/61550194901810/" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Facebook">
           <i class="fa-brands fa-facebook-f text-sm"></i>
         </a>
-        <a href="viber://chat?number=%2B959770000123" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Viber">
+        <a href="viber://chat?number=%2B959753789367" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Viber">
           <i class="fa-brands fa-viber text-sm"></i>
         </a>
-        <a href="https://www.tiktok.com/@wamjapanesecenter" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="TikTok">
+        <a href="https://wa.me/959753789367" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 hover:bg-[#25D366] hover:text-black flex items-center justify-center text-white transition-colors" aria-label="WhatsApp">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+        </a>
+        <a href="https://www.tiktok.com/@wamjapanlanguagecenter" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="TikTok">
           <i class="fa-brands fa-tiktok text-sm"></i>
         </a>
-        <a href="mailto:info@wamjapanesecenter.com" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Email">
+        <a href="mailto:wamjapaneselanguagecenter@gmail.com" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Email">
           <i class="fa-solid fa-envelope text-sm"></i>
         </a>
       </div>
@@ -1336,8 +1352,8 @@
         plan2Li2: "ဒုတိယအရစ် (50%) - သင်တန်းကာလ ၁ လပြည့်ချိန်",
         plan2Li3: "အတိုးနှုန်း ၀% (Zero Interest Rate)",
         payMethodsHeading: "လက်ခံသော ငွေပေးချေမှု နည်းလမ်းများ (Accepted Payment Methods)",
-        bankTitle: "Direct Bank Transfer (KBZ / AYA / CB Special Account)",
-        bankDesc: "ငွေလွှဲပြီးပါက ပြေစာ (Screenshot) ကို Messenger သို့မဟုတ် Viber သို့ ပေးပို့၍ အတည်ပြုနိုင်ပါသည်။",
+        bankTitle: "Direct Bank Transfer (KBZ / AYA Special Account)",
+        bankDesc: "ငွေလွှဲပြီးပါက ပြေစာ (Screenshot) ကို Messenger, Viber သို့မဟုတ် WhatsApp သို့ ပေးပို့၍ အတည်ပြုနိုင်ပါသည်။",
         sendSlipBtn: "ပြေစာပို့ရန်",
         aboutTag: "ABOUT WAM CENTER",
         aboutTitle: "သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) ဖြင့် သင့်ဂျပန်အိပ်မက်ကို အကောင်အထည်ဖော်ပေးနေသော WAM",
@@ -1367,9 +1383,9 @@
         examLocTag: "EXAMINATION VENUE & REPORTING",
         examLocTitle: "စာမေးပွဲ ဖြေဆိုရာ နေရာနှင့် လိုက်နာရမည့် အချက်များ",
         examLocDesc: "WAM Mock Exam နှင့် Pre-Test Session များကို Dagon Township, Yangon ရှိ WAM Center တွင် ကျင်းပပြီး တရားဝင် JLPT / JFT-Basic / SSW စာမေးပွဲ နေရာအတည်ပြုချက်များကို ကျောင်းသားတစ်ဦးချင်းစီ၏ Voucher / Admission Card အတိုင်း လမ်းညွှန်ပေးပါသည်။",
-        venueAreaLabel: "Venue District",
+        venueAreaLabel: "Venue Address",
         dagonAddressShort: "Dagon Township, Yangon, Myanmar",
-        dagonLandmark: "ဒဂုံမြို့နယ်၊ ရန်ကုန်မြို့ (Pre-Test & Briefing Hub)",
+        dagonLandmark: "No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar",
         reportingLabel: "Reporting Time",
         reportingTime: "စာမေးပွဲ မစတင်မီ မိနစ် (၄၅) ကြိုတင်ရောက်ရှိရန်",
         reportingSub: "စာမေးပွဲ စတင်ချိန်မတိုင်မီ ၁၅ မိနစ်အလို ဝင်ပေါက်ပိတ်ပါသည်",
@@ -1401,7 +1417,7 @@
         faq2Q: "၂။ သင်တန်းတက်ပြီးရင် ဂျပန်မှာ အလုပ်တစ်ခါတည်း ရနိုင်ပါသလား? (Will we get jobs after taking class?)",
         faq2A: "ဟုတ်ကဲ့၊ ရရှိနိုင်ပါသည်။ 💯 WAM သည် \"စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု\" ပေးနေသော စင်တာဖြစ်ပါသည်။ N4 / JFT-Basic နှင့် SSW စာမေးပွဲ အောင်မြင်ပြီးသည်နှင့် ဂျပန်လုပ်ငန်းရှင်များနှင့် တိုက်ရိုက်အင်တာဗျူး ချိတ်ဆက်ပေးခြင်းနှင့် Visa လုပ်ငန်းစဉ်များ အစအဆုံး ဆောင်ရွက်ပေးပါသည်။",
         faq3Q: "၃။ သင်တန်းကြေးကို ဘယ်လိုနည်းလမ်းတွေနဲ့ ပေးသွင်းလို့ရပါသလဲ? (Payment methods?)",
-        faq3A: "KBZPay, WavePay, AYA Pay, CB Pay နှင့် ဘဏ်အကောင့် (Direct Bank Transfer) များမှတစ်ဆင့် လွယ်ကူစွာ ပေးသွင်းနိုင်ပါသည်။ ထို့အပြင် အတိုးမဲ့ ၂ ကြိမ်ခွဲ (2-Installment Plan) ဖြင့်လည်း ပေးသွင်းနိုင်ပါသည်။",
+        faq3A: "KBZPay, WavePay, AYA Pay နှင့် ဘဏ်အကောင့် (Direct Bank Transfer) များမှတစ်ဆင့် လွယ်ကူစွာ ပေးသွင်းနိုင်ပါသည်။ ထို့အပြင် အတိုးမဲ့ ၂ ကြိမ်ခွဲ (2-Installment Plan) ဖြင့်လည်း ပေးသွင်းနိုင်ပါသည်။",
         faq4Q: "၄။ နယ်ဝေးမှ ကျောင်းသားများအတွက် Online အတန်းများ ရှိပါသလား?",
         faq4A: "ရှိပါသည်။ Dagon, Yangon ကျောင်းခွဲတွင် အပြင်တန်း (In-Person) တက်ရောက်နိုင်သကဲ့သို့ နယ်ဝေးနှင့် ပြည်ပရောက် မြန်မာကျောင်းသားများအတွက် Zoom Live Interactive အတန်းများကိုလည်း စနစ်တကျ ဖွင့်လှစ်သင်ကြားပေးနေပါသည်။",
         contactTag: "DIRECT CONNECT",
@@ -1410,11 +1426,10 @@
         phoneLabel: "ဖုန်းနံပါတ် (Phone Number)",
         locBadge: "PHYSICAL CAMPUS • DAGON",
         locCardTitle: "WAM Center — Dagon Township, Yangon",
-        locCardAddress: "Dagon Township, Yangon, Myanmar (ဒဂုံမြို့နယ်၊ ရန်ကုန်မြို့။ သင်တန်းအပ်နှံခြင်းနှင့် ကိုယ်တိုင်လာရောက် ဆွေးနွေးလိုပါက ကြိုတင်ချိန်းဆို၍ လာရောက်နိုင်ပါသည်။)",
-        locHours: "တနင်္လာ - စနေ: 9:00 AM – 5:30 PM",
+        locCardAddress: "No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar",
         openMapBtn: "Google Maps",
         quickMsgTitle: "အမြန်မေးမြန်းရန် စာသားပြင်ဆင်ခြင်း (Quick Inquiry)",
-        copyMsgBtn: "စာသား Copy ယူပြီး Messenger/Viber ပို့ရန်",
+        copyMsgBtn: "စာသား Copy ယူပြီး Messenger/Viber/WhatsApp ပို့ရန်",
         footerTagline: "စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯 • သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) 🏆"
       },
 
@@ -1502,8 +1517,8 @@
         plan2Li2: "第2回 (50%)：受講開始から1ヶ月後",
         plan2Li3: "分割手数料・金利 0%",
         payMethodsHeading: "対応決済方法 (Accepted Payment Methods)",
-        bankTitle: "銀行振込 (KBZ / AYA / CB 銀行口座)",
-        bankDesc: "お振込み完了後、明細スクリーンショットをMessengerまたはViberへお送りください。",
+        bankTitle: "銀行振込 (KBZ / AYA 銀行口座)",
+        bankDesc: "お振込み完了後、明細スクリーンショットをMessenger・Viber・WhatsAppへお送りください。",
         sendSlipBtn: "明細を送る",
         aboutTag: "ABOUT WAM CENTER",
         aboutTitle: "教育効果No.1の実績で、あなたの日本での夢を実現するWAM",
@@ -1533,9 +1548,9 @@
         examLocTag: "EXAMINATION VENUE & REPORTING",
         examLocTitle: "試験会場・集合時間のご案内",
         examLocDesc: "WAM模擬試験・直前ブリーフィングはヤンゴン市ダゴン郡区（Dagon Township）のWAMセンターにて実施し、公式試験会場は受験票（バウチャー）記載の指定会場となります。",
-        venueAreaLabel: "試験・ブリーフィング地区",
+        venueAreaLabel: "試験・ブリーフィング所在地",
         dagonAddressShort: "Dagon Township, Yangon, Myanmar",
-        dagonLandmark: "ミャンマー・ヤンゴン市 ダゴン郡区（Dagon）",
+        dagonLandmark: "No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar",
         reportingLabel: "集合時間 (Reporting Time)",
         reportingTime: "試験開始の45分前までに集合してください",
         reportingSub: "試験開始15分前に受付・入室を締め切ります",
@@ -1567,7 +1582,7 @@
         faq2Q: "2. コース修了後に日本で就職できますか？",
         faq2A: "はい、可能です。💯 WAMは「教育から日本到着まで完全一貫サポート」を提供しています。N4/JFTおよび技能試験合格後、日本企業との直接面接、履歴書作成、COE・ビザ手続きまで全面的に支援いたします。",
         faq3Q: "3. どのような支払い方法に対応していますか？",
-        faq3A: "KBZPay、WavePay、AYA Pay、CB Pay、および銀行振込に対応しています。一括払いのほか、無金利の2回分割払いもご利用いただけます。",
+        faq3A: "KBZPay、WavePay、AYA Pay、および銀行振込に対応しています。一括払いのほか、無金利の2回分割払いもご利用いただけます。",
         faq4Q: "4. 地方や海外からオンラインで受講できますか？",
         faq4A: "はい、可能です。ヤンゴン市ダゴン郡区での対面授業に加え、地方や海外在住の方向けにZoomライブ双方向クラスを開講しています。",
         contactTag: "DIRECT CONNECT",
@@ -1576,11 +1591,10 @@
         phoneLabel: "電話番号 (Phone Number)",
         locBadge: "PHYSICAL CAMPUS • DAGON",
         locCardTitle: "WAM Center — Dagon Township, Yangon",
-        locCardAddress: "Dagon Township, Yangon, Myanmar（ヤンゴン市ダゴン郡区。ご来校・対面カウンセリングをご希望の際は事前にご連絡ください。）",
-        locHours: "月〜土: 9:00 AM – 5:30 PM",
+        locCardAddress: "No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar",
         openMapBtn: "Google Maps",
         quickMsgTitle: "お問い合わせメッセージ作成 (Quick Inquiry)",
-        copyMsgBtn: "文章をコピーしてMessenger/Viberで送る",
+        copyMsgBtn: "文章をコピーしてMessenger/Viber/WhatsAppで送る",
         footerTagline: "日本語教育から日本就職・渡航まで完全一貫サポート 💯 • 教育効果 No.1 🏆"
       },
 
@@ -1668,8 +1682,8 @@
         plan2Li2: "2nd Installment (50%) after 1 month of study",
         plan2Li3: "0% Interest Rate",
         payMethodsHeading: "Accepted Payment Methods",
-        bankTitle: "Direct Bank Transfer (KBZ / AYA / CB Special Account)",
-        bankDesc: "After transferring, simply send your payment receipt screenshot via Messenger or Viber for instant confirmation.",
+        bankTitle: "Direct Bank Transfer (KBZ / AYA Special Account)",
+        bankDesc: "After transferring, simply send your payment receipt screenshot via Messenger, Viber, or WhatsApp for instant confirmation.",
         sendSlipBtn: "Send Receipt",
         aboutTag: "ABOUT WAM CENTER",
         aboutTitle: "#1 in Teaching Effectiveness — Turning Your Japan Dream into Reality",
@@ -1699,9 +1713,9 @@
         examLocTag: "EXAMINATION VENUE & REPORTING",
         examLocTitle: "Exam Location & Reporting Guidelines",
         examLocDesc: "WAM pre-tests and exam briefings are hosted in Dagon Township, Yangon, while official JLPT, JFT-Basic, and SSW test centers follow your individual admission voucher.",
-        venueAreaLabel: "Venue District",
+        venueAreaLabel: "Venue Address",
         dagonAddressShort: "Dagon Township, Yangon, Myanmar",
-        dagonLandmark: "Dagon Township, Yangon • Briefing & Mock Center",
+        dagonLandmark: "No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar",
         reportingLabel: "Reporting Time",
         reportingTime: "Arrive at least 45 minutes before exam start",
         reportingSub: "Doors close 15 minutes prior to start time",
@@ -1733,7 +1747,7 @@
         faq2Q: "2. Will we get jobs after taking classes at WAM?",
         faq2A: "Yes! 💯 WAM provides a complete end-to-end service from classroom training to arrival in Japan. Once you pass N4/JFT-Basic and your SSW skill test, our career team arranges direct interviews with Japanese employers and handles your COE and Visa processing.",
         faq3Q: "3. What payment methods are accepted?",
-        faq3A: "We accept KBZPay, WavePay, AYA Pay, CB Pay, and Direct Bank Transfers. You can pay in full (with a 10% discount) or choose our 0%-interest 2-Installment Plan.",
+        faq3A: "We accept KBZPay, WavePay, AYA Pay, and Direct Bank Transfers. You can pay in full (with a 10% discount) or choose our 0%-interest 2-Installment Plan.",
         faq4Q: "4. Are online classes available for students outside Yangon?",
         faq4A: "Yes! Alongside our Dagon, Yangon in-person classes, we offer live interactive Zoom classes for students across Myanmar and abroad.",
         contactTag: "DIRECT CONNECT",
@@ -1742,11 +1756,10 @@
         phoneLabel: "Phone Number",
         locBadge: "PHYSICAL CAMPUS • DAGON",
         locCardTitle: "WAM Center — Dagon Township, Yangon",
-        locCardAddress: "Dagon Township, Yangon, Myanmar. Visit or schedule an appointment for enrollment and career counseling.",
-        locHours: "Mon–Sat: 9:00 AM – 5:30 PM",
+        locCardAddress: "No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar",
         openMapBtn: "Google Maps",
         quickMsgTitle: "Quick Inquiry Message Builder",
-        copyMsgBtn: "Copy Message & Open Messenger/Viber",
+        copyMsgBtn: "Copy Message & Open Messenger/Viber/WhatsApp",
         footerTagline: "End-to-End Service from Classroom to Japan 💯 • #1 in Teaching Effectiveness 🏆"
       }
     };
@@ -2068,7 +2081,7 @@
       showToast('Course Selected', `${courseName} inquiry ready below.`);
     }
 
-    // Accordion Toggle on Page 5
+    // Accordion Toggle on Page 6
     function toggleFaq(id) {
       const ans = document.getElementById(`faq-ans-${id}`);
       const icon = document.getElementById(`faq-icon-${id}`);
