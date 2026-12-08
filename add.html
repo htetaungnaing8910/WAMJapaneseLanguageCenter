@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="my" class="dark scroll-smooth overflow-x-clip">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAM Japanese Language Center | 🇯🇵 WAM မှ သည် JAPAN ဆီသို့ ✈️</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts supporting Myanmar, Japanese, and English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0C',
+            charcoal: '#141418',
+            surface: '#1C1C22',
+            torii: '#E60012',
+            sakura: '#FF4D6D',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Myanmar"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          boxShadow: {
+            'torii-glow': '0 0 30px -5px rgba(230, 0, 18, 0.45)',
+            'sakura-glow': '0 0 25px -5px rgba(255, 77, 109, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: #0A0A0C;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', 'Noto Sans JP', sans-serif;
+      line-height: 1.75;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Sticky Top Navigation Header */
+    .sticky-nav {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+    }
+
+    /* Crisp Myanmar & Japanese Line Height Adjustments */
+    .lang-my {
+      line-height: 1.9;
+      letter-spacing: 0.01em;
+    }
+    .lang-jp {
+      line-height: 1.8;
+    }
+
+    /* Hide scrollbar for compact mobile quick-nav strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom Subtle Grid Background */
+    .neo-grid {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Dark Glassmorphism */
+    .glass-obsidian {
+      background: rgba(20, 20, 24, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, #16161B 0%, #111115 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(230, 0, 18, 0.5);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 34px -10px rgba(230, 0, 18, 0.25);
+    }
+
+    /* Page Transition */
+    .page-section {
+      animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Toast Notification */
+    #toast-box {
+      transition: all 0.3s ease;
+    }
+
+    /* Giant Screen Exam Countdown LED Styling */
+    .giant-screen-bezel {
+      background: linear-gradient(160deg, #16161C 0%, #09090B 55%, #12080A 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 0 0 1px rgba(230, 0, 18, 0.2),
+        0 24px 60px -12px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Fullscreen / Cinema Overlay Mode for Giant Exam Screen */
+    .giant-screen-cinema {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 60 !important;
+      border-radius: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      overflow-y: auto !important;
+      padding: 1.25rem !important;
+    }
+
+    .led-digit {
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 24px rgba(230, 0, 18, 0.45), 0 0 8px rgba(255, 77, 109, 0.25);
+    }
+
+    .led-digit-accent {
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 24px rgba(255, 77, 109, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white neo-grid min-h-screen flex flex-col selection:bg-torii selection:text-white">
+
+  <!-- Ambient Torii Red & Sakura Glow Orbs -->
+  <div class="fixed top-[-120px] left-[-120px] w-[260px] sm:w-[380px] h-[260px] sm:h-[380px] rounded-full bg-torii/15 blur-[110px] sm:blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[-120px] right-[-100px] w-[280px] sm:w-[420px] h-[280px] sm:h-[420px] rounded-full bg-sakura/10 blur-[120px] sm:blur-[140px] pointer-events-none z-0"></div>
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 translate-y-24 opacity-0 pointer-events-none max-w-sm sm:w-auto mx-auto">
+    <div class="glass-obsidian border-l-4 border-torii px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-torii/20 text-torii flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <div class="min-w-0">
+        <p id="toast-title" class="text-sm font-bold text-white truncate">Copied!</p>
+        <p id="toast-msg" class="text-xs text-gray-300 truncate">Details copied to clipboard.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY TOP NAVIGATION BAR -->
+  <header class="sticky-nav sticky top-0 z-40 glass-obsidian border-b border-white/10 shadow-lg shadow-black/40 w-full">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+
+        <!-- Left: Compact SVG WAM Japanese Language Center Logo -->
+        <button onclick="navigateTo('main')" class="flex items-center gap-2 sm:gap-3 text-left group focus:outline-none shrink-0 min-h-[44px]">
+          <div class="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-torii to-[#99000C] p-0.5 shadow-torii-glow group-hover:scale-105 transition-transform shrink-0">
+            <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center relative overflow-hidden">
+              <!-- Custom SVG Logo: Rising Sun + Torii Arch + WAM Monogram -->
+              <svg class="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="24" r="13" fill="#E60012" fill-opacity="0.88"/>
+                <path d="M10 17C22 20 42 20 54 17L56 21C43 24 21 24 8 21L10 17Z" fill="#FFFFFF"/>
+                <rect x="14" y="26" width="36" height="3.2" rx="1.5" fill="#FFFFFF"/>
+                <rect x="19" y="21" width="3.8" height="24" rx="1.5" fill="#FFFFFF"/>
+                <rect x="41.2" y="21" width="3.8" height="24" rx="1.5" fill="#FFFFFF"/>
+                <text x="32" y="57" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="13" letter-spacing="1.5">WAM</text>
+              </svg>
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1">
+              <span class="font-extrabold text-base sm:text-xl tracking-tight text-white">WAM</span>
+              <span class="hidden xs:inline-block sm:inline-block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-torii/20 text-sakura border border-torii/30">JP Center</span>
+            </div>
+            <p class="text-[11px] text-gray-400 hidden md:block leading-tight truncate" data-i18n="brandSub">Japanese Language Center</p>
+          </div>
+        </button>
+
+        <!-- Center: 6 Navigation Links (Desktop >= 1024px) -->
+        <nav class="hidden lg:flex items-center gap-1 bg-charcoal/90 p-1.5 rounded-2xl border border-white/10" aria-label="Main Navigation">
+          <button onclick="navigateTo('main')" data-nav="main" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-white bg-torii shadow-torii-glow" data-i18n="navMain">
+            Main
+          </button>
+          <button onclick="navigateTo('courses')" data-nav="courses" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-gray-300 hover:text-white hover:bg-white/5" data-i18n="navCourses">
+            Courses
+          </button>
+          <button onclick="navigateTo('exam')" data-nav="exam" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-gray-300 hover:text-white hover:bg-white/5" data-i18n="navExam">
+            Exam
+          </button>
+          <button onclick="navigateTo('payment')" data-nav="payment" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-gray-300 hover:text-white hover:bg-white/5" data-i18n="navPayment">
+            Payment
+          </button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-gray-300 hover:text-white hover:bg-white/5" data-i18n="navAbout">
+            About Us
+          </button>
+          <button onclick="navigateTo('faqs')" data-nav="faqs" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-gray-300 hover:text-white hover:bg-white/5" data-i18n="navFaqs">
+            FAQs & Contact
+          </button>
+        </nav>
+
+        <!-- Right: Compact Trilingual Language Switcher Pill (MM | JP | EN) + Mobile Menu Button -->
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div class="flex items-center bg-charcoal p-0.5 sm:p-1 rounded-full border border-white/15 shadow-inner" role="group" aria-label="Language Switcher">
+            <button onclick="setLanguage('my')" id="lang-my" class="lang-pill px-2 sm:px-3 py-1.5 min-h-[34px] sm:min-h-[36px] rounded-full text-[11px] sm:text-xs font-bold transition-all bg-torii text-white shadow-sm flex items-center gap-1">
+              <span>🇲🇲</span><span>MM</span>
+            </button>
+            <button onclick="setLanguage('jp')" id="lang-jp" class="lang-pill px-2 sm:px-3 py-1.5 min-h-[34px] sm:min-h-[36px] rounded-full text-[11px] sm:text-xs font-bold transition-all text-gray-400 hover:text-white flex items-center gap-1">
+              <span>🇯🇵</span><span>JP</span>
+            </button>
+            <button onclick="setLanguage('en')" id="lang-en" class="lang-pill px-2 sm:px-3 py-1.5 min-h-[34px] sm:min-h-[36px] rounded-full text-[11px] sm:text-xs font-bold transition-all text-gray-400 hover:text-white flex items-center gap-1">
+              <span>🇬🇧</span><span>EN</span>
+            </button>
+          </div>
+
+          <!-- Mobile Drawer Toggle (44px+ touch target) -->
+          <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="lg:hidden w-11 h-11 rounded-xl bg-charcoal border border-white/15 text-white hover:border-torii transition-colors flex items-center justify-center shrink-0" aria-label="Toggle Menu" aria-expanded="false">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Scrollable Quick-Tap Strip (< 1024px) -->
+    <div class="lg:hidden border-t border-white/10 bg-obsidian/90 px-3 py-2 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1.5 min-w-max">
+        <button onclick="navigateTo('main')" data-nav-pill="main" class="mobile-pill px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-torii text-white transition-all" data-i18n="navMain">Main</button>
+        <button onclick="navigateTo('courses')" data-nav-pill="courses" class="mobile-pill px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-charcoal text-gray-300 border border-white/10 transition-all" data-i18n="navCourses">Courses</button>
+        <button onclick="navigateTo('exam')" data-nav-pill="exam" class="mobile-pill px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-charcoal text-gray-300 border border-white/10 transition-all" data-i18n="navExam">Exam</button>
+        <button onclick="navigateTo('payment')" data-nav-pill="payment" class="mobile-pill px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-charcoal text-gray-300 border border-white/10 transition-all" data-i18n="navPayment">Payment</button>
+        <button onclick="navigateTo('about')" data-nav-pill="about" class="mobile-pill px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-charcoal text-gray-300 border border-white/10 transition-all" data-i18n="navAbout">About Us</button>
+        <button onclick="navigateTo('faqs')" data-nav-pill="faqs" class="mobile-pill px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-charcoal text-gray-300 border border-white/10 transition-all" data-i18n="navFaqs">FAQs & Contact</button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Full-Width Dropdown Drawer (44px+ touch targets) -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-t border-white/10 px-4 pt-3 pb-5 space-y-2 shadow-2xl">
+      <button onclick="navigateTo('main'); toggleMobileMenu();" data-nav-mobile="main" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl text-sm font-semibold bg-torii text-white flex items-center justify-between">
+        <span data-i18n="navMain">Main</span>
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+      <button onclick="navigateTo('courses'); toggleMobileMenu();" data-nav-mobile="courses" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
+        <span data-i18n="navCourses">Courses</span>
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+      <button onclick="navigateTo('exam'); toggleMobileMenu();" data-nav-mobile="exam" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
+        <span data-i18n="navExam">Exam</span>
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+      <button onclick="navigateTo('payment'); toggleMobileMenu();" data-nav-mobile="payment" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
+        <span data-i18n="navPayment">Payment</span>
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+      <button onclick="navigateTo('about'); toggleMobileMenu();" data-nav-mobile="about" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
+        <span data-i18n="navAbout">About Us</span>
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+      <button onclick="navigateTo('faqs'); toggleMobileMenu();" data-nav-mobile="faqs" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/5 flex items-center justify-between">
+        <span data-i18n="navFaqs">FAQs & Contact</span>
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow relative z-10 max-w-7xl w-full max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 pb-20 sm:pb-14">
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: MAIN                                              -->
+    <!-- ========================================================= -->
+    <section id="page-main" class="page-section space-y-12 sm:space-y-16">
+
+      <!-- Split-Screen Hero -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-charcoal border border-torii/40 shadow-torii-glow max-w-full">
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-torii animate-ping shrink-0"></span>
+            <span class="text-[11px] sm:text-sm font-bold text-sakura tracking-wide leading-snug" data-i18n="heroBadge">
+              WAM JAPANESE LANGUAGE CENTER • DAGON, YANGON & ONLINE
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-relaxed sm:leading-snug" data-i18n="heroTitle">
+            🇯🇵 WAM မှ သည် JAPAN ဆီသို့ ✈️
+          </h1>
+
+          <!-- Highlighted Core Value Propositions -->
+          <div class="space-y-3 bg-charcoal/90 border border-white/10 rounded-2xl p-4 sm:p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-torii to-sakura"></div>
+            <p class="text-base sm:text-xl font-bold text-white leading-relaxed" data-i18n="heroSub1">
+              စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯
+            </p>
+            <p class="text-sm sm:text-lg font-semibold text-sakura leading-relaxed" data-i18n="heroSub2">
+              သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) 🏆
+            </p>
+            <p class="text-xs sm:text-base text-gray-300 pt-1 leading-relaxed" data-i18n="heroDesc">
+              WAM တွင် ဂျပန်ဘာသာစကား အခြေခံ N5 မှစ၍ N3 နှင့် လုပ်ငန်းခွင်သုံး Tokutei Ginou (SSW) အထိ စနစ်တကျ သင်ကြားပေးရုံသာမက ဂျပန်နိုင်ငံသို့ တရားဝင် အလုပ်အကိုင်ဖြင့် သွားရောက်နိုင်သည်အထိ တာဝန်ယူ ချိတ်ဆက်ဆောင်ရွက်ပေးနေပါသည်။
+            </p>
+          </div>
+
+          <!-- Primary & Secondary CTA Buttons (Full-width on mobile, auto on sm+) -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
+            <button onclick="navigateTo('courses')" class="w-full sm:w-auto min-h-[48px] px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-torii to-[#C80010] hover:from-[#FF1427] hover:to-torii text-white font-bold text-sm sm:text-base shadow-torii-glow transition-all flex items-center justify-center gap-2.5">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span data-i18n="ctaExplore">သင်တန်းများ ကြည့်ရှုရန်</span>
+            </button>
+            <button onclick="navigateTo('faqs')" class="w-full sm:w-auto min-h-[48px] px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-charcoal hover:bg-surface text-white font-bold text-sm sm:text-base border border-white/15 hover:border-sakura/60 transition-all flex items-center justify-center gap-2.5">
+              <i class="fa-brands fa-facebook-messenger text-sakura"></i>
+              <span data-i18n="ctaContact">တိုက်ရိုက်ဆက်သွယ်မေးမြန်းရန်</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual Showcase: 3-Card Photo & Teaching Highlights -->
+        <div class="lg:col-span-5 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-3.5 sm:gap-4">
+          <!-- Photo Card 1: Live Classroom Teaching (Large Top Card) -->
+          <div class="sm:col-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 group h-52 sm:h-64 bg-charcoal">
+            <img 
+              src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80" 
+              onerror="this.src='https://placehold.co/800x450/141418/FFFFFF?text=WAM+Live+Classroom+Teaching'"
+              alt="WAM Live Japanese Classroom Teaching" 
+              class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
+            <div class="absolute top-3 left-3 sm:top-4 sm:left-4 px-3 py-1 rounded-full bg-torii text-white text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shadow-lg">
+              <i class="fa-solid fa-chalkboard-user"></i>
+              <span data-i18n="photo1Badge">Live Classroom & Online</span>
+            </div>
+            <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-4 sm:left-4 sm:right-4">
+              <h3 class="text-white font-bold text-sm sm:text-lg leading-snug" data-i18n="photo1Title">စာတွေ့လက်တွေ့ ထိရောက်သော သင်ကြားမှု</h3>
+              <p class="text-[11px] sm:text-xs text-gray-300 mt-0.5 line-clamp-2" data-i18n="photo1Sub">Native-level Kaiwa နှင့် Kanji စနစ်တကျ လေ့ကျင့်ပေးခြင်း</p>
+            </div>
+          </div>
+
+          <!-- Photo Card 2: JLPT / JFT Exam Prep -->
+          <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 group h-40 sm:h-48 bg-charcoal">
+            <img 
+              src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80" 
+              onerror="this.src='https://placehold.co/400x350/141418/FFFFFF?text=JLPT+Exam+Prep'"
+              alt="JLPT Exam Preparation" 
+              class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3">
+              <span class="text-[10px] sm:text-[11px] font-bold text-sakura uppercase tracking-wider">JLPT / JFT</span>
+              <h4 class="text-white font-bold text-xs sm:text-sm leading-snug" data-i18n="photo2Title">စာမေးပွဲ အောင်ချက်မြင့်မားမှု</h4>
+            </div>
+          </div>
+
+          <!-- Photo Card 3: Tokyo Japan Arrival & Job Placement -->
+          <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 group h-40 sm:h-48 bg-charcoal">
+            <img 
+              src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=600&q=80" 
+              onerror="this.src='https://placehold.co/400x350/141418/FFFFFF?text=Tokyo+Japan+Career'"
+              alt="Tokyo Japan Career Placement" 
+              class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3">
+              <span class="text-[10px] sm:text-[11px] font-bold text-torii uppercase tracking-wider">JAPAN VISA & JOB</span>
+              <h4 class="text-white font-bold text-xs sm:text-sm leading-snug" data-i18n="photo3Title">ဂျပန်အလုပ်အကိုင် ချိတ်ဆက်မှု</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Stats Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+          <p class="text-2xl sm:text-4xl font-extrabold text-torii">#1</p>
+          <p class="text-xs sm:text-sm font-semibold text-white mt-1 leading-snug" data-i18n="stat1">သင်ကြားရေး ထိရောက်မှု</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+          <p class="text-2xl sm:text-4xl font-extrabold text-white">98%</p>
+          <p class="text-xs sm:text-sm font-semibold text-gray-300 mt-1 leading-snug" data-i18n="stat2">JLPT / JFT အောင်မြင်မှုနှုန်း</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+          <p class="text-2xl sm:text-4xl font-extrabold text-sakura">100%</p>
+          <p class="text-xs sm:text-sm font-semibold text-gray-300 mt-1 leading-snug" data-i18n="stat3">အင်တာဗျူးနှင့် Visa ပံ့ပိုးမှု</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+          <p class="text-2xl sm:text-4xl font-extrabold text-white">14+</p>
+          <p class="text-xs sm:text-sm font-semibold text-gray-300 mt-1 leading-snug" data-i18n="stat4">Tokutei Ginou လုပ်ငန်းကဏ္ဍ</p>
+        </div>
+      </div>
+
+      <!-- 4-Step End-to-End Service Roadmap -->
+      <div class="space-y-5 sm:space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sakura" data-i18n="roadmapTag">END-TO-END ROADMAP</span>
+            <h2 class="text-xl sm:text-3xl font-extrabold text-white mt-1 leading-snug" data-i18n="roadmapTitle">
+              စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အဆင့် (၄) ဆင့်
+            </h2>
+          </div>
+          <button onclick="navigateTo('about')" class="text-sm font-bold text-torii hover:text-sakura flex items-center gap-1.5 min-h-[44px]">
+            <span data-i18n="roadmapMore">WAM အကြောင်း အသေးစိတ်ကြည့်ရန်</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- Step 1 -->
+          <div class="glass-card rounded-2xl p-5 sm:p-6 relative">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii font-extrabold flex items-center justify-center mb-3 sm:mb-4">01</div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="step1Title">ဂျပန်ဘာသာစကား သင်ကြားခြင်း</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="step1Desc">N5, N4, N3 နှင့် လုပ်ငန်းခွင်သုံး စကားပြော (Kaiwa) ကို အခြေခံမှစ၍ ကျွမ်းကျင်သည်အထိ သင်ကြားပေးခြင်း။</p>
+          </div>
+          <!-- Step 2 -->
+          <div class="glass-card rounded-2xl p-5 sm:p-6 relative">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii font-extrabold flex items-center justify-center mb-3 sm:mb-4">02</div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="step2Title">JLPT / JFT & Skill စာမေးပွဲ</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="step2Desc">စာမေးပွဲ ဖြေဆိုခွင့်လျှောက်ထားပေးခြင်းနှင့် အထူး Intensive Mock Test များဖြင့် အောင်မြင်စေရန် လေ့ကျင့်ပေးခြင်း။</p>
+          </div>
+          <!-- Step 3 -->
+          <div class="glass-card rounded-2xl p-5 sm:p-6 relative">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii font-extrabold flex items-center justify-center mb-3 sm:mb-4">03</div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="step3Title">ဂျပန်ကုမ္ပဏီ အင်တာဗျူး ချိတ်ဆက်မှု</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="step3Desc">ဂျပန်လုပ်ငန်းရှင်များနှင့် တိုက်ရိုက်အင်တာဗျူး ဖြေဆိုနိုင်ရန် CV ပြင်ဆင်ခြင်းနှင့် Interview Practice ပြုလုပ်ပေးခြင်း။</p>
+          </div>
+          <!-- Step 4 -->
+          <div class="glass-card rounded-2xl p-5 sm:p-6 relative">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-sakura/20 border border-sakura/40 text-sakura font-extrabold flex items-center justify-center mb-3 sm:mb-4">04</div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="step4Title">COE / Visa နှင့် ဂျပန်ခရီးစဉ်</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="step4Desc">အင်တာဗျူးအောင်မြင်ပြီးနောက် COE နှင့် Visa လုပ်ငန်းစဉ်များ အစအဆုံး ဆောင်ရွက်ပေးကာ ဂျပန်နိုင်ငံသို့ ပို့ဆောင်ပေးခြင်း။</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: COURSES                                           -->
+    <!-- ========================================================= -->
+    <section id="page-courses" class="page-section hidden space-y-8 sm:space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-torii" data-i18n="coursesTag">CURRICULUM & BATCHES</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-snug" data-i18n="coursesTitle">WAM ဂျပန်ဘာသာ သင်တန်းများ</h2>
+          <p class="text-xs sm:text-base text-gray-400 mt-2 max-w-2xl leading-relaxed" data-i18n="coursesSubtitle">
+            အပြင်တန်း (In-Person) နှင့် Zoom Online တန်းခွဲများကို မိမိအဆင်ပြေရာ အချိန်ဇယားဖြင့် ရွေးချယ်တက်ရောက်နိုင်ပါသည်။
+          </p>
+        </div>
+
+        <!-- Course Category Filter -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterCourses('all')" data-filter="all" class="course-filter-btn min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-torii text-white transition-all" data-i18n="filterAll">All Courses</button>
+          <button onclick="filterCourses('basic')" data-filter="basic" class="course-filter-btn min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gray-300 hover:text-white border border-white/10 transition-all" data-i18n="filterBasic">N5 & N4 Basic</button>
+          <button onclick="filterCourses('inter')" data-filter="inter" class="course-filter-btn min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gray-300 hover:text-white border border-white/10 transition-all" data-i18n="filterInter">N3 Intermediate</button>
+          <button onclick="filterCourses('ssw')" data-filter="ssw" class="course-filter-btn min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gray-300 hover:text-white border border-white/10 transition-all" data-i18n="filterSsw">SSW & Kaiwa</button>
+        </div>
+      </div>
+
+      <!-- Courses Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6" id="courses-grid">
+
+        <!-- Course 1: JLPT N5 -->
+        <div data-category="basic" class="course-card glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-torii/20 text-torii border border-torii/30">JLPT N5 • BEGINNER</span>
+              <span class="text-xs font-semibold text-gray-400 flex items-center gap-1.5">
+                <i class="fa-regular fa-clock text-sakura"></i>
+                <span data-i18n="c1Duration">ကြာမြင့်ချိန် - ၃ လ (3 Months)</span>
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-2 leading-snug" data-i18n="c1Title">JLPT N5 အခြေခံ ဂျပန်စာသင်တန်း</h3>
+            <p class="text-xs sm:text-sm text-gray-300 mb-5 leading-relaxed" data-i18n="c1Desc">
+              ဂျပန်စာ လုံးဝမသိသေးသူများအတွက် Hiragana, Katakana မှစ၍ Minna no Nihongo Lesson 1–25 အထိ အခြေခံခိုင်မာအောင် သင်ကြားပေးပါသည်။
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 border-t border-white/10 pt-4 mb-6">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-torii mt-1"></i><span data-i18n="c1Item1">Hiragana, Katakana & Kanji လုံးရေ ၁၂၀+</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-torii mt-1"></i><span data-i18n="c1Item2">နေ့စဉ်သုံး အခြေခံ စကားပြော (Kaiwa) နှင့် Listening</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-torii mt-1"></i><span data-i18n="c1Item3">Weekday (Mon–Thu) သို့မဟုတ် Weekend (Sat–Sun)</span></li>
+            </ul>
+          </div>
+          <div class="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/10">
+            <div>
+              <span class="text-xs text-gray-400 block" data-i18n="modeLabel">သင်ကြားမှုပုံစံ</span>
+              <span class="text-sm font-bold text-white">In-Person / Zoom Live</span>
+            </div>
+            <button onclick="inquireCourse('JLPT N5 Basic')" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-sm font-bold transition-all shadow-torii-glow" data-i18n="btnEnroll">
+              သင်တန်းအပ်ရန်
+            </button>
+          </div>
+        </div>
+
+        <!-- Course 2: JLPT N4 -->
+        <div data-category="basic" class="course-card glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sakura/20 text-sakura border border-sakura/30">JLPT N4 • ELEMENTARY</span>
+              <span class="text-xs font-semibold text-gray-400 flex items-center gap-1.5">
+                <i class="fa-regular fa-clock text-sakura"></i>
+                <span data-i18n="c2Duration">ကြာမြင့်ချိန် - ၃.၅ လ (3.5 Months)</span>
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-2 leading-snug" data-i18n="c2Title">JLPT N4 & JFT-Basic ပြင်ဆင်ရေးသင်တန်း</h3>
+            <p class="text-xs sm:text-sm text-gray-300 mb-5 leading-relaxed" data-i18n="c2Desc">
+              ဂျပန်နိုင်ငံသို့ Tokutei Ginou (SSW) ဖြင့် အလုပ်သွားရောက်လိုသူများ မဖြစ်မနေ အောင်မြင်ရမည့် N4 / JFT A2 အဆင့်ကို အထူးလေ့ကျင့်ပေးပါသည်။
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 border-t border-white/10 pt-4 mb-6">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sakura mt-1"></i><span data-i18n="c2Item1">Minna no Nihongo Lesson 26–50 & Kanji ၃၀၀+</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sakura mt-1"></i><span data-i18n="c2Item2">JFT-Basic CBT စာမေးပွဲ ပုံစံတူ လေ့ကျင့်ခန်းများ</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sakura mt-1"></i><span data-i18n="c2Item3">အလုပ်အင်တာဗျူးအတွက် ကိုယ်ရေးမိတ်ဆက် (Jikoshoukai)</span></li>
+            </ul>
+          </div>
+          <div class="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/10">
+            <div>
+              <span class="text-xs text-gray-400 block" data-i18n="modeLabel">သင်ကြားမှုပုံစံ</span>
+              <span class="text-sm font-bold text-white">In-Person / Zoom Live</span>
+            </div>
+            <button onclick="inquireCourse('JLPT N4 / JFT-Basic')" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-sm font-bold transition-all shadow-torii-glow" data-i18n="btnEnroll">
+              သင်တန်းအပ်ရန်
+            </button>
+          </div>
+        </div>
+
+        <!-- Course 3: JLPT N3 -->
+        <div data-category="inter" class="course-card glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white border border-white/25">JLPT N3 • INTERMEDIATE</span>
+              <span class="text-xs font-semibold text-gray-400 flex items-center gap-1.5">
+                <i class="fa-regular fa-clock text-sakura"></i>
+                <span data-i18n="c3Duration">ကြာမြင့်ချိန် - ၄ လ (4 Months)</span>
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-2 leading-snug" data-i18n="c3Title">JLPT N3 အလယ်အလတ်တန်း (ပညာတော်သင် / Engineer)</h3>
+            <p class="text-xs sm:text-sm text-gray-300 mb-5 leading-relaxed" data-i18n="c3Desc">
+              ဂျပန်တက္ကသိုလ်/ကောလိပ် တက်ရောက်လိုသူများနှင့် IT / Engineer ဗီဇာဖြင့် လစာကောင်းကောင်း အလုပ်လုပ်ကိုင်လိုသူများအတွက် အထူးသင့်လျော်ပါသည်။
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 border-t border-white/10 pt-4 mb-6">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-torii mt-1"></i><span data-i18n="c3Item1">Soumatome / Shin Kanzen Master Grammar & Reading</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-torii mt-1"></i><span data-i18n="c3Item2">Kanji လုံးရေ ၆၅၀+ နှင့် Business Keigo အခြေခံ</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-torii mt-1"></i><span data-i18n="c3Item3">အပတ်စဉ် Past Paper Mock Tests စစ်ဆေးပေးခြင်း</span></li>
+            </ul>
+          </div>
+          <div class="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/10">
+            <div>
+              <span class="text-xs text-gray-400 block" data-i18n="modeLabel">သင်ကြားမှုပုံစံ</span>
+              <span class="text-sm font-bold text-white">In-Person / Zoom Live</span>
+            </div>
+            <button onclick="inquireCourse('JLPT N3 Intermediate')" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-sm font-bold transition-all shadow-torii-glow" data-i18n="btnEnroll">
+              သင်တန်းအပ်ရန်
+            </button>
+          </div>
+        </div>
+
+        <!-- Course 4: Tokutei Ginou (SSW) & Interview Kaiwa -->
+        <div data-category="ssw" class="course-card glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-torii/20 text-sakura border border-sakura/30">SSW & KAIWA • JOB READY</span>
+              <span class="text-xs font-semibold text-gray-400 flex items-center gap-1.5">
+                <i class="fa-regular fa-clock text-sakura"></i>
+                <span data-i18n="c4Duration">ကြာမြင့်ချိန် - ၁.၅ လ (6 Weeks)</span>
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-2 leading-snug" data-i18n="c4Title">Tokutei Ginou (SSW) Skill & အင်တာဗျူး အထူးသင်တန်း</h3>
+            <p class="text-xs sm:text-sm text-gray-300 mb-5 leading-relaxed" data-i18n="c4Desc">
+              စားသောက်ဆိုင် (Food Service)၊ သူနာပြု (Kaigo)၊ စိုက်ပျိုးရေး၊ ဆောက်လုပ်ရေး စသည့် SSW Skill စာမေးပွဲများနှင့် ဂျပန်သူဌေး တိုက်ရိုက်အင်တာဗျူး အထူးသင်တန်း။
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 border-t border-white/10 pt-4 mb-6">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sakura mt-1"></i><span data-i18n="c4Item1">Kaigo / Food Service / Agriculture SSW ဘာသာရပ်များ</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sakura mt-1"></i><span data-i18n="c4Item2">ဂျပန်ယဉ်ကျေးမှု (Manner) နှင့် အင်တာဗျူး အမေးအဖြေ</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sakura mt-1"></i><span data-i18n="c4Item3">အလုပ်ခေါ်စာ (Job Offer) များနှင့် တိုက်ရိုက်ချိတ်ဆက်ပေးမှု</span></li>
+            </ul>
+          </div>
+          <div class="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/10">
+            <div>
+              <span class="text-xs text-gray-400 block" data-i18n="modeLabel">သင်ကြားမှုပုံစံ</span>
+              <span class="text-sm font-bold text-white">Intensive Batch</span>
+            </div>
+            <button onclick="inquireCourse('Tokutei Ginou SSW & Interview')" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-sm font-bold transition-all shadow-torii-glow" data-i18n="btnEnroll">
+              သင်တန်းအပ်ရန်
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: PAYMENT                                           -->
+    <!-- ========================================================= -->
+    <section id="page-payment" class="page-section hidden space-y-8 sm:space-y-10">
+      <div class="border-b border-white/10 pb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-torii" data-i18n="payTag">TUITION & PAYMENT OPTIONS</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-snug" data-i18n="payTitle">သင်တန်းကြေး ပေးသွင်းမှုစနစ်</h2>
+        <p class="text-xs sm:text-base text-gray-400 mt-2 max-w-2xl leading-relaxed" data-i18n="paySubtitle">
+          ကျောင်းသား/သူများ အဆင်ပြေလွယ်ကူစေရန် တစ်ကြိမ်တည်း ပေးသွင်းမှု (Full Payment) အပြင် အရစ်ကျ (Installment Plan) ဖြင့်ပါ ပေးသွင်းနိုင်ပါသည်။
+        </p>
+      </div>
+
+      <!-- Tuition Plans Comparison -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Plan 1: Full Payment -->
+        <div class="glass-card rounded-3xl p-5 sm:p-7 border-torii/50 relative overflow-hidden">
+          <div class="inline-block sm:absolute sm:top-4 sm:right-4 mb-3 sm:mb-0 px-3 py-1 rounded-full bg-torii text-white text-xs font-bold" data-i18n="payBadge1">POPULAR • 10% OFF</div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 leading-snug sm:pr-28" data-i18n="plan1Title">တစ်ကြိမ်တည်း အပြေပေးသွင်းခြင်း (Full Payment)</h3>
+          <p class="text-xs sm:text-sm text-gray-400 mb-5 leading-relaxed" data-i18n="plan1Desc">သင်တန်းစတင်အပ်နှံချိန်တွင် တစ်ကြိမ်တည်း ပေးသွင်းပါက သင်တန်းကြေး Discount နှင့် ဖတ်စာအုပ် (PDF / Hardcopy) လက်ဆောင်ရရှိပါမည်။</p>
+          <ul class="space-y-3 text-xs sm:text-sm text-gray-200">
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-torii mt-1"></i><span data-i18n="plan1Li1">သင်တန်းကြေး ၁၀% သက်သာခွင့် (10% Early Bird Discount)</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-torii mt-1"></i><span data-i18n="plan1Li2">သင်ခန်းစာ Record ဗီဒီယိုများ ပြန်လည်ကြည့်ရှုခွင့်</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-torii mt-1"></i><span data-i18n="plan1Li3">အပိုထပ်ဆောင်း ဝန်ဆောင်ခ (Hidden Fees) လုံးဝမရှိပါ</span></li>
+          </ul>
+        </div>
+
+        <!-- Plan 2: 2-Installment Plan -->
+        <div class="glass-card rounded-3xl p-5 sm:p-7 relative">
+          <div class="inline-block sm:absolute sm:top-4 sm:right-4 mb-3 sm:mb-0 px-3 py-1 rounded-full bg-white/10 text-sakura text-xs font-bold" data-i18n="payBadge2">FLEXIBLE</div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 leading-snug sm:pr-24" data-i18n="plan2Title">၂ ကြိမ်ခွဲ၍ အရစ်ကျပေးသွင်းခြင်း (2-Installment Plan)</h3>
+          <p class="text-xs sm:text-sm text-gray-400 mb-5 leading-relaxed" data-i18n="plan2Desc">ကျောင်းသားများ ငွေကြေးဝန်ထုပ်ဝန်ပိုး သက်သာစေရန် အတိုးမဲ့ (0% Interest) ၂ ကြိမ်ခွဲသွင်းနိုင်ပါသည်။</p>
+          <ul class="space-y-3 text-xs sm:text-sm text-gray-200">
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sakura mt-1"></i><span data-i18n="plan2Li1">ပထမအရစ် (50%) - သင်တန်းစတင်အပ်နှံချိန်</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sakura mt-1"></i><span data-i18n="plan2Li2">ဒုတိယအရစ် (50%) - သင်တန်းကာလ ၁ လပြည့်ချိန်</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sakura mt-1"></i><span data-i18n="plan2Li3">အတိုးနှုန်း ၀% (Zero Interest Rate)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Accepted Digital Wallets & Banks -->
+      <div class="space-y-4">
+        <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug" data-i18n="payMethodsHeading">လက်ခံသော ငွေပေးချေမှု နည်းလမ်းများ (Accepted Payment Methods)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+          <!-- KBZPay -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#0054A6] text-white font-black flex items-center justify-center text-sm shrink-0">KPay</div>
+              <div class="min-w-0">
+                <h4 class="font-bold text-white text-sm sm:text-base">KBZPay</h4>
+                <p class="text-xs text-gray-300 font-semibold truncate">09753789367</p>
+                <p class="text-[11px] text-gray-400 truncate">Daw Aye Chan Phyo</p>
+              </div>
+            </div>
+            <button onclick="copyText('09753789367', 'KBZPay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+
+          <!-- WavePay -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#FFD100] text-black font-black flex items-center justify-center text-sm shrink-0">Wave</div>
+              <div class="min-w-0">
+                <h4 class="font-bold text-white text-sm sm:text-base">WavePay</h4>
+                <p class="text-xs text-gray-300 font-semibold truncate">09795409536</p>
+                <p class="text-[11px] text-gray-400 truncate">Min Thway Aung</p>
+              </div>
+            </div>
+            <button onclick="copyText('09795409536', 'WavePay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+
+          <!-- AYA Pay -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#D91E2A] text-white font-black flex items-center justify-center text-sm shrink-0">AYA</div>
+              <div class="min-w-0">
+                <h4 class="font-bold text-white text-sm sm:text-base">AYA Pay / Banking</h4>
+                <p class="text-xs text-gray-300 font-semibold truncate">09753789367</p>
+                <p class="text-[11px] text-gray-400 truncate">Daw Aye Chan Phyo</p>
+              </div>
+            </div>
+            <button onclick="copyText('09753789367', 'AYA Pay Number')" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Number">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+
+          <!-- Bank Transfer -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 md:col-span-2 lg:col-span-3">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-surface border border-white/15 text-sakura flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="bankTitle">Direct Bank Transfer (KBZ / AYA Special Account)</h4>
+                <p class="text-xs text-gray-400 mt-0.5 leading-relaxed" data-i18n="bankDesc">ငွေလွှဲပြီးပါက ပြေစာ (Screenshot) ကို Messenger, Viber သို့မဟုတ် WhatsApp သို့ ပေးပို့၍ အတည်ပြုနိုင်ပါသည်။</p>
+              </div>
+            </div>
+            <button onclick="navigateTo('faqs')" class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-xs font-bold shrink-0" data-i18n="sendSlipBtn">
+              ပြေစာပို့ရန်
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 4: ABOUT US                                          -->
+    <!-- ========================================================= -->
+    <section id="page-about" class="page-section hidden space-y-10 sm:space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center border-b border-white/10 pb-8 sm:pb-10">
+        <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-sakura" data-i18n="aboutTag">ABOUT WAM CENTER</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-relaxed sm:leading-tight" data-i18n="aboutTitle">
+            သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) ဖြင့် သင့်ဂျပန်အိပ်မက်ကို အကောင်အထည်ဖော်ပေးနေသော WAM
+          </h2>
+          <p class="text-xs sm:text-base text-gray-300 leading-relaxed" data-i18n="aboutDesc1">
+            WAM Japanese Language Center သည် မြန်မာလူငယ်များ ဂျပန်ဘာသာစကားကို အချိန်တိုအတွင်း မှန်ကန်ထိရောက်စွာ တတ်မြောက်စေရန်နှင့် စာသင်ခန်းမှစတင်ကာ ဂျပန်နိုင်ငံတွင် တရားဝင် အလုပ်အကိုင်ရရှိသည်အထိ အစအဆုံး တာဝန်ယူဝန်ဆောင်မှုပေးရန် ရည်ရွယ်တည်ထောင်ထားခြင်း ဖြစ်ပါသည်။
+          </p>
+          <p class="text-xs sm:text-base text-gray-400 leading-relaxed" data-i18n="aboutDesc2">
+            ကျောင်းသားတစ်ဦးချင်းစီ၏ စာလိုက်နိုင်မှုအပေါ် မူတည်၍ အနီးကပ် ဂရုစိုက်သင်ကြားပေးခြင်း၊ နေ့စဉ် အိမ်စာနှင့် Kanji စစ်ဆေးခြင်း၊ ဂျပန်ယဉ်ကျေးမှုနှင့် လုပ်ငန်းခွင်စည်းကမ်းများကိုပါ ထည့်သွင်းလေ့ကျင့်ပေးခြင်းတို့ကြောင့် အချိန်တိုအတွင်း ထူးချွန်စွာ အောင်မြင်ကြပါသည်။
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border border-white/15 bg-charcoal p-2">
+            <img 
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" 
+              onerror="this.src='https://placehold.co/700x500/141418/FFFFFF?text=WAM+Sensei+and+Students'"
+              alt="WAM Sensei Mentoring Students" 
+              class="w-full h-56 sm:h-72 object-cover rounded-2xl"
+            />
+            <div class="p-3.5 sm:p-4 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-white font-bold text-sm" data-i18n="aboutCaptionTitle">WAM Sensei & Career Team</p>
+                <p class="text-xs text-gray-400 mt-0.5" data-i18n="aboutCaptionSub">စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯</p>
+              </div>
+              <span class="text-2xl shrink-0">🏆</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Core Pillars of WAM -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="w-12 h-12 rounded-2xl bg-torii/20 text-torii flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="pillar1Title">အတွေ့အကြုံရင့် Sensei များ</h3>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="pillar1Desc">JLPT N1/N2 အောင်မြင်ပြီး ဂျပန်နိုင်ငံ အတွေ့အကြုံရှိ ဆရာ/ဆရာမများ ကိုယ်တိုင် အသံထွက်မှန်ကန်စွာ စနစ်တကျ သင်ကြားပေးပါသည်။</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="w-12 h-12 rounded-2xl bg-sakura/20 text-sakura flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-users-viewfinder"></i>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="pillar2Title">လူဦးရေ ကန့်သတ်သင်ကြားမှု</h3>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="pillar2Desc">ကျောင်းသားတိုင်း စကားပြော (Kaiwa) လေ့ကျင့်ခွင့်ရရှိစေရန်နှင့် စာမေးပွဲအောင်ချက် ကောင်းမွန်စေရန် အတန်းတစ်တန်းလျှင် လူဦးရေ ကန့်သတ်ထားပါသည်။</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 sm:p-6 md:col-span-2 lg:col-span-1">
+          <div class="w-12 h-12 rounded-2xl bg-torii/20 text-torii flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-plane-departure"></i>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug" data-i18n="pillar3Title">တရားဝင် အလုပ်အကိုင်နှင့် ဗီဇာ</h3>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="pillar3Desc">သင်တန်းပြီးဆုံးပါက ဂျပန်ကုမ္ပဏီများနှင့် တိုက်ရိုက်အင်တာဗျူး ချိတ်ဆက်ပေးခြင်း၊ စာရွက်စာတမ်းနှင့် Visa ကိစ္စများကို တာဝန်ယူ ဆောင်ရွက်ပေးပါသည်။</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 5: EXAM (GIANT SCREEN COUNTDOWN, LOCATION & TEST INFO) -->
+    <!-- ========================================================= -->
+    <section id="page-exam" class="page-section hidden space-y-10 sm:space-y-12">
+      <!-- Exam Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sakura" data-i18n="examTag">JAPANESE LANGUAGE & SKILL EXAM CENTER</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-snug" data-i18n="examTitle">
+            ဂျပန်ဘာသာစကား စာမေးပွဲ အချက်အလက်နှင့် Countdown
+          </h2>
+          <p class="text-xs sm:text-base text-gray-400 mt-2 max-w-2xl leading-relaxed" data-i18n="examSubtitle">
+            JLPT, JFT-Basic နှင့် Tokutei Ginou (SSW) စာမေးပွဲ ဖြေဆိုမည့် ကျောင်းသားများအတွက် Live Countdown Screen၊ စာမေးပွဲ ဖြေဆိုရာ နေရာနှင့် ဖြေဆိုပုံ အသေးစိတ်ကို စုစည်းဖော်ပြထားပါသည်။
+          </p>
+        </div>
+      </div>
+
+      <!-- GIANT SCREEN COUNTDOWN TIMER (Supports Mobile & Desktop Cinema/Fullscreen Mode) -->
+      <div id="giant-exam-screen" class="giant-screen-bezel rounded-3xl p-4 sm:p-8 lg:p-10 relative overflow-hidden">
+        <!-- Subtle top LED bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-5 border-b border-white/10">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-torii/20 border border-torii/50 text-sakura text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-torii animate-ping"></span>
+              <span data-i18n="screenLiveBadge">GIANT EXAM SCREEN • LIVE</span>
+            </span>
+            <span id="selected-exam-target-label" class="text-xs sm:text-sm font-semibold text-gray-300"></span>
+          </div>
+
+          <!-- Exam Target Selector & Test Session Mode Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="selectExamSchedule('jlpt')" id="exam-tab-jlpt" class="exam-sched-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold bg-torii text-white shadow-torii-glow transition-all">
+              JLPT (N5–N1)
+            </button>
+            <button onclick="selectExamSchedule('jft')" id="exam-tab-jft" class="exam-sched-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold bg-surface text-gray-300 hover:text-white border border-white/10 transition-all">
+              JFT-Basic
+            </button>
+            <button onclick="selectExamSchedule('ssw')" id="exam-tab-ssw" class="exam-sched-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold bg-surface text-gray-300 hover:text-white border border-white/10 transition-all">
+              SSW / NAT
+            </button>
+            <button onclick="toggleSimulationMode()" id="sim-mode-btn" class="min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-sakura/25 text-sakura border border-sakura/40 transition-all flex items-center gap-1.5">
+              <i class="fa-solid fa-stopwatch"></i>
+              <span data-i18n="simTimerBtn">180m Timer</span>
+            </button>
+            <button onclick="toggleCinemaScreen()" id="cinema-mode-btn" class="min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold bg-surface hover:bg-white/15 text-white border border-white/15 transition-all flex items-center gap-1.5" title="Toggle Fullscreen Cinema Mode">
+              <i id="cinema-mode-icon" class="fa-solid fa-expand"></i>
+              <span id="cinema-mode-text" data-i18n="fullscreenBtn">Full Screen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Giant Digital Readout Grid (2x2 on mobile < 640px, 4 cols on sm+) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 my-6 sm:my-9">
+          <!-- Days / Session -->
+          <div class="bg-obsidian/90 border border-white/10 rounded-2xl p-3.5 sm:p-6 text-center">
+            <div id="cd-days" class="led-digit text-3xl sm:text-5xl md:text-7xl font-black text-white tracking-tight">00</div>
+            <div id="cd-label-1" class="mt-1.5 sm:mt-2 text-[11px] sm:text-sm font-bold uppercase tracking-widest text-sakura" data-i18n="unitDays">DAYS</div>
+          </div>
+
+          <!-- Hours -->
+          <div class="bg-obsidian/90 border border-white/10 rounded-2xl p-3.5 sm:p-6 text-center">
+            <div id="cd-hours" class="led-digit text-3xl sm:text-5xl md:text-7xl font-black text-white tracking-tight">00</div>
+            <div id="cd-label-2" class="mt-1.5 sm:mt-2 text-[11px] sm:text-sm font-bold uppercase tracking-widest text-gray-300" data-i18n="unitHours">HOURS</div>
+          </div>
+
+          <!-- Minutes -->
+          <div class="bg-obsidian/90 border border-white/10 rounded-2xl p-3.5 sm:p-6 text-center">
+            <div id="cd-minutes" class="led-digit-accent text-3xl sm:text-5xl md:text-7xl font-black text-sakura tracking-tight">00</div>
+            <div id="cd-label-3" class="mt-1.5 sm:mt-2 text-[11px] sm:text-sm font-bold uppercase tracking-widest text-sakura" data-i18n="unitMinutes">MINUTES</div>
+          </div>
+
+          <!-- Seconds -->
+          <div class="bg-obsidian/90 border border-torii/40 rounded-2xl p-3.5 sm:p-6 text-center relative overflow-hidden">
+            <div id="cd-seconds" class="led-digit text-3xl sm:text-5xl md:text-7xl font-black text-torii tracking-tight">00</div>
+            <div id="cd-label-4" class="mt-1.5 sm:mt-2 text-[11px] sm:text-sm font-bold uppercase tracking-widest text-white" data-i18n="unitSeconds">SECONDS</div>
+          </div>
+        </div>
+
+        <!-- Screen Footer Note & Simulation Reset -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/10 text-xs sm:text-sm text-gray-300">
+          <p id="exam-screen-caption" class="flex items-start sm:items-center gap-2 leading-relaxed">
+            <i class="fa-solid fa-circle-info text-torii mt-1 sm:mt-0 shrink-0"></i>
+            <span data-i18n="screenNote">ကျောင်းသားများ စာမေးပွဲရက်နီးကပ်လာသည်နှင့်အမျှ Revision Plan ကို ဤ Giant Screen ဖြင့် စီမံခန့်ခွဲနိုင်ပါသည်။</span>
+          </p>
+          <div id="sim-controls" class="hidden items-center gap-2 shrink-0">
+            <button onclick="resetSimTimer()" class="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold" data-i18n="resetSimBtn">
+              Reset 180:00
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM LOCATION & VENUE DETAILS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+        <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+          <div class="flex items-start sm:items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-torii/20 border border-torii/40 text-torii flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sakura" data-i18n="examLocTag">EXAMINATION VENUE & REPORTING</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug" data-i18n="examLocTitle">စာမေးပွဲ ဖြေဆိုရာ နေရာနှင့် လိုက်နာရမည့် အချက်များ</h3>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="examLocDesc">
+            WAM Mock Exam နှင့် Pre-Test Session များကို Dagon Township, Yangon ရှိ WAM Center တွင် ကျင်းပပြီး တရားဝင် JLPT / JFT-Basic / SSW စာမေးပွဲ နေရာအတည်ပြုချက်များကို ကျောင်းသားတစ်ဦးချင်းစီ၏ Voucher / Admission Card အတိုင်း လမ်းညွှန်ပေးပါသည်။
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-2">
+            <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4">
+              <p class="text-xs font-bold text-sakura uppercase" data-i18n="venueAreaLabel">Venue Address</p>
+              <p class="text-sm font-bold text-white mt-1" data-i18n="dagonAddressShort">Dagon Township, Yangon, Myanmar</p>
+              <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="dagonLandmark">No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar</p>
+            </div>
+            <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4">
+              <p class="text-xs font-bold text-torii uppercase" data-i18n="reportingLabel">Reporting Time</p>
+              <p class="text-sm font-bold text-white mt-1 leading-snug" data-i18n="reportingTime">စာမေးပွဲ မစတင်မီ မိနစ် (၄၅) ကြိုတင်ရောက်ရှိရန်</p>
+              <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="reportingSub">Gate closes 15 mins prior to exam start</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2 leading-snug">
+            <i class="fa-solid fa-clipboard-check text-sakura shrink-0"></i>
+            <span data-i18n="reqItemsTitle">စာမေးပွဲ နေ့တွင် ယူဆောင်လာရမည့် အရာများ</span>
+          </h3>
+          <ul class="space-y-3 text-xs sm:text-sm text-gray-300 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-id-card text-torii mt-1 shrink-0"></i>
+              <span data-i18n="reqItem1">မူရင်း နိုင်ငံသားစိစစ်ရေးကတ် (NRC) သို့မဟုတ် Passport</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-ticket text-sakura mt-1 shrink-0"></i>
+              <span data-i18n="reqItem2">စာမေးပွဲ ဖြေဆိုခွင့်ကတ် (Test Voucher / Admission Slip)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-pencil text-torii mt-1 shrink-0"></i>
+              <span data-i18n="reqItem3">HB Pencil / Eraser (Paper Test) သို့မဟုတ် Candidate Login (CBT)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-ban text-sakura mt-1 shrink-0"></i>
+              <span data-i18n="reqItem4">Smartwatch / Mobile Phone များကို စာမေးပွဲခန်းအတွင်း ပိတ်ထားရန်</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- COMPREHENSIVE JAPANESE LANGUAGE TEST EXAM INFORMATION -->
+      <div class="space-y-5 sm:space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-torii" data-i18n="testGuideTag">JAPANESE TEST GUIDE</span>
+          <h3 class="text-xl sm:text-3xl font-extrabold text-white mt-1 leading-snug" data-i18n="testGuideTitle">
+            ဂျပန်ဘာသာစကား စာမေးပွဲ အမျိုးအစားများနှင့် အမှတ်ပေးစနစ်
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Test 1: JLPT -->
+          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-torii/20 text-torii border border-torii/30">JLPT (N1–N5)</span>
+              <span class="text-xs text-gray-400">July & December</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-extrabold text-white leading-snug" data-i18n="jlptCardTitle">Japanese-Language Proficiency Test</h4>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="jlptCardDesc">
+              N5 (အခြေခံ) မှ N1 (ကျွမ်းကျင်) အထိ ၅ ဆင့်ရှိပြီး ပညာသင်နှင့် ကုမ္ပဏီအလုပ်အကိုင်များတွင် အသိအမှတ်ပြုမှု အမြင့်မားဆုံး စာမေးပွဲ ဖြစ်ပါသည်။
+            </p>
+            <div class="pt-3 border-t border-white/10 text-xs text-gray-400 space-y-1.5 leading-relaxed">
+              <p><strong class="text-white" data-i18n="secLabel">Sections:</strong> <span data-i18n="jlptSec">Language Knowledge (Vocab/Kanji/Grammar), Reading, Listening</span></p>
+              <p><strong class="text-white" data-i18n="passLabel">Passing:</strong> <span data-i18n="jlptPass">Total score + sectional minimum pass marks required</span></p>
+            </div>
+          </div>
+
+          <!-- Test 2: JFT-Basic -->
+          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sakura/20 text-sakura border border-sakura/30">JFT-BASIC (A2)</span>
+              <span class="text-xs text-gray-400">CBT Computer Test</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-extrabold text-white leading-snug" data-i18n="jftCardTitle">Japan Foundation Test for Basic Japanese</h4>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="jftCardDesc">
+              Tokutei Ginou (SSW) ဗီဇာဖြင့် ဂျပန်နိုင်ငံတွင် အလုပ်လုပ်ကိုင်ရန် နေ့စဉ်လူနေမှုဘဝနှင့် လုပ်ငန်းခွင်သုံး ဂျပန်စာ အခြေခံကို စစ်ဆေးသည့် CBT စာမေးပွဲ ဖြစ်ပါသည်။
+            </p>
+            <div class="pt-3 border-t border-white/10 text-xs text-gray-400 space-y-1.5 leading-relaxed">
+              <p><strong class="text-white" data-i18n="secLabel">Sections:</strong> <span data-i18n="jftSec">Script & Vocab, Conversation & Expression, Listening Comprehension, Reading</span></p>
+              <p><strong class="text-white" data-i18n="passLabel">Passing:</strong> <span data-i18n="jftPass">A2 level benchmark with instant CBT result summary</span></p>
+            </div>
+          </div>
+
+          <!-- Test 3: SSW & Supplementary Tests -->
+          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3 md:col-span-2 lg:col-span-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white border border-white/25">SSW / NAT / TOP-J</span>
+              <span class="text-xs text-gray-400">Skill & Language</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-extrabold text-white leading-snug" data-i18n="sswCardTitle">Specified Skilled Worker & Partner Tests</h4>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="sswCardDesc">
+              Food Service (စားသောက်ဆိုင်)၊ Kaigo (သူနာပြု)၊ Agriculture (စိုက်ပျိုးရေး) Skill Test များနှင့် NAT-TEST / Top-J စာမေးပွဲများအတွက် လေ့ကျင့်ပေးပါသည်။
+            </p>
+            <div class="pt-3 border-t border-white/10 text-xs text-gray-400 space-y-1.5 leading-relaxed">
+              <p><strong class="text-white" data-i18n="secLabel">Focus:</strong> <span data-i18n="sswSec">Industry terminology, hygiene/safety rules, situational roleplay</span></p>
+              <p><strong class="text-white" data-i18n="passLabel">Career Link:</strong> <span data-i18n="sswPass">Direct pathway to Japanese employer interview matching</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 6: FAQs & CONTACT US (WITH DAGON LOCATION)           -->
+    <!-- ========================================================= -->
+    <section id="page-faqs" class="page-section hidden space-y-10 sm:space-y-12">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column (7 cols): Interactive FAQ Accordion -->
+        <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sakura" data-i18n="faqTag">FREQUENTLY ASKED QUESTIONS</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 leading-snug" data-i18n="faqTitle">အမေးများသော မေးခွန်းများ (FAQs)</h2>
+          </div>
+
+          <div class="space-y-3" id="faq-accordion">
+            <!-- FAQ 1: Duration of Course -->
+            <div class="glass-card rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(1)" class="w-full min-h-[54px] px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="faq1Q">၁။ သင်တန်းကာလ ဘယ်လောက်ကြာမြင့်ပါသလဲ? (Duration of course?)</span>
+                <i id="faq-icon-1" class="fa-solid fa-chevron-down text-torii transition-transform duration-300 rotate-180 shrink-0"></i>
+              </button>
+              <div id="faq-ans-1" class="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
+                <p data-i18n="faq1A">
+                  သင်တန်းအဆင့်အလိုက် ကြာမြင့်ချိန် ကွာခြားပါသည် — JLPT N5 အခြေခံတန်း (၃ လ)၊ JLPT N4 / JFT တန်း (၃.၅ လ)၊ JLPT N3 တန်း (၄ လ) နှင့် Tokutei Ginou (SSW) & Interview အထူးတန်း (၁.၅ လ) ကြာမြင့်ပါသည်။ Intensive အမြန်တန်းများလည်း ရှိပါသည်။
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 2: Will get jobs after taking class? -->
+            <div class="glass-card rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(2)" class="w-full min-h-[54px] px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="faq2Q">၂။ သင်တန်းတက်ပြီးရင် ဂျပန်မှာ အလုပ်တစ်ခါတည်း ရနိုင်ပါသလား? (Will we get jobs after taking class?)</span>
+                <i id="faq-icon-2" class="fa-solid fa-chevron-down text-torii transition-transform duration-300 rotate-180 shrink-0"></i>
+              </button>
+              <div id="faq-ans-2" class="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
+                <p data-i18n="faq2A">
+                  ဟုတ်ကဲ့၊ ရရှိနိုင်ပါသည်။ 💯 WAM သည် "စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု" ပေးနေသော စင်တာဖြစ်ပါသည်။ N4 / JFT-Basic နှင့် SSW Skill စာမေးပွဲ အောင်မြင်ပြီးသည်နှင့် ဂျပန်လုပ်ငန်းရှင်များနှင့် တိုက်ရိုက်အင်တာဗျူး ချိတ်ဆက်ပေးခြင်း၊ CV ပြင်ဆင်ပေးခြင်းနှင့် COE / Visa လုပ်ငန်းစဉ်များ အစအဆုံး တာဝန်ယူ ဆောင်ရွက်ပေးပါသည်။
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 3: Payment Methods -->
+            <div class="glass-card rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(3)" class="w-full min-h-[54px] px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="faq3Q">၃။ သင်တန်းကြေးကို ဘယ်လိုနည်းလမ်းတွေနဲ့ ပေးသွင်းလို့ရပါသလဲ? (Payment methods?)</span>
+                <i id="faq-icon-3" class="fa-solid fa-chevron-down text-torii transition-transform duration-300 rotate-180 shrink-0"></i>
+              </button>
+              <div id="faq-ans-3" class="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
+                <p data-i18n="faq3A">
+                  KBZPay, WavePay, AYA Pay နှင့် ဘဏ်အကောင့် (Direct Bank Transfer) များမှတစ်ဆင့် လွယ်ကူစွာ ပေးသွင်းနိုင်ပါသည်။ ထို့အပြင် သင်တန်းကြေးကို တစ်ကြိမ်တည်း ပေးသွင်းနိုင်သလို အတိုးမဲ့ ၂ ကြိမ်ခွဲ (2-Installment Plan) ဖြင့်လည်း ပေးသွင်းနိုင်ပါသည်။
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 4: Online vs In-Person -->
+            <div class="glass-card rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(4)" class="w-full min-h-[54px] px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="faq4Q">၄။ နယ်ဝေးမှ ကျောင်းသားများအတွက် Online အတန်းများ ရှိပါသလား?</span>
+                <i id="faq-icon-4" class="fa-solid fa-chevron-down text-torii transition-transform duration-300 shrink-0"></i>
+              </button>
+              <div id="faq-ans-4" class="hidden px-4 sm:px-5 pb-5 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
+                <p data-i18n="faq4A">
+                  ရှိပါသည်။ Dagon, Yangon ကျောင်းခွဲတွင် အပြင်တန်း (In-Person) တက်ရောက်နိုင်သကဲ့သို့ နယ်ဝေးနှင့် ပြည်ပရောက် မြန်မာကျောင်းသားများအတွက် Zoom Live Interactive အတန်းများကိုလည်း စနစ်တကျ ဖွင့်လှစ်သင်ကြားပေးနေပါသည်။
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (5 cols): Contact Us Direct Channels & Physical Location (Dagon) -->
+        <div id="contact-section" class="lg:col-span-5 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-torii" data-i18n="contactTag">DIRECT CONNECT</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 leading-snug" data-i18n="contactTitle">ဆက်သွယ်ရန် (Contact Us)</h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1 leading-relaxed" data-i18n="contactSubtitle">သင်တန်းအပ်နှံရန်နှင့် ဂျပန်အလုပ်အကိုင် အကြောင်းအရာများကို နှစ်သက်ရာ Channel မှ တိုက်ရိုက်မေးမြန်းနိုင်ပါသည်။</p>
+          </div>
+
+          <!-- Contact Channels (Generous 44px+ Mobile Tap Targets) -->
+          <div class="space-y-3">
+
+            <!-- 1. Facebook & Messenger -->
+            <a href="https://web.facebook.com/people/WAM-Japanese-Language-Center/61550194901810/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-3 group">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-[#0084FF]/20 border border-[#0084FF]/40 text-[#0084FF] flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-brands fa-facebook-messenger"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-white text-sm">Facebook & Messenger</h4>
+                  <p class="text-xs text-gray-400 truncate">WAM Japanese Language Center</p>
+                </div>
+              </div>
+              <span class="min-h-[38px] px-3.5 py-2 rounded-xl bg-[#0084FF] text-white text-xs font-bold group-hover:scale-105 transition-transform flex items-center shrink-0">Chat Now</span>
+            </a>
+
+            <!-- 2. Viber -->
+            <div class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-[#7360F2]/20 border border-[#7360F2]/40 text-[#9B8CFF] flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-brands fa-viber"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-white text-sm">Viber Direct</h4>
+                  <p class="text-xs text-gray-400 truncate">+959753789367</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="viber://chat?number=%2B959753789367" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#7360F2] text-white text-xs font-bold hover:opacity-90 flex items-center">Viber</a>
+                <button onclick="copyText('+959753789367', 'Viber Number')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy Viber">
+                  <i class="fa-regular fa-copy text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. WhatsApp -->
+            <div class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-[#25D366]/20 border border-[#25D366]/40 text-[#25D366] flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-white text-sm">WhatsApp</h4>
+                  <p class="text-xs text-gray-400 truncate">+959753789367</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="https://wa.me/959753789367" target="_blank" rel="noopener noreferrer" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#25D366] text-black text-xs font-bold hover:opacity-90 flex items-center">WhatsApp</a>
+                <button onclick="copyText('+959753789367', 'WhatsApp Number')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy WhatsApp">
+                  <i class="fa-regular fa-copy text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. TikTok -->
+            <a href="https://www.tiktok.com/@wamjapanlanguagecenter" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-3 group">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 text-white flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-brands fa-tiktok"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-white text-sm">TikTok Official</h4>
+                  <p class="text-xs text-gray-400 truncate">@wamjapanlanguagecenter • ဂျပန်စာ ဗီဒီယိုများ</p>
+                </div>
+              </div>
+              <span class="min-h-[38px] px-3.5 py-2 rounded-xl bg-white/10 group-hover:bg-torii text-white text-xs font-bold transition-colors flex items-center shrink-0">Follow</span>
+            </a>
+
+            <!-- 5. Website -->
+            <a href="https://www.wamjlc.com" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-3 group">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-torii/20 border border-torii/40 text-sakura flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-white text-sm">Official Website</h4>
+                  <p class="text-xs text-gray-400 truncate">www.wamjlc.com</p>
+                </div>
+              </div>
+              <span class="min-h-[38px] px-3.5 py-2 rounded-xl bg-white/10 group-hover:bg-torii text-white text-xs font-bold transition-colors flex items-center shrink-0">Visit</span>
+            </a>
+
+            <!-- 6. Email -->
+            <div class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-sakura/20 border border-sakura/40 text-sakura flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-white text-sm">Email</h4>
+                  <p class="text-xs text-gray-400 truncate">wamjapaneselanguagecenter@gmail.com</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="mailto:wamjapaneselanguagecenter@gmail.com" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-sakura text-white text-xs font-bold flex items-center">Mail</a>
+                <button onclick="copyText('wamjapaneselanguagecenter@gmail.com', 'Email Address')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy Email">
+                  <i class="fa-regular fa-copy text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 7. Phone Number -->
+            <div class="glass-card rounded-2xl p-4 min-h-[68px] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-white text-sm" data-i18n="phoneLabel">ဖုန်းနံပါတ် (Phone Number)</h4>
+                  <p class="text-xs text-gray-400 truncate">+959759 259495</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="tel:+959759259495" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-torii text-white text-xs font-bold hover:opacity-90 flex items-center">Call</a>
+                <button onclick="copyText('+959759 259495', 'Phone Number')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white flex items-center justify-center" title="Copy Phone">
+                  <i class="fa-regular fa-copy text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Physical Location Card (Dagon Township, Yangon) -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3 border-sakura/30">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-xl bg-torii/20 border border-torii/40 text-torii flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-sakura block" data-i18n="locBadge">PHYSICAL CAMPUS • DAGON</span>
+                  <h4 class="font-bold text-white text-sm sm:text-base leading-snug" data-i18n="locCardTitle">WAM Center — Dagon Township, Yangon</h4>
+                </div>
+              </div>
+              <button onclick="copyText('No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar', 'Address')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-torii text-gray-300 hover:text-white transition-colors flex items-center justify-center shrink-0" title="Copy Address">
+                <i class="fa-regular fa-copy text-xs"></i>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="locCardAddress">
+              No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar
+            </p>
+            <div class="flex items-center justify-end pt-2.5 border-t border-white/10 text-xs">
+              <a href="https://maps.app.goo.gl/d4dTTfqFkz6nzD9a9" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[40px] px-4 py-2 rounded-xl bg-torii hover:bg-[#FF1427] text-white font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                <i class="fa-solid fa-diamond-turn-right"></i>
+                <span data-i18n="openMapBtn">Google Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Inquiry Message Helper -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3 border-torii/30">
+            <h4 class="text-sm font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-paper-plane text-torii shrink-0"></i>
+              <span data-i18n="quickMsgTitle">အမြန်မေးမြန်းရန် စာသားပြင်ဆင်ခြင်း (Quick Inquiry)</span>
+            </h4>
+            <textarea id="inquiry-box" rows="2" class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-torii" placeholder="မင်္ဂလာပါ WAM — သင်တန်းအချိန်ဇယားနှင့် ဂျပန်အလုပ်အကိုင် အကြောင်း စုံစမ်းချင်ပါသည်။"></textarea>
+            <div class="flex items-center gap-2">
+              <button onclick="copyInquiry()" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-torii hover:bg-[#FF1427] text-white text-xs sm:text-sm font-bold transition-all" data-i18n="copyMsgBtn">
+                စာသား Copy ယူပြီး Messenger/Viber/WhatsApp ပို့ရန်
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 bg-charcoal/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-extrabold text-white text-sm sm:text-base">🇯🇵 WAM Japanese Language Center ✈️</p>
+        <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="footerTagline">စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯 • သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) 🏆</p>
+        <a href="https://www.wamjlc.com" target="_blank" rel="noopener noreferrer" class="inline-block text-xs text-sakura hover:underline mt-1">www.wamjlc.com</a>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="https://web.facebook.com/people/WAM-Japanese-Language-Center/61550194901810/" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f text-sm"></i>
+        </a>
+        <a href="viber://chat?number=%2B959753789367" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Viber">
+          <i class="fa-brands fa-viber text-sm"></i>
+        </a>
+        <a href="https://wa.me/959753789367" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 hover:bg-[#25D366] hover:text-black flex items-center justify-center text-white transition-colors" aria-label="WhatsApp">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+        </a>
+        <a href="https://www.tiktok.com/@wamjapanlanguagecenter" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="TikTok">
+          <i class="fa-brands fa-tiktok text-sm"></i>
+        </a>
+        <a href="mailto:wamjapaneselanguagecenter@gmail.com" class="w-11 h-11 rounded-full bg-white/5 hover:bg-torii flex items-center justify-center text-white transition-colors" aria-label="Email">
+          <i class="fa-solid fa-envelope text-sm"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION JAVASCRIPT: TRILINGUAL DICTIONARY & INTERACTIVE ROUTING -->
+  <script>
+    // Complete Trilingual Translation Dictionary (Myanmar, Japanese, English)
+    const translations = {
+      my: {
+        brandSub: "ဂျပန်ဘာသာစကား သင်တန်းကျောင်း",
+        navMain: "Main",
+        navCourses: "Courses",
+        navPayment: "Payment",
+        navAbout: "About Us",
+        navExam: "Exam",
+        navFaqs: "FAQs & Contact",
+        heroBadge: "WAM JAPANESE LANGUAGE CENTER • DAGON, YANGON & ONLINE",
+        heroTitle: "🇯🇵 WAM မှ သည် JAPAN ဆီသို့ ✈️",
+        heroSub1: "စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯",
+        heroSub2: "သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) 🏆",
+        heroDesc: "WAM တွင် ဂျပန်ဘာသာစကား အခြေခံ N5 မှစ၍ N3 နှင့် လုပ်ငန်းခွင်သုံး Tokutei Ginou (SSW) အထိ စနစ်တကျ သင်ကြားပေးရုံသာမက ဂျပန်နိုင်ငံသို့ တရားဝင် အလုပ်အကိုင်ဖြင့် သွားရောက်နိုင်သည်အထိ တာဝန်ယူ ချိတ်ဆက်ဆောင်ရွက်ပေးနေပါသည်။",
+        ctaExplore: "သင်တန်းများ ကြည့်ရှုရန်",
+        ctaContact: "တိုက်ရိုက်ဆက်သွယ်မေးမြန်းရန်",
+        photo1Badge: "Live Classroom & Online",
+        photo1Title: "စာတွေ့လက်တွေ့ ထိရောက်သော သင်ကြားမှု",
+        photo1Sub: "Native-level Kaiwa နှင့် Kanji စနစ်တကျ လေ့ကျင့်ပေးခြင်း",
+        photo2Title: "စာမေးပွဲ အောင်ချက်မြင့်မားမှု",
+        photo3Title: "ဂျပန်အလုပ်အကိုင် ချိတ်ဆက်မှု",
+        stat1: "သင်ကြားရေး ထိရောက်မှု",
+        stat2: "JLPT / JFT အောင်မြင်မှုနှုန်း",
+        stat3: "အင်တာဗျူးနှင့် Visa ပံ့ပိုးမှု",
+        stat4: "Tokutei Ginou လုပ်ငန်းကဏ္ဍ",
+        roadmapTag: "END-TO-END ROADMAP",
+        roadmapTitle: "စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အဆင့် (၄) ဆင့်",
+        roadmapMore: "WAM အကြောင်း အသေးစိတ်ကြည့်ရန်",
+        step1Title: "ဂျပန်ဘာသာစကား သင်ကြားခြင်း",
+        step1Desc: "N5, N4, N3 နှင့် လုပ်ငန်းခွင်သုံး စကားပြော (Kaiwa) ကို အခြေခံမှစ၍ ကျွမ်းကျင်သည်အထိ သင်ကြားပေးခြင်း။",
+        step2Title: "JLPT / JFT & Skill စာမေးပွဲ",
+        step2Desc: "စာမေးပွဲ ဖြေဆိုခွင့်လျှောက်ထားပေးခြင်းနှင့် အထူး Intensive Mock Test များဖြင့် အောင်မြင်စေရန် လေ့ကျင့်ပေးခြင်း။",
+        step3Title: "ဂျပန်ကုမ္ပဏီ အင်တာဗျူး ချိတ်ဆက်မှု",
+        step3Desc: "ဂျပန်လုပ်ငန်းရှင်များနှင့် တိုက်ရိုက်အင်တာဗျူး ဖြေဆိုနိုင်ရန် CV ပြင်ဆင်ခြင်းနှင့် Interview Practice ပြုလုပ်ပေးခြင်း။",
+        step4Title: "COE / Visa နှင့် ဂျပန်ခရီးစဉ်",
+        step4Desc: "အင်တာဗျူးအောင်မြင်ပြီးနောက် COE နှင့် Visa လုပ်ငန်းစဉ်များ အစအဆုံး ဆောင်ရွက်ပေးကာ ဂျပန်နိုင်ငံသို့ ပို့ဆောင်ပေးခြင်း။",
+        coursesTag: "CURRICULUM & BATCHES",
+        coursesTitle: "WAM ဂျပန်ဘာသာ သင်တန်းများ",
+        coursesSubtitle: "အပြင်တန်း (In-Person) နှင့် Zoom Online တန်းခွဲများကို မိမိအဆင်ပြေရာ အချိန်ဇယားဖြင့် ရွေးချယ်တက်ရောက်နိုင်ပါသည်။",
+        filterAll: "အားလုံး (All)",
+        filterBasic: "N5 & N4 အခြေခံ",
+        filterInter: "N3 အလယ်အလတ်",
+        filterSsw: "SSW & စကားပြော",
+        c1Duration: "ကြာမြင့်ချိန် - ၃ လ (3 Months)",
+        c1Title: "JLPT N5 အခြေခံ ဂျပန်စာသင်တန်း",
+        c1Desc: "ဂျပန်စာ လုံးဝမသိသေးသူများအတွက် Hiragana, Katakana မှစ၍ Minna no Nihongo Lesson 1–25 အထိ အခြေခံခိုင်မာအောင် သင်ကြားပေးပါသည်။",
+        c1Item1: "Hiragana, Katakana & Kanji လုံးရေ ၁၂၀+",
+        c1Item2: "နေ့စဉ်သုံး အခြေခံ စကားပြော (Kaiwa) နှင့် Listening",
+        c1Item3: "Weekday (Mon–Thu) သို့မဟုတ် Weekend (Sat–Sun)",
+        c2Duration: "ကြာမြင့်ချိန် - ၃.၅ လ (3.5 Months)",
+        c2Title: "JLPT N4 & JFT-Basic ပြင်ဆင်ရေးသင်တန်း",
+        c2Desc: "ဂျပန်နိုင်ငံသို့ Tokutei Ginou (SSW) ဖြင့် အလုပ်သွားရောက်လိုသူများ မဖြစ်မနေ အောင်မြင်ရမည့် N4 / JFT A2 အဆင့်ကို အထူးလေ့ကျင့်ပေးပါသည်။",
+        c2Item1: "Minna no Nihongo Lesson 26–50 & Kanji ၃၀၀+",
+        c2Item2: "JFT-Basic CBT စာမေးပွဲ ပုံစံတူ လေ့ကျင့်ခန်းများ",
+        c2Item3: "အလုပ်အင်တာဗျူးအတွက် ကိုယ်ရေးမိတ်ဆက် (Jikoshoukai)",
+        c3Duration: "ကြာမြင့်ချိန် - ၄ လ (4 Months)",
+        c3Title: "JLPT N3 အလယ်အလတ်တန်း (ပညာတော်သင် / Engineer)",
+        c3Desc: "ဂျပန်တက္ကသိုလ်/ကောလိပ် တက်ရောက်လိုသူများနှင့် IT / Engineer ဗီဇာဖြင့် လစာကောင်းကောင်း အလုပ်လုပ်ကိုင်လိုသူများအတွက် အထူးသင့်လျော်ပါသည်။",
+        c3Item1: "Soumatome / Shin Kanzen Master Grammar & Reading",
+        c3Item2: "Kanji လုံးရေ ၆၅၀+ နှင့် Business Keigo အခြေခံ",
+        c3Item3: "အပတ်စဉ် Past Paper Mock Tests စစ်ဆေးပေးခြင်း",
+        c4Duration: "ကြာမြင့်ချိန် - ၁.၅ လ (6 Weeks)",
+        c4Title: "Tokutei Ginou (SSW) Skill & အင်တာဗျူး အထူးသင်တန်း",
+        c4Desc: "စားသောက်ဆိုင် (Food Service)၊ သူနာပြု (Kaigo)၊ စိုက်ပျိုးရေး၊ ဆောက်လုပ်ရေး စသည့် SSW Skill စာမေးပွဲများနှင့် ဂျပန်သူဌေး တိုက်ရိုက်အင်တာဗျူး အထူးသင်တန်း။",
+        c4Item1: "Kaigo / Food Service / Agriculture SSW ဘာသာရပ်များ",
+        c4Item2: "ဂျပန်ယဉ်ကျေးမှု (Manner) နှင့် အင်တာဗျူး အမေးအဖြေ",
+        c4Item3: "အလုပ်ခေါ်စာ (Job Offer) များနှင့် တိုက်ရိုက်ချိတ်ဆက်ပေးမှု",
+        modeLabel: "သင်ကြားမှုပုံစံ",
+        btnEnroll: "သင်တန်းအပ်ရန်",
+        payTag: "TUITION & PAYMENT OPTIONS",
+        payTitle: "သင်တန်းကြေး ပေးသွင်းမှုစနစ်",
+        paySubtitle: "ကျောင်းသား/သူများ အဆင်ပြေလွယ်ကူစေရန် တစ်ကြိမ်တည်း ပေးသွင်းမှု (Full Payment) အပြင် အရစ်ကျ (Installment Plan) ဖြင့်ပါ ပေးသွင်းနိုင်ပါသည်။",
+        payBadge1: "POPULAR • 10% OFF",
+        plan1Title: "တစ်ကြိမ်တည်း အပြေပေးသွင်းခြင်း (Full Payment)",
+        plan1Desc: "သင်တန်းစတင်အပ်နှံချိန်တွင် တစ်ကြိမ်တည်း ပေးသွင်းပါက သင်တန်းကြေး Discount နှင့် ဖတ်စာအုပ် (PDF / Hardcopy) လက်ဆောင်ရရှိပါမည်။",
+        plan1Li1: "သင်တန်းကြေး ၁၀% သက်သာခွင့် (10% Early Bird Discount)",
+        plan1Li2: "သင်ခန်းစာ Record ဗီဒီယိုများ ပြန်လည်ကြည့်ရှုခွင့်",
+        plan1Li3: "အပိုထပ်ဆောင်း ဝန်ဆောင်ခ (Hidden Fees) လုံးဝမရှိပါ",
+        payBadge2: "FLEXIBLE",
+        plan2Title: "၂ ကြိမ်ခွဲ၍ အရစ်ကျပေးသွင်းခြင်း (2-Installment Plan)",
+        plan2Desc: "ကျောင်းသားများ ငွေကြေးဝန်ထုပ်ဝန်ပိုး သက်သာစေရန် အတိုးမဲ့ (0% Interest) ၂ ကြိမ်ခွဲသွင်းနိုင်ပါသည်။",
+        plan2Li1: "ပထမအရစ် (50%) - သင်တန်းစတင်အပ်နှံချိန်",
+        plan2Li2: "ဒုတိယအရစ် (50%) - သင်တန်းကာလ ၁ လပြည့်ချိန်",
+        plan2Li3: "အတိုးနှုန်း ၀% (Zero Interest Rate)",
+        payMethodsHeading: "လက်ခံသော ငွေပေးချေမှု နည်းလမ်းများ (Accepted Payment Methods)",
+        bankTitle: "Direct Bank Transfer (KBZ / AYA Special Account)",
+        bankDesc: "ငွေလွှဲပြီးပါက ပြေစာ (Screenshot) ကို Messenger, Viber သို့မဟုတ် WhatsApp သို့ ပေးပို့၍ အတည်ပြုနိုင်ပါသည်။",
+        sendSlipBtn: "ပြေစာပို့ရန်",
+        aboutTag: "ABOUT WAM CENTER",
+        aboutTitle: "သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) ဖြင့် သင့်ဂျပန်အိပ်မက်ကို အကောင်အထည်ဖော်ပေးနေသော WAM",
+        aboutDesc1: "WAM Japanese Language Center သည် မြန်မာလူငယ်များ ဂျပန်ဘာသာစကားကို အချိန်တိုအတွင်း မှန်ကန်ထိရောက်စွာ တတ်မြောက်စေရန်နှင့် စာသင်ခန်းမှစတင်ကာ ဂျပန်နိုင်ငံတွင် တရားဝင် အလုပ်အကိုင်ရရှိသည်အထိ အစအဆုံး တာဝန်ယူဝန်ဆောင်မှုပေးရန် ရည်ရွယ်တည်ထောင်ထားခြင်း ဖြစ်ပါသည်။",
+        aboutDesc2: "ကျောင်းသားတစ်ဦးချင်းစီ၏ စာလိုက်နိုင်မှုအပေါ် မူတည်၍ အနီးကပ် ဂရုစိုက်သင်ကြားပေးခြင်း၊ နေ့စဉ် အိမ်စာနှင့် Kanji စစ်ဆေးခြင်း၊ ဂျပန်ယဉ်ကျေးမှုနှင့် လုပ်ငန်းခွင်စည်းကမ်းများကိုပါ ထည့်သွင်းလေ့ကျင့်ပေးခြင်းတို့ကြောင့် အချိန်တိုအတွင်း ထူးချွန်စွာ အောင်မြင်ကြပါသည်။",
+        aboutCaptionTitle: "WAM Sensei & Career Team",
+        aboutCaptionSub: "စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯",
+        pillar1Title: "အတွေ့အကြုံရင့် Sensei များ",
+        pillar1Desc: "JLPT N1/N2 အောင်မြင်ပြီး ဂျပန်နိုင်ငံ အတွေ့အကြုံရှိ ဆရာ/ဆရာမများ ကိုယ်တိုင် အသံထွက်မှန်ကန်စွာ စနစ်တကျ သင်ကြားပေးပါသည်။",
+        pillar2Title: "လူဦးရေ ကန့်သတ်သင်ကြားမှု",
+        pillar2Desc: "ကျောင်းသားတိုင်း စကားပြော (Kaiwa) လေ့ကျင့်ခွင့်ရရှိစေရန်နှင့် စာမေးပွဲအောင်ချက် ကောင်းမွန်စေရန် အတန်းတစ်တန်းလျှင် လူဦးရေ ကန့်သတ်ထားပါသည်။",
+        pillar3Title: "တရားဝင် အလုပ်အကိုင်နှင့် ဗီဇာ",
+        pillar3Desc: "သင်တန်းပြီးဆုံးပါက ဂျပန်ကုမ္ပဏီများနှင့် တိုက်ရိုက်အင်တာဗျူး ချိတ်ဆက်ပေးခြင်း၊ စာရွက်စာတမ်းနှင့် Visa ကိစ္စများကို တာဝန်ယူ ဆောင်ရွက်ပေးပါသည်။",
+        examTag: "JAPANESE LANGUAGE & SKILL EXAM CENTER",
+        examTitle: "ဂျပန်ဘာသာစကား စာမေးပွဲ အချက်အလက်နှင့် Countdown",
+        examSubtitle: "JLPT, JFT-Basic နှင့် Tokutei Ginou (SSW) စာမေးပွဲ ဖြေဆိုမည့် ကျောင်းသားများအတွက် Live Countdown Screen၊ စာမေးပွဲ ဖြေဆိုရာ နေရာနှင့် ဖြေဆိုပုံ အသေးစိတ်ကို စုစည်းဖော်ပြထားပါသည်။",
+        screenLiveBadge: "GIANT EXAM SCREEN • LIVE",
+        simTimerBtn: "180m Timer",
+        fullscreenBtn: "Full Screen",
+        exitFullscreenBtn: "Exit Screen",
+        unitDays: "DAYS",
+        unitHours: "HOURS",
+        unitMinutes: "MINUTES",
+        unitSeconds: "SECONDS",
+        screenNote: "ကျောင်းသားများ စာမေးပွဲရက်နီးကပ်လာသည်နှင့်အမျှ Revision Plan ကို ဤ Giant Screen ဖြင့် စီမံခန့်ခွဲနိုင်ပါသည်။",
+        resetSimBtn: "Reset 180:00",
+        examLocTag: "EXAMINATION VENUE & REPORTING",
+        examLocTitle: "စာမေးပွဲ ဖြေဆိုရာ နေရာနှင့် လိုက်နာရမည့် အချက်များ",
+        examLocDesc: "WAM Mock Exam နှင့် Pre-Test Session များကို Dagon Township, Yangon ရှိ WAM Center တွင် ကျင်းပပြီး တရားဝင် JLPT / JFT-Basic / SSW စာမေးပွဲ နေရာအတည်ပြုချက်များကို ကျောင်းသားတစ်ဦးချင်းစီ၏ Voucher / Admission Card အတိုင်း လမ်းညွှန်ပေးပါသည်။",
+        venueAreaLabel: "Venue Address",
+        dagonAddressShort: "Dagon Township, Yangon, Myanmar",
+        dagonLandmark: "No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar",
+        reportingLabel: "Reporting Time",
+        reportingTime: "စာမေးပွဲ မစတင်မီ မိနစ် (၄၅) ကြိုတင်ရောက်ရှိရန်",
+        reportingSub: "စာမေးပွဲ စတင်ချိန်မတိုင်မီ ၁၅ မိနစ်အလို ဝင်ပေါက်ပိတ်ပါသည်",
+        reqItemsTitle: "စာမေးပွဲ နေ့တွင် ယူဆောင်လာရမည့် အရာများ",
+        reqItem1: "မူရင်း နိုင်ငံသားစိစစ်ရေးကတ် (NRC) သို့မဟုတ် Passport",
+        reqItem2: "စာမေးပွဲ ဖြေဆိုခွင့်ကတ် (Test Voucher / Admission Slip)",
+        reqItem3: "HB Pencil / Eraser (Paper Test) သို့မဟုတ် Candidate Login (CBT)",
+        reqItem4: "Smartwatch / Mobile Phone များကို စာမေးပွဲခန်းအတွင်း ပိတ်ထားရန်",
+        testGuideTag: "JAPANESE TEST GUIDE",
+        testGuideTitle: "ဂျပန်ဘာသာစကား စာမေးပွဲ အမျိုးအစားများနှင့် အမှတ်ပေးစနစ်",
+        jlptCardTitle: "Japanese-Language Proficiency Test (JLPT)",
+        jlptCardDesc: "N5 (အခြေခံ) မှ N1 (ကျွမ်းကျင်) အထိ ၅ ဆင့်ရှိပြီး ပညာသင်နှင့် ကုမ္ပဏီအလုပ်အကိုင်များတွင် အသိအမှတ်ပြုမှု အမြင့်မားဆုံး စာမေးပွဲ ဖြစ်ပါသည်။",
+        secLabel: "Sections:",
+        jlptSec: "Vocab & Kanji, Grammar & Reading, Listening",
+        passLabel: "Passing:",
+        jlptPass: "စုစုပေါင်းအမှတ်နှင့် ကဏ္ဍအလိုက် အနိမ့်ဆုံးအမှတ် ပြည့်မီရန်လိုအပ်သည်",
+        jftCardTitle: "Japan Foundation Test for Basic Japanese (JFT-Basic)",
+        jftCardDesc: "Tokutei Ginou (SSW) ဗီဇာဖြင့် ဂျပန်နိုင်ငံတွင် အလုပ်လုပ်ကိုင်ရန် နေ့စဉ်လူနေမှုဘဝနှင့် လုပ်ငန်းခွင်သုံး ဂျပန်စာ အခြေခံကို စစ်ဆေးသည့် CBT စာမေးပွဲ ဖြစ်ပါသည်။",
+        jftSec: "Script & Vocab, Conversation, Listening, Reading",
+        jftPass: "A2 အဆင့် အမှတ်ပြည့်မီပါက CBT ရလဒ်ချက်ချင်းသိရှိနိုင်သည်",
+        sswCardTitle: "Specified Skilled Worker (SSW) & Partner Tests",
+        sswCardDesc: "Food Service (စားသောက်ဆိုင်)၊ Kaigo (သူနာပြု)၊ Agriculture (စိုက်ပျိုးရေး) Skill Test များနှင့် NAT-TEST / Top-J စာမေးပွဲများအတွက် လေ့ကျင့်ပေးပါသည်။",
+        sswSec: "လုပ်ငန်းခွင်သုံး ဝေါဟာရ၊ ဘေးကင်းရေးနှင့် ဝန်ဆောင်မှုစည်းမျဉ်းများ",
+        sswPass: "အောင်မြင်ပါက ဂျပန်ကုမ္ပဏီ အင်တာဗျူးများနှင့် တိုက်ရိုက်ချိတ်ဆက်နိုင်သည်",
+        faqTag: "FREQUENTLY ASKED QUESTIONS",
+        faqTitle: "အမေးများသော မေးခွန်းများ (FAQs)",
+        faq1Q: "၁။ သင်တန်းကာလ ဘယ်လောက်ကြာမြင့်ပါသလဲ? (Duration of course?)",
+        faq1A: "သင်တန်းအဆင့်အလိုက် ကြာမြင့်ချိန် ကွာခြားပါသည် — JLPT N5 အခြေခံတန်း (၃ လ)၊ JLPT N4 / JFT တန်း (၃.၅ လ)၊ JLPT N3 တန်း (၄ လ) နှင့် Tokutei Ginou (SSW) & Interview အထူးတန်း (၁.၅ လ) ကြာမြင့်ပါသည်။",
+        faq2Q: "၂။ သင်တန်းတက်ပြီးရင် ဂျပန်မှာ အလုပ်တစ်ခါတည်း ရနိုင်ပါသလား? (Will we get jobs after taking class?)",
+        faq2A: "ဟုတ်ကဲ့၊ ရရှိနိုင်ပါသည်။ 💯 WAM သည် \"စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု\" ပေးနေသော စင်တာဖြစ်ပါသည်။ N4 / JFT-Basic နှင့် SSW စာမေးပွဲ အောင်မြင်ပြီးသည်နှင့် ဂျပန်လုပ်ငန်းရှင်များနှင့် တိုက်ရိုက်အင်တာဗျူး ချိတ်ဆက်ပေးခြင်းနှင့် Visa လုပ်ငန်းစဉ်များ အစအဆုံး ဆောင်ရွက်ပေးပါသည်။",
+        faq3Q: "၃။ သင်တန်းကြေးကို ဘယ်လိုနည်းလမ်းတွေနဲ့ ပေးသွင်းလို့ရပါသလဲ? (Payment methods?)",
+        faq3A: "KBZPay, WavePay, AYA Pay နှင့် ဘဏ်အကောင့် (Direct Bank Transfer) များမှတစ်ဆင့် လွယ်ကူစွာ ပေးသွင်းနိုင်ပါသည်။ ထို့အပြင် အတိုးမဲ့ ၂ ကြိမ်ခွဲ (2-Installment Plan) ဖြင့်လည်း ပေးသွင်းနိုင်ပါသည်။",
+        faq4Q: "၄။ နယ်ဝေးမှ ကျောင်းသားများအတွက် Online အတန်းများ ရှိပါသလား?",
+        faq4A: "ရှိပါသည်။ Dagon, Yangon ကျောင်းခွဲတွင် အပြင်တန်း (In-Person) တက်ရောက်နိုင်သကဲ့သို့ နယ်ဝေးနှင့် ပြည်ပရောက် မြန်မာကျောင်းသားများအတွက် Zoom Live Interactive အတန်းများကိုလည်း စနစ်တကျ ဖွင့်လှစ်သင်ကြားပေးနေပါသည်။",
+        contactTag: "DIRECT CONNECT",
+        contactTitle: "ဆက်သွယ်ရန် (Contact Us)",
+        contactSubtitle: "သင်တန်းအပ်နှံရန်နှင့် ဂျပန်အလုပ်အကိုင် အကြောင်းအရာများကို နှစ်သက်ရာ Channel မှ တိုက်ရိုက်မေးမြန်းနိုင်ပါသည်။",
+        phoneLabel: "ဖုန်းနံပါတ် (Phone Number)",
+        locBadge: "PHYSICAL CAMPUS • DAGON",
+        locCardTitle: "WAM Center — Dagon Township, Yangon",
+        locCardAddress: "No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar",
+        openMapBtn: "Google Maps",
+        quickMsgTitle: "အမြန်မေးမြန်းရန် စာသားပြင်ဆင်ခြင်း (Quick Inquiry)",
+        copyMsgBtn: "စာသား Copy ယူပြီး Messenger/Viber/WhatsApp ပို့ရန်",
+        footerTagline: "စာသင်ခြင်းမှ ဂျပန်ရောက်သည်အထိ အစအဆုံးဝန်ဆောင်မှု 💯 • သင်ကြားရေး ထိရောက်မှု နံပါတ် (၁) 🏆"
+      },
+
+      jp: {
+        brandSub: "WAM 日本語学校・キャリアセンター",
+        navMain: "ホーム",
+        navCourses: "コース案内",
+        navPayment: "お支払い方法",
+        navAbout: "当校について",
+        navExam: "試験情報",
+        navFaqs: "よくある質問・連絡先",
+        heroBadge: "WAM JAPANESE LANGUAGE CENTER • ダゴン(ヤンゴン) & オンライン",
+        heroTitle: "🇯🇵 WAMから日本へ ✈️",
+        heroSub1: "日本語教育から日本就職・渡航まで完全一貫サポート 💯",
+        heroSub2: "教育効果 ナンバーワン (No.1) 🏆",
+        heroDesc: "WAM日本語センターでは、基礎のJLPT N5からN3、特定技能（SSW）対策まで丁寧に指導するだけでなく、日本企業との直接面接からビザ取得・日本入国まで責任を持ってトータルサポートいたします。",
+        ctaExplore: "コース一覧を見る",
+        ctaContact: "今すぐお問い合わせ",
+        photo1Badge: "対面授業 & オンライン",
+        photo1Title: "実践的で効果の高い日本語指導",
+        photo1Sub: "ネイティブレベルの会話力と漢字力の徹底トレーニング",
+        photo2Title: "高いJLPT / JFT合格実績",
+        photo3Title: "日本就職・ビザ完全サポート",
+        stat1: "教育指導効果",
+        stat2: "JLPT / JFT 合格率",
+        stat3: "面接・ビザ取得支援",
+        stat4: "特定技能(SSW)対応分野",
+        roadmapTag: "END-TO-END ROADMAP",
+        roadmapTitle: "学習から日本到着までの4ステップ",
+        roadmapMore: "WAMの詳細を見る",
+        step1Title: "日本語・会話トレーニング",
+        step1Desc: "N5・N4・N3および職場で使える実践会話（会話練習）を基礎から確実に習得します。",
+        step2Title: "JLPT / JFT & 技能試験対策",
+        step2Desc: "試験申込サポートと特別模擬試験（Mock Test）により、一発合格を目指します。",
+        step3Title: "日本企業との面接マッチング",
+        step3Desc: "履歴書（CV）作成指導と模擬面接を行い、優良日本企業との直接面接をセッティングします。",
+        step4Title: "COE・ビザ申請＆日本渡航",
+        step4Desc: "内定後の在留資格認定証明書（COE）・ビザ手続きをすべて代行し、日本到着まで見届けます。",
+        coursesTag: "CURRICULUM & BATCHES",
+        coursesTitle: "WAM 日本語コース一覧",
+        coursesSubtitle: "ヤンゴン校での対面授業またはZoomライブ授業から、ライフスタイルに合わせて選択できます。",
+        filterAll: "すべて (All)",
+        filterBasic: "N5 & N4 基礎",
+        filterInter: "N3 中級",
+        filterSsw: "特定技能 & 会話",
+        c1Duration: "受講期間：3ヶ月 (3 Months)",
+        c1Title: "JLPT N5 基礎日本語コース",
+        c1Desc: "ひらがな・カタカナから『みんなの日本語』第1課〜第25課まで、初心者でも無理なく基礎を固めます。",
+        c1Item1: "ひらがな・カタカナ・基礎漢字 120字以上",
+        c1Item2: "日常会話（会話練習）と聴解トレーニング",
+        c1Item3: "平日クラス（月〜木）または週末クラス（土日）",
+        c2Duration: "受講期間：3.5ヶ月 (3.5 Months)",
+        c2Title: "JLPT N4 & JFT-Basic 合格対策コース",
+        c2Desc: "特定技能（SSW）で日本就労を目指す方に必須のN4 / JFT A2レベル合格を徹底指導します。",
+        c2Item1: "『みんなの日本語』第26課〜第50課・漢字 300字以上",
+        c2Item2: "JFT-Basic CBT形式の模擬試験トレーニング",
+        c2Item3: "就職面接に向けた自己紹介・マナー指導",
+        c3Duration: "受講期間：4ヶ月 (4 Months)",
+        c3Title: "JLPT N3 中級コース（留学・エンジニア向け）",
+        c3Desc: "日本の専門学校・大学進学や、技術・人文知識・国際業務ビザでの就職を目指す方向けの本格コースです。",
+        c3Item1: "総まとめ・新完全マスターによる文法・読解強化",
+        c3Item2: "漢字 650字以上およびビジネス敬語の基礎",
+        c3Item3: "毎週の過去問模擬試験と個別フィードバック",
+        c4Duration: "受講期間：1.5ヶ月 (6 Weeks)",
+        c4Title: "特定技能 (SSW) 技能試験＆面接集中コース",
+        c4Desc: "外食・介護・農業・建設などの特定技能評価試験対策と、日本企業面接の直前集中トレーニングです。",
+        c4Item1: "介護・外食・農業など各分野の専門用語対策",
+        c4Item2: "日本のビジネスマナー・面接想定問答練習",
+        c4Item3: "合格後の求人紹介・直接面接マッチング",
+        modeLabel: "受講形式",
+        btnEnroll: "受講を申し込む",
+        payTag: "TUITION & PAYMENT OPTIONS",
+        payTitle: "学費・お支払い方法",
+        paySubtitle: "一括払い割引のほか、学生の負担を軽減する無金利の2回分割払いプランもご用意しています。",
+        payBadge1: "人気 • 10%割引",
+        plan1Title: "一括お支払いプラン (Full Payment)",
+        plan1Desc: "入学時に一括でお支払いいただくと、受講料10%割引および教材テキストをプレゼントいたします。",
+        plan1Li1: "受講料 10% OFF（早期割引適用）",
+        plan1Li2: "復習用レッスン録画動画の視聴特典",
+        plan1Li3: "追加費用・隠れた手数料は一切なし",
+        payBadge2: "分割可能",
+        plan2Title: "2回分割払いプラン (2-Installment Plan)",
+        plan2Desc: "金利0%で2回に分けてお支払いいただける安心プランです。",
+        plan2Li1: "第1回 (50%)：入学お申し込み時",
+        plan2Li2: "第2回 (50%)：受講開始から1ヶ月後",
+        plan2Li3: "分割手数料・金利 0%",
+        payMethodsHeading: "対応決済方法 (Accepted Payment Methods)",
+        bankTitle: "銀行振込 (KBZ / AYA 銀行口座)",
+        bankDesc: "お振込み完了後、明細スクリーンショットをMessenger・Viber・WhatsAppへお送りください。",
+        sendSlipBtn: "明細を送る",
+        aboutTag: "ABOUT WAM CENTER",
+        aboutTitle: "教育効果No.1の実績で、あなたの日本での夢を実現するWAM",
+        aboutDesc1: "WAM日本語センターは、ミャンマーの若者が短期間で実践的な日本語を習得し、教室での学びから日本での正規雇用・渡航まで一貫してサポートするために設立されました。",
+        aboutDesc2: "一人ひとりの理解度に合わせた少人数指導、毎日の漢字・課題チェック、日本文化と職場マナー教育により、高い合格率と就職率を誇っています。",
+        aboutCaptionTitle: "WAM 講師陣＆キャリアチーム",
+        aboutCaptionSub: "日本語教育から日本就職・渡航まで完全一貫サポート 💯",
+        pillar1Title: "経験豊富な講師陣",
+        pillar1Desc: "JLPT N1/N2取得者および日本在住経験を持つ講師が、正しい発音と実践表現を丁寧に指導します。",
+        pillar2Title: "少人数制クラス編成",
+        pillar2Desc: "全員が十分な会話練習の機会を得られるよう、1クラスの定員を厳格に制限しています。",
+        pillar3Title: "正規就職＆ビザ一貫支援",
+        pillar3Desc: "コース修了後は日本企業との面接調整、書類作成、ビザ申請まで責任を持ってサポートします。",
+        examTag: "JAPANESE LANGUAGE & SKILL EXAM CENTER",
+        examTitle: "日本語能力試験・技能試験 情報＆カウントダウン",
+        examSubtitle: "JLPT、JFT-Basic、特定技能（SSW）受験者向けに、大型カウントダウンスクリーン、会場情報、出題構成をご案内します。",
+        screenLiveBadge: "GIANT EXAM SCREEN • LIVE",
+        simTimerBtn: "180分タイマー",
+        fullscreenBtn: "全画面表示",
+        exitFullscreenBtn: "全画面終了",
+        unitDays: "DAYS",
+        unitHours: "HOURS",
+        unitMinutes: "MINUTES",
+        unitSeconds: "SECONDS",
+        screenNote: "試験本番までの残り時間を確認しながら、効率的な学習スケジュール管理にご活用ください。",
+        resetSimBtn: "180:00 リセット",
+        examLocTag: "EXAMINATION VENUE & REPORTING",
+        examLocTitle: "試験会場・集合時間のご案内",
+        examLocDesc: "WAM模擬試験・直前ブリーフィングはヤンゴン市ダゴン郡区（Dagon Township）のWAMセンターにて実施し、公式試験会場は受験票（バウチャー）記載の指定会場となります。",
+        venueAreaLabel: "試験・ブリーフィング所在地",
+        dagonAddressShort: "Dagon Township, Yangon, Myanmar",
+        dagonLandmark: "No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar",
+        reportingLabel: "集合時間 (Reporting Time)",
+        reportingTime: "試験開始の45分前までに集合してください",
+        reportingSub: "試験開始15分前に受付・入室を締め切ります",
+        reqItemsTitle: "試験当日の持ち物 (Required Items)",
+        reqItem1: "NRC（国民身分証明書）またはパスポート原本",
+        reqItem2: "受験票・テストバウチャー（Admission / Voucher）",
+        reqItem3: "HB鉛筆・消しゴム（紙試験）または受験ログイン情報（CBT）",
+        reqItem4: "スマートウォッチ・携帯電話は試験室で電源OFFにしてください",
+        testGuideTag: "JAPANESE TEST GUIDE",
+        testGuideTitle: "主な日本語試験の種類と構成",
+        jlptCardTitle: "日本語能力試験 (JLPT N1–N5)",
+        jlptCardDesc: "N5（初級）からN1（上級）まで5レベルあり、進学・就職において最も広く評価される公的試験です。",
+        secLabel: "試験科目:",
+        jlptSec: "言語知識（文字・語彙・文法）、読解、聴解",
+        passLabel: "合格基準:",
+        jlptPass: "総合得点および各セクションの基準点クリアが必要",
+        jftCardTitle: "国際交流基金日本語基礎テスト (JFT-Basic)",
+        jftCardDesc: "特定技能（SSW）ビザ取得に向け、生活や職場で必要な基礎的日本語能力を測るCBT試験です。",
+        jftSec: "文字と語彙、会話と表現、聴解、読解",
+        jftPass: "A2レベル基準達成でCBTスコアを確認可能",
+        sswCardTitle: "特定技能 (SSW) 評価試験・提携試験",
+        sswCardDesc: "外食・介護・農業などの特定技能試験対策およびNAT-TEST・Top-J対策をサポートします。",
+        sswSec: "業種別専門用語・安全衛生・接客/業務手順",
+        sswPass: "合格後は日本企業との面接マッチングへ進めます",
+        faqTag: "FREQUENTLY ASKED QUESTIONS",
+        faqTitle: "よくある質問 (FAQs)",
+        faq1Q: "1. 各コースの受講期間はどのくらいですか？",
+        faq1A: "コースレベルにより異なります。JLPT N5基礎（3ヶ月）、JLPT N4 / JFT対策（3.5ヶ月）、JLPT N3中級（4ヶ月）、特定技能(SSW)＆面接集中コース（1.5ヶ月）です。",
+        faq2Q: "2. コース修了後に日本で就職できますか？",
+        faq2A: "はい、可能です。💯 WAMは「教育から日本到着まで完全一貫サポート」を提供しています。N4/JFTおよび技能試験合格後、日本企業との直接面接、履歴書作成、COE・ビザ手続きまで全面的に支援いたします。",
+        faq3Q: "3. どのような支払い方法に対応していますか？",
+        faq3A: "KBZPay、WavePay、AYA Pay、および銀行振込に対応しています。一括払いのほか、無金利の2回分割払いもご利用いただけます。",
+        faq4Q: "4. 地方や海外からオンラインで受講できますか？",
+        faq4A: "はい、可能です。ヤンゴン市ダゴン郡区での対面授業に加え、地方や海外在住の方向けにZoomライブ双方向クラスを開講しています。",
+        contactTag: "DIRECT CONNECT",
+        contactTitle: "お問い合わせ (Contact Us)",
+        contactSubtitle: "入学相談や日本就職に関するご質問は、以下の公式窓口よりお気軽にご連絡ください。",
+        phoneLabel: "電話番号 (Phone Number)",
+        locBadge: "PHYSICAL CAMPUS • DAGON",
+        locCardTitle: "WAM Center — Dagon Township, Yangon",
+        locCardAddress: "No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar",
+        openMapBtn: "Google Maps",
+        quickMsgTitle: "お問い合わせメッセージ作成 (Quick Inquiry)",
+        copyMsgBtn: "文章をコピーしてMessenger/Viber/WhatsAppで送る",
+        footerTagline: "日本語教育から日本就職・渡航まで完全一貫サポート 💯 • 教育効果 No.1 🏆"
+      },
+
+      en: {
+        brandSub: "Japanese Language & Career Center",
+        navMain: "Main",
+        navCourses: "Courses",
+        navPayment: "Payment",
+        navAbout: "About Us",
+        navExam: "Exam",
+        navFaqs: "FAQs & Contact",
+        heroBadge: "WAM JAPANESE LANGUAGE CENTER • DAGON, YANGON & ONLINE",
+        heroTitle: "🇯🇵 From WAM to JAPAN ✈️",
+        heroSub1: "Complete End-to-End Service from Classroom to Arrival in Japan 💯",
+        heroSub2: "#1 in Teaching Effectiveness 🏆",
+        heroDesc: "At WAM, we provide structured Japanese language training from beginner JLPT N5 to N3 and Tokutei Ginou (SSW), paired with full job placement, employer interviews, and visa support until you land in Japan.",
+        ctaExplore: "Explore Courses",
+        ctaContact: "Contact Us Now",
+        photo1Badge: "Live Classroom & Online",
+        photo1Title: "Effective Practical Classroom Training",
+        photo1Sub: "Native-level Kaiwa speaking & daily Kanji mastery",
+        photo2Title: "High JLPT / JFT Pass Rate",
+        photo3Title: "Direct Japan Job & Visa Support",
+        stat1: "Teaching Effectiveness",
+        stat2: "JLPT / JFT Pass Rate",
+        stat3: "Interview & Visa Support",
+        stat4: "Tokutei Ginou Sectors",
+        roadmapTag: "END-TO-END ROADMAP",
+        roadmapTitle: "4-Step Journey from Classroom to Japan",
+        roadmapMore: "Learn more about WAM",
+        step1Title: "Japanese Language Mastery",
+        step1Desc: "Structured training from N5, N4, N3 to workplace Kaiwa speaking fluency.",
+        step2Title: "JLPT / JFT & Skill Exams",
+        step2Desc: "Exam registration assistance and intensive mock tests to ensure first-time success.",
+        step3Title: "Japan Employer Interviews",
+        step3Desc: "Japanese CV preparation, interview coaching, and direct matching with Japanese employers.",
+        step4Title: "COE / Visa & Departure",
+        step4Desc: "Full handling of COE and Visa documentation after job offer until safe arrival in Japan.",
+        coursesTag: "CURRICULUM & BATCHES",
+        coursesTitle: "WAM Japanese Courses",
+        coursesSubtitle: "Choose between In-Person Yangon classes or interactive Zoom Live online batches tailored to your schedule.",
+        filterAll: "All Courses",
+        filterBasic: "N5 & N4 Basic",
+        filterInter: "N3 Intermediate",
+        filterSsw: "SSW & Kaiwa",
+        c1Duration: "Duration: 3 Months",
+        c1Title: "JLPT N5 Beginner Japanese Course",
+        c1Desc: "Designed for complete beginners—master Hiragana, Katakana, and Minna no Nihongo Lessons 1–25 with confidence.",
+        c1Item1: "Hiragana, Katakana & 120+ Essential Kanji",
+        c1Item2: "Daily conversational Kaiwa & listening drills",
+        c1Item3: "Weekday (Mon–Thu) or Weekend (Sat–Sun) batches",
+        c2Duration: "Duration: 3.5 Months",
+        c2Title: "JLPT N4 & JFT-Basic Preparation Course",
+        c2Desc: "Essential training to pass JLPT N4 or JFT-Basic A2 required for Tokutei Ginou (SSW) work visas in Japan.",
+        c2Item1: "Minna no Nihongo Lessons 26–50 & 300+ Kanji",
+        c2Item2: "JFT-Basic CBT computer-based mock practice",
+        c2Item3: "Self-introduction (Jikoshoukai) & interview prep",
+        c3Duration: "Duration: 4 Months",
+        c3Title: "JLPT N3 Intermediate (Study & Engineer Track)",
+        c3Desc: "Ideal for students aiming for Japanese universities or high-paying Engineer / Specialist work visas.",
+        c3Item1: "Soumatome & Shin Kanzen Master grammar & reading",
+        c3Item2: "650+ Kanji and foundational Business Keigo",
+        c3Item3: "Weekly past-paper mock exams with review",
+        c4Duration: "Duration: 1.5 Months (6 Weeks)",
+        c4Title: "Tokutei Ginou (SSW) Skill & Interview Bootcamp",
+        c4Desc: "Focused preparation for Food Service, Caregiving (Kaigo), Agriculture, and direct Japanese employer interviews.",
+        c4Item1: "Sector-specific SSW vocabulary & test prep",
+        c4Item2: "Japanese workplace etiquette (Manner) & Q&A",
+        c4Item3: "Direct job offer matching & employer interviews",
+        modeLabel: "Learning Mode",
+        btnEnroll: "Enroll Now",
+        payTag: "TUITION & PAYMENT OPTIONS",
+        payTitle: "Tuition & Payment System",
+        paySubtitle: "Flexible payment options designed for students—choose Full Payment for instant discounts or an interest-free 2-Installment Plan.",
+        payBadge1: "POPULAR • 10% OFF",
+        plan1Title: "One-Time Full Payment",
+        plan1Desc: "Pay your full course tuition upon enrollment to receive an instant 10% discount plus complimentary study textbooks.",
+        plan1Li1: "10% Early-Bird Tuition Discount",
+        plan1Li2: "Full access to recorded class review videos",
+        plan1Li3: "Zero hidden administrative fees",
+        payBadge2: "FLEXIBLE",
+        plan2Title: "2-Installment Payment Plan",
+        plan2Desc: "Split your tuition into two easy payments with 0% interest.",
+        plan2Li1: "1st Installment (50%) upon enrollment",
+        plan2Li2: "2nd Installment (50%) after 1 month of study",
+        plan2Li3: "0% Interest Rate",
+        payMethodsHeading: "Accepted Payment Methods",
+        bankTitle: "Direct Bank Transfer (KBZ / AYA Special Account)",
+        bankDesc: "After transferring, simply send your payment receipt screenshot via Messenger, Viber, or WhatsApp for instant confirmation.",
+        sendSlipBtn: "Send Receipt",
+        aboutTag: "ABOUT WAM CENTER",
+        aboutTitle: "#1 in Teaching Effectiveness — Turning Your Japan Dream into Reality",
+        aboutDesc1: "WAM Japanese Language Center was founded to empower Myanmar youth with rapid, practical Japanese fluency and provide complete end-to-end career placement—from the first day of class until arrival in Japan.",
+        aboutDesc2: "Through personalized small-group mentoring, daily Kanji and homework checks, and authentic Japanese workplace etiquette training, WAM students consistently achieve top exam and interview results.",
+        aboutCaptionTitle: "WAM Sensei & Career Team",
+        aboutCaptionSub: "End-to-End Service from Classroom to Arrival in Japan 💯",
+        pillar1Title: "Experienced Sensei Team",
+        pillar1Desc: "Taught by JLPT N1/N2 certified instructors with real-world living and working experience in Japan.",
+        pillar2Title: "Small Class Sizes",
+        pillar2Desc: "Capped student numbers per batch ensure every learner gets active speaking practice and individual feedback.",
+        pillar3Title: "Legal Job & Visa Placement",
+        pillar3Desc: "Upon graduation, we connect students directly with Japanese employers and handle COE & Visa processing.",
+        examTag: "JAPANESE LANGUAGE & SKILL EXAM CENTER",
+        examTitle: "Japanese Language Exam Info & Giant Countdown",
+        examSubtitle: "Track upcoming exam dates on the Giant Screen, view Dagon / Yangon exam briefing & venue details, and review Japanese proficiency test structures.",
+        screenLiveBadge: "GIANT EXAM SCREEN • LIVE",
+        simTimerBtn: "180m Timer",
+        fullscreenBtn: "Full Screen",
+        exitFullscreenBtn: "Exit Screen",
+        unitDays: "DAYS",
+        unitHours: "HOURS",
+        unitMinutes: "MINUTES",
+        unitSeconds: "SECONDS",
+        screenNote: "Use this Giant Screen countdown to pace study milestones or switch to the 180-minute Exam Hall timer.",
+        resetSimBtn: "Reset 180:00",
+        examLocTag: "EXAMINATION VENUE & REPORTING",
+        examLocTitle: "Exam Location & Reporting Guidelines",
+        examLocDesc: "WAM pre-tests and exam briefings are hosted in Dagon Township, Yangon, while official JLPT, JFT-Basic, and SSW test centers follow your individual admission voucher.",
+        venueAreaLabel: "Venue Address",
+        dagonAddressShort: "Dagon Township, Yangon, Myanmar",
+        dagonLandmark: "No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar",
+        reportingLabel: "Reporting Time",
+        reportingTime: "Arrive at least 45 minutes before exam start",
+        reportingSub: "Doors close 15 minutes prior to start time",
+        reqItemsTitle: "Required Items on Exam Day",
+        reqItem1: "Original NRC (National Registration Card) or Passport",
+        reqItem2: "Official Exam Voucher / Admission Slip",
+        reqItem3: "HB Pencils & Eraser (Paper) or CBT Login Credentials",
+        reqItem4: "Switch off mobile phones & smartwatches inside the hall",
+        testGuideTag: "JAPANESE TEST GUIDE",
+        testGuideTitle: "Japanese Language Tests & Scoring Overview",
+        jlptCardTitle: "Japanese-Language Proficiency Test (JLPT)",
+        jlptCardDesc: "Five levels from N5 (beginner) to N1 (advanced), widely recognized for academic admission and corporate hiring.",
+        secLabel: "Sections:",
+        jlptSec: "Language Knowledge (Vocab/Kanji/Grammar), Reading, Listening",
+        passLabel: "Passing:",
+        jlptPass: "Requires meeting both overall score and sectional minimums",
+        jftCardTitle: "Japan Foundation Test for Basic Japanese (JFT-Basic)",
+        jftCardDesc: "Computer-based test (CBT) measuring everyday and workplace Japanese required for Specified Skilled Worker (SSW) pathways.",
+        jftSec: "Script & Vocab, Conversation, Listening, Reading",
+        jftPass: "A2 benchmark with immediate CBT score feedback",
+        sswCardTitle: "Specified Skilled Worker (SSW) & Partner Tests",
+        sswCardDesc: "Preparation for Food Service, Caregiving (Kaigo), Agriculture skill exams alongside NAT-TEST and Top-J.",
+        sswSec: "Sector terminology, workplace safety & service protocols",
+        sswPass: "Leads directly to Japanese employer interview matching",
+        faqTag: "FREQUENTLY ASKED QUESTIONS",
+        faqTitle: "Frequently Asked Questions (FAQs)",
+        faq1Q: "1. What is the duration of each course?",
+        faq1A: "Course durations depend on the level: JLPT N5 Beginner (3 months), JLPT N4 / JFT-Basic (3.5 months), JLPT N3 Intermediate (4 months), and Tokutei Ginou SSW & Interview Bootcamp (1.5 months). Intensive tracks are also available.",
+        faq2Q: "2. Will we get jobs after taking classes at WAM?",
+        faq2A: "Yes! 💯 WAM provides a complete end-to-end service from classroom training to arrival in Japan. Once you pass N4/JFT-Basic and your SSW skill test, our career team arranges direct interviews with Japanese employers and handles your COE and Visa processing.",
+        faq3Q: "3. What payment methods are accepted?",
+        faq3A: "We accept KBZPay, WavePay, AYA Pay, and Direct Bank Transfers. You can pay in full (with a 10% discount) or choose our 0%-interest 2-Installment Plan.",
+        faq4Q: "4. Are online classes available for students outside Yangon?",
+        faq4A: "Yes! Alongside our Dagon, Yangon in-person classes, we offer live interactive Zoom classes for students across Myanmar and abroad.",
+        contactTag: "DIRECT CONNECT",
+        contactTitle: "Contact Us",
+        contactSubtitle: "Reach out anytime via your preferred channel for class schedules, enrollment, and Japan job consultations.",
+        phoneLabel: "Phone Number",
+        locBadge: "PHYSICAL CAMPUS • DAGON",
+        locCardTitle: "WAM Center — Dagon Township, Yangon",
+        locCardAddress: "No.30(B) မြေညီ၊ ရင့်မာလာအိမ်ရာ ၊ယောက်လမ်း- ယောမင်းကြီးလမ်း ၊ ဒဂုံမြို့နယ် (သမ္မတ မှတ်တိုင် အနီး), Dagon, Myanmar",
+        openMapBtn: "Google Maps",
+        quickMsgTitle: "Quick Inquiry Message Builder",
+        copyMsgBtn: "Copy Message & Open Messenger/Viber/WhatsApp",
+        footerTagline: "End-to-End Service from Classroom to Japan 💯 • #1 in Teaching Effectiveness 🏆"
+      }
+    };
+
+    let currentLang = 'my';
+    let currentPage = 'main';
+
+    // Exam Countdown State (Dynamic future target + Exam Hall 180m simulation mode)
+    const examSchedules = {
+      jlpt: {
+        offsetDays: 24,
+        label: {
+          my: "Target: JLPT (N5 / N4 / N3) Intensive Prep",
+          jp: "対象：JLPT（N5・N4・N3）直前対策",
+          en: "Target: JLPT (N5 / N4 / N3) Exam Prep"
+        }
+      },
+      jft: {
+        offsetDays: 14,
+        label: {
+          my: "Target: JFT-Basic (A2 CBT) Exam Session",
+          jp: "対象：JFT-Basic（A2 CBT）試験日程",
+          en: "Target: JFT-Basic (A2 CBT) Exam Session"
+        }
+      },
+      ssw: {
+        offsetDays: 38,
+        label: {
+          my: "Target: Tokutei Ginou (SSW) Skill & Interview",
+          jp: "対象：特定技能（SSW）技能試験・面接",
+          en: "Target: Tokutei Ginou (SSW) Skill & Interview"
+        }
+      }
+    };
+
+    let selectedExamKey = 'jlpt';
+    let simulationMode = false;
+    let cinemaMode = false;
+    let simRemainingSeconds = 180 * 60; // 180 minutes exam hall timer
+    let targetTimestamp = Date.now() + examSchedules.jlpt.offsetDays * 86400000;
+
+    function toggleCinemaScreen() {
+      cinemaMode = !cinemaMode;
+      const screenEl = document.getElementById('giant-exam-screen');
+      const iconEl = document.getElementById('cinema-mode-icon');
+      const textEl = document.getElementById('cinema-mode-text');
+      const dict = translations[currentLang];
+
+      if (cinemaMode) {
+        screenEl.classList.add('giant-screen-cinema');
+        document.body.style.overflow = 'hidden';
+        iconEl.classList.remove('fa-expand');
+        iconEl.classList.add('fa-compress');
+        textEl.textContent = dict.exitFullscreenBtn;
+      } else {
+        screenEl.classList.remove('giant-screen-cinema');
+        document.body.style.overflow = '';
+        iconEl.classList.remove('fa-compress');
+        iconEl.classList.add('fa-expand');
+        textEl.textContent = dict.fullscreenBtn;
+      }
+    }
+
+    function selectExamSchedule(key) {
+      selectedExamKey = key;
+      simulationMode = false;
+      document.getElementById('sim-controls').classList.add('hidden');
+      document.getElementById('sim-controls').classList.remove('flex');
+      document.getElementById('sim-mode-btn').classList.remove('bg-torii', 'text-white');
+      document.getElementById('sim-mode-btn').classList.add('bg-white/10', 'text-sakura');
+
+      ['jlpt', 'jft', 'ssw'].forEach(k => {
+        const btn = document.getElementById(`exam-tab-${k}`);
+        if (k === key) {
+          btn.classList.remove('bg-surface', 'text-gray-300', 'border', 'border-white/10');
+          btn.classList.add('bg-torii', 'text-white', 'shadow-torii-glow');
+        } else {
+          btn.classList.remove('bg-torii', 'text-white', 'shadow-torii-glow');
+          btn.classList.add('bg-surface', 'text-gray-300', 'border', 'border-white/10');
+        }
+      });
+
+      targetTimestamp = Date.now() + examSchedules[key].offsetDays * 86400000;
+      updateCountdownDisplay();
+    }
+
+    function toggleSimulationMode() {
+      simulationMode = !simulationMode;
+      const simCtrl = document.getElementById('sim-controls');
+      const simBtn = document.getElementById('sim-mode-btn');
+
+      if (simulationMode) {
+        simCtrl.classList.remove('hidden');
+        simCtrl.classList.add('flex');
+        simBtn.classList.remove('bg-white/10', 'text-sakura');
+        simBtn.classList.add('bg-torii', 'text-white');
+      } else {
+        simCtrl.classList.add('hidden');
+        simCtrl.classList.remove('flex');
+        simBtn.classList.remove('bg-torii', 'text-white');
+        simBtn.classList.add('bg-white/10', 'text-sakura');
+      }
+      updateCountdownDisplay();
+    }
+
+    function resetSimTimer() {
+      simRemainingSeconds = 180 * 60;
+      updateCountdownDisplay();
+      showToast('Exam Timer Reset', '180:00 countdown reset.');
+    }
+
+    function updateCountdownDisplay() {
+      const labelEl = document.getElementById('selected-exam-target-label');
+      const l1 = document.getElementById('cd-label-1');
+      const l2 = document.getElementById('cd-label-2');
+      const l3 = document.getElementById('cd-label-3');
+      const l4 = document.getElementById('cd-label-4');
+
+      if (simulationMode) {
+        const hrs = Math.floor(simRemainingSeconds / 3600);
+        const mins = Math.floor((simRemainingSeconds % 3600) / 60);
+        const secs = simRemainingSeconds % 60;
+
+        document.getElementById('cd-days').textContent = '180m';
+        document.getElementById('cd-hours').textContent = String(hrs).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(secs).padStart(2, '0');
+
+        l1.textContent = 'SESSION';
+        l2.textContent = 'HRS';
+        l3.textContent = 'MIN';
+        l4.textContent = 'SEC';
+        if (labelEl) labelEl.textContent = 'EXAM HALL SIMULATION (180:00)';
+        return;
+      }
+
+      const diff = Math.max(0, targetTimestamp - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+
+      const dict = translations[currentLang];
+      l1.textContent = dict.unitDays;
+      l2.textContent = dict.unitHours;
+      l3.textContent = dict.unitMinutes;
+      l4.textContent = dict.unitSeconds;
+      if (labelEl) {
+        labelEl.textContent = examSchedules[selectedExamKey].label[currentLang];
+      }
+    }
+
+    // Tick every second for live countdown & simulation timer
+    setInterval(() => {
+      if (simulationMode && simRemainingSeconds > 0) {
+        simRemainingSeconds -= 1;
+      }
+      updateCountdownDisplay();
+    }, 1000);
+
+    // Switch Language (MM | JP | EN)
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update body script spacing class
+      document.body.classList.remove('lang-my', 'lang-jp', 'lang-en');
+      document.body.classList.add(`lang-${lang}`);
+
+      // Update language pill active styling
+      ['my', 'jp', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.classList.remove('text-gray-400', 'hover:text-white');
+          btn.classList.add('bg-torii', 'text-white', 'shadow-sm');
+        } else {
+          btn.classList.remove('bg-torii', 'text-white', 'shadow-sm');
+          btn.classList.add('text-gray-400', 'hover:text-white');
+        }
+      });
+
+      // Translate all elements with data-i18n attribute
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Update inquiry textarea placeholder
+      const inquiryBox = document.getElementById('inquiry-box');
+      if (inquiryBox) {
+        if (lang === 'my') {
+          inquiryBox.placeholder = "မင်္ဂလာပါ WAM — သင်တန်းအချိန်ဇယားနှင့် ဂျပန်အလုပ်အကိုင် အကြောင်း စုံစမ်းချင်ပါသည်။";
+        } else if (lang === 'jp') {
+          inquiryBox.placeholder = "こんにちはWAM様 — コース日程と日本就職サポートについて相談したいです。";
+        } else {
+          inquiryBox.placeholder = "Hello WAM — I would like to inquire about course schedules and Japan job placement.";
+        }
+      }
+
+      updateCountdownDisplay();
+      const cinemaText = document.getElementById('cinema-mode-text');
+      if (cinemaText) {
+        cinemaText.textContent = cinemaMode ? dict.exitFullscreenBtn : dict.fullscreenBtn;
+      }
+    }
+
+    // Navigate Between the 6 Pages smoothly
+    function navigateTo(pageId) {
+      if (cinemaMode) {
+        toggleCinemaScreen();
+      }
+      currentPage = pageId;
+
+      // Hide all pages, show selected page
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      // Update Desktop Nav active states
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-nav') === pageId) {
+          btn.classList.remove('text-gray-300', 'hover:text-white', 'hover:bg-white/5');
+          btn.classList.add('text-white', 'bg-torii', 'shadow-torii-glow');
+        } else {
+          btn.classList.remove('text-white', 'bg-torii', 'shadow-torii-glow');
+          btn.classList.add('text-gray-300', 'hover:text-white', 'hover:bg-white/5');
+        }
+      });
+
+      // Update Mobile Scrollable Quick-Pill active states
+      document.querySelectorAll('[data-nav-pill]').forEach(btn => {
+        if (btn.getAttribute('data-nav-pill') === pageId) {
+          btn.classList.remove('bg-charcoal', 'text-gray-300', 'border', 'border-white/10');
+          btn.classList.add('bg-torii', 'text-white');
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        } else {
+          btn.classList.remove('bg-torii', 'text-white');
+          btn.classList.add('bg-charcoal', 'text-gray-300', 'border', 'border-white/10');
+        }
+      });
+
+      // Update Mobile Drawer active states
+      document.querySelectorAll('[data-nav-mobile]').forEach(btn => {
+        if (btn.getAttribute('data-nav-mobile') === pageId) {
+          btn.classList.remove('text-gray-300', 'hover:bg-white/5');
+          btn.classList.add('bg-torii', 'text-white');
+        } else {
+          btn.classList.remove('bg-torii', 'text-white');
+          btn.classList.add('text-gray-300', 'hover:bg-white/5');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Toggle Mobile Menu Drawer
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isHidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      if (isHidden) {
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      } else {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      }
+    }
+
+    // Filter Courses on Page 2
+    function filterCourses(category) {
+      document.querySelectorAll('.course-filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === category) {
+          btn.classList.remove('bg-charcoal', 'text-gray-300', 'border', 'border-white/10');
+          btn.classList.add('bg-torii', 'text-white');
+        } else {
+          btn.classList.remove('bg-torii', 'text-white');
+          btn.classList.add('bg-charcoal', 'text-gray-300', 'border', 'border-white/10');
+        }
+      });
+
+      document.querySelectorAll('.course-card').forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Pre-fill Course Inquiry and jump to Contact page
+    function inquireCourse(courseName) {
+      navigateTo('faqs');
+      const inquiryBox = document.getElementById('inquiry-box');
+      if (inquiryBox) {
+        if (currentLang === 'my') {
+          inquiryBox.value = `မင်္ဂလာပါ WAM — [${courseName}] သင်တန်းအတွက် အချိန်ဇယားနှင့် သင်တန်းကြေး အသေးစိတ် သိချင်ပါသည်။`;
+        } else if (currentLang === 'jp') {
+          inquiryBox.value = `こんにちはWAM様 — [${courseName}] コースの日程と学費の詳細について教えてください。`;
+        } else {
+          inquiryBox.value = `Hello WAM — I would like to enroll/inquire about the [${courseName}] course schedule and tuition.`;
+        }
+        inquiryBox.focus();
+      }
+      showToast('Course Selected', `${courseName} inquiry ready below.`);
+    }
+
+    // Accordion Toggle on Page 6
+    function toggleFaq(id) {
+      const ans = document.getElementById(`faq-ans-${id}`);
+      const icon = document.getElementById(`faq-icon-${id}`);
+      ans.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    // Copy to Clipboard using reliable fallback (no alert())
+    function copyText(text, label) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} Copied!`, `${text} copied to clipboard.`);
+      } catch (err) {
+        showToast('Copy Ready', text);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function copyInquiry() {
+      const box = document.getElementById('inquiry-box');
+      const msg = box.value.trim() || box.placeholder;
+      copyText(msg, 'Inquiry Message');
+    }
+
+    // Custom Toast Notification
+    let toastTimeout;
+    function showToast(title, msg) {
+      const toast = document.getElementById('toast-box');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }, 3200);
+    }
+
+    // Initialize default language (Myanmar) on load
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('my');
+      updateCountdownDisplay();
+    });
+  </script>
+</body>
+</html>

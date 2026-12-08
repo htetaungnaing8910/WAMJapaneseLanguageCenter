@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="my" class="dark scroll-smooth overflow-x-hidden">
+<html lang="my" class="dark scroll-smooth overflow-x-clip">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -40,7 +40,7 @@
   <style>
     html, body {
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
@@ -49,6 +49,13 @@
       font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', 'Noto Sans JP', sans-serif;
       line-height: 1.75;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Sticky Top Navigation Header */
+    .sticky-nav {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
     }
 
     /* Crisp Myanmar & Japanese Line Height Adjustments */
@@ -79,7 +86,7 @@
 
     /* Dark Glassmorphism */
     .glass-obsidian {
-      background: rgba(20, 20, 24, 0.78);
+      background: rgba(20, 20, 24, 0.86);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -171,8 +178,8 @@
     </div>
   </div>
 
-  <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 glass-obsidian border-b border-white/10 w-full">
+  <!-- STICKY TOP NAVIGATION BAR -->
+  <header class="sticky-nav sticky top-0 z-40 glass-obsidian border-b border-white/10 shadow-lg shadow-black/40 w-full">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
 
